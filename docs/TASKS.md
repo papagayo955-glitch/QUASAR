@@ -16,6 +16,16 @@
 | 10 Reports | verified | all ten types rendered to PDF, Excel and CSV |
 | 11 Analyst without AI | verified | every question in the brief answered |
 | 11 Analyst with AI | **not verified** | needs an API key |
+| 12 Worldview | verified | API tests, browser test from first question to a saved position and erasure |
+| 13 Library, learning, exercises | verified | API tests, browser tests; book search tried live against Open Library |
+| 13 Article search through Crossref | **not verified live** | tested with recorded answers only, the build environment cannot reach it |
+| 14 Observatory, links, timeline, briefing | verified | API tests, real events from the 31 feeds inspected in the browser |
+| 15 Knowledge map | verified | API tests, browser test, inspected on desktop and phone |
+| 16 Memory | verified | API tests for correcting, removing, switching off and conflicting answers |
+| 17 Intelligence home | verified | API tests, all nine views inspected |
+| 18 Companion without AI | verified | API tests, browser test in both modes |
+| 14, 18 with AI (reports, conversation) | **not verified** | needs an API key |
+| 19 to 21 Source quality, integration, privacy | verified | API tests for consent, isolation between accounts, export and deletion |
 | Docker images | verified | both built, stack started, account created, backup restored |
 
 ## Known limits
@@ -26,9 +36,17 @@
 - News impact follows written rules about a subject. It does not read an article's argument.
 - Investment accounts are balances only, without market prices.
 
+- Without an AI model, worldview questions, the companion and event reports follow written rules. They ask fair questions and find common weaknesses in an argument, but do not understand it. General background in a report is about the field, and is labelled so.
+- Event fields, status and significance come from keywords, source type and the number of independent sources. Some headlines land in the wrong field.
+- Search by meaning is computed on this server from word patterns. It is weaker than a commercial embedding model.
+- The knowledge map holds 75 thinkers, ideas, schools and events, and 14 documented mechanisms between fields. Scientists, discoveries and political movements are thinly covered.
+- The checked catalogue has 48 works: books, papers, essays, courses and a podcast. It has no documentaries, single lectures or recorded debates yet.
+- News is fetched hourly, not in real time. PubMed, OECD, IMF, Banque de France and paid news services are not connected.
+
 ## Open
 
-- Verify the AI analyst with a key
+- Verify the AI analyst, event reports and companion with a key
 - Scheduled reports
 - Bank connection through a licensed provider
-- Modules 12 to 22
+- Documentaries, lectures and debates in the catalogue, more science on the map
+- More sources: PubMed, OECD, IMF, Banque de France
