@@ -18,7 +18,14 @@ from .taxonomy import DOMAINS, norm
 _NEWS = re.compile(r"\b(news|today|this week|happening|latest|developments?|actualite|aujourd.hui|cette semaine|nouvelles|se passe)\b")
 _COMPARE = re.compile(r"\b(compare|versus|vs|difference|differ|against|comparer|contre|oppose)\b")
 _ALIAS = {"avicenna": "ibn_sina", "avicenne": "ibn_sina", "averroes": "ibn_rushd", "algazel": "ghazali", "scepticism": "skepticism", "materialism": "physicalism", "materialisme": "physicalism", "utilitarianism": "consequentialism",
-          "utilitarisme": "consequentialism", "turing": "machine_mind", "capitalism": "marx", "capitalisme": "marx", "inequality": "equality", "inegalite": "equality", "paradigms": "paradigm", "nozick": "libertarianism", "epictetus": "stoicism", "epictete": "stoicism"}
+          "utilitarisme": "consequentialism", "turing": "machine_mind", "inequality": "equality", "inegalite": "equality", "paradigms": "paradigm", "nozick": "libertarianism", "epictetus": "stoicism", "epictete": "stoicism"}
+
+# Everyday words that name one of the prepared questions directly.
+_ABOUT = [(re.compile(rx), k) for rx, k in (
+    (r"free will|libre arbitre|determinis|destiny|destin\b", "determinism"), (r"capitalis|free market|libre marche|inequal|inegal", "capitalism"), (r"conscious|conscience|\bsoul\b|\bame\b", "consciousness_role"),
+    (r"artificial intelligence|machines? think|\bai\b|\bia\b|machines? pens", "machine"), (r"morality|\bmoral|moralite", "moral_objective"), (r"meaning of life|meaningful|sens de la vie", "meaningful"), (r"\bdeath\b|\bmort\b|immortal", "death"),
+    (r"\bstate\b|government|\betat\b|gouvernement", "state_role"), (r"legitima|legitim", "legit"), (r"\btruth|verite", "objective_truth"), (r"science|scientif", "science_trust"), (r"religio|\bgod\b|\bdieu\b|spiritual", "spiritual_religion"),
+    (r"human nature|nature humaine|selfish|egoist", "cooperate"), (r"\bfreedom|liberty|liberte", "liberty_authority"), (r"suffering|souffrance", "suffering"), (r"ambition", "ambition"))]
 
 
 def mentioned(text: str) -> list[str]:
@@ -70,11 +77,14 @@ def answer_local(db: Session, m: Mind, mode: str, text: str) -> dict[str, Any]:
             parts.append("\n".join(f"- **{f['name']}** : {f['note']}" if lang == "fr" else f"- **{f['name']}**: {f['note']}" for f in marks))
         if not s["evidence"]:
             parts.append(L(lang, "No example, figure or source supports it yet. Which one would matter most?", "Aucun exemple, chiffre ou source ne l'appuie encore. Lequel compterait le plus ?"))
-    qhit = next((BY_QUESTION[d.ref[9:]] for d, _ in hits if d.ref.startswith("question:")), None)
+    # A question is used only when it shares an idea with what was named, or matches the words closely.
+    asked = [(BY_QUESTION[d.ref[9:]], v) for d, v in hits if d.ref.startswith("question:")]
+    qhit = next((BY_QUESTION[k] for rx, k in _ABOUT if rx.search(t)), None) or next((q for q, _ in asked if any(k in x.concepts for x in q.lenses for k in ks[:2])), None) or next((q for q in BY_QUESTION.values() if ks and sum(ks[0] in x.concepts for x in q.lenses) > 0), None) or next((q for q, v in asked if v >= 0.3), None)
     if mode == "challenge" and qhit:
         from .worldview import read
-        lean = read(qhit, text)
+        lean = read(qhit, text) or [x for x in qhit.lenses if set(x.concepts) & set(ks)]
         x = lean[0] if lean else qhit.lenses[0]
+        parts.append(L(lang, f"Take the view: \"{x.en}\"", f"Prenons cette thèse : « {x.fr} »"))
         parts.append(L(lang, "**A strong objection.** ", "**Une objection forte.** ") + (x.challenge_fr if lang == "fr" else x.challenge_en))
         rival = next(o for o in qhit.lenses if o is not x)
         parts.append(L(lang, f"The opposing view: \"{rival.en}\" Its own weak point: {rival.challenge_en}", f"La thèse opposée : « {rival.fr} » Son propre point faible : {rival.challenge_fr}"))
@@ -96,7 +106,7 @@ def answer_local(db: Session, m: Mind, mode: str, text: str) -> dict[str, Any]:
             parts.append(L(lang, "How it connects:", "Ses liens :") + "\n" + "\n".join(rel))
         sources.append(_source(k))
     if ks:
-        r = next((r for r in RESOURCES if ks[0] in r.concepts), None)
+        r = min((r for r in RESOURCES if ks[0] in r.concepts), key=lambda r: (r.concepts.index(ks[0]), r.level), default=None)
         if r:
             parts.append(L(lang, f"To go further: [{r.title}]({r.url}), {r.authors}. {r.learn_en}", f"Pour aller plus loin : [{r.title}]({r.url}), {r.authors}. {r.learn_fr}"))
             sources.append({"title": f"{r.title}, {r.authors}", "url": r.url})

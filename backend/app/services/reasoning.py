@@ -9,7 +9,7 @@ from .taxonomy import norm
 _HEDGE = re.compile(r"\b(maybe|perhaps|not sure|unsure|i guess|might|possibly|don.t know|hard to say|peut.etre|pas sur|pas certain|je ne sais|sans doute|il me semble|hesite)\b")
 _FIRM = re.compile(r"\b(certain|certainly|definitely|absolutely|convinced|no doubt|obviously|always|never|certainement|absolument|convaincu|aucun doute|evidemment|toujours|jamais)\b")
 _ABSOLUTE = re.compile(r"\b(always|never|everyone|everybody|nobody|no one|all people|none|every|toujours|jamais|tout le monde|personne ne|tous les|aucun|aucune)\b")
-_BECAUSE = re.compile(r"\b(because|since|given that|as shown by|parce qu|car|puisqu|etant donne)", re.I)
+_BECAUSE = re.compile(r"\b(because|since|given that|as shown by|parce qu(?:e|')?|car|puisqu(?:e|')?|etant donne)", re.I)
 _SO = re.compile(r"\b(therefore|thus|hence|so|which means|consequently|donc|par consequent|c.est pourquoi|ainsi)\b", re.I)
 _EVIDENCE = re.compile(r"\b(study|studies|data|statistic|measured|experiment|survey|according to|for example|for instance|etude|donnees|statistique|mesure|experience|enquete|selon|par exemple)\b|\d")
 
@@ -51,7 +51,7 @@ def structure(text: str) -> dict[str, Any]:
         if len(plain) != len(s):  # positions would not line up
             (reasons if _BECAUSE.search(plain) else claims).append(s)
         elif m := _BECAUSE.search(plain):
-            head, tail = s[:m.start()].strip(" ,;"), s[m.end():].strip(" ,;.'’e")
+            head, tail = s[:m.start()].strip(" ,;"), s[m.end():].strip(" ,;.'’")
             if head:
                 claims.append(head)
             if tail:

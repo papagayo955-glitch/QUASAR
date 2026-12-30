@@ -18,7 +18,7 @@ from . import llm, news
 from .common import L
 from .mind import Mind, name
 from .search import Doc, Index
-from .taxonomy import DOMAINS, norm
+from .taxonomy import DOMAINS, ROUTINE, norm
 
 VIEWS: dict[str, tuple[str, ...]] = {
     "philosophy": ("philosophy",), "science": ("science", "medicine", "space", "climate"), "economics": ("economics", "markets", "energy"), "geopolitics": ("geopolitics", "conflict", "law"),
@@ -31,16 +31,17 @@ def link_view(k: Link, lang: str) -> dict[str, Any]:
     return {"key": k.key, "a": k.a, "b": k.b, "a_name": DOMAINS[k.a][fr], "b_name": DOMAINS[k.b][fr], "type": k.type, "type_name": TYPES[k.type][fr], "text": k.fr if fr else k.en, "limit": k.limit_fr if fr else k.limit_en, "source": k.source, "url": k.url}
 
 
-def _side(e: dict[str, Any], domain: str, cue: str, headline: bool) -> bool:
-    return e["domain"] == domain and bool(re.search(cue, norm(e["title"] if headline else f"{e['title']} {e['summary'][:400]}")))
+def _side(e: dict[str, Any], domain: str, cue: str) -> bool:
+    """Headlines only: a word deep in a summary says little about what the event is."""
+    return e["domain"] == domain and not ROUTINE.search(norm(e["title"])) and bool(re.search(cue, norm(e["title"])))
 
 
 def connections(events: list[dict[str, Any]], lang: str, only: int | None = None, per_link: int = 3) -> list[dict[str, Any]]:
     """Events on both sides of a documented mechanism. The mechanism is sourced. That these particular events are linked is not claimed."""
     out = []
     for k in LINKS:
-        left = [e for e in events if _side(e, k.a, k.a_cue, False)]
-        right = [e for e in events if _side(e, k.b, k.b_cue, True)]
+        left = [e for e in events if _side(e, k.a, k.a_cue)]
+        right = [e for e in events if _side(e, k.b, k.b_cue)]
         if only is not None:
             left_in, right_in = [e for e in left if e["id"] == only], [e for e in right if e["id"] == only]
             if not left_in and not right_in:
@@ -49,7 +50,7 @@ def connections(events: list[dict[str, Any]], lang: str, only: int | None = None
         left = sorted(left, key=lambda e: -e["significance"])[:per_link]
         right = [e for e in sorted(right, key=lambda e: -e["significance"]) if e["id"] not in {x["id"] for x in left}][:per_link]
         if left and right:
-            brief = [[{"id": e["id"], "title": e["title"], "source": e["articles"][0]["source"], "date": e["last_published"][:10]} for e in s] for s in (left, right)]
+            brief = [[{"id": e["id"], "title": e["title"], "source": e["articles"][0]["source"], "date": e["last_published"][:10], "words": sorted({m.group(0) for m in re.finditer(cue, norm(e["title"]))})} for e in s] for s, cue in ((left, k.a_cue), (right, k.b_cue))]
             out.append({**link_view(k, lang), "left": brief[0], "right": brief[1], "weight": left[0]["significance"] + right[0]["significance"]})
     return sorted(out, key=lambda x: -x["weight"])
 
@@ -164,7 +165,7 @@ def build_briefing(db: Session, uid: int, lang: str) -> Briefing:
                 break
         return out
     sections = [{"key": k, "items": take(d, n, each)} for k, d, n, each in (
-        ("major", (), 5, 1), ("economy", VIEWS["economics"], 3, 2), ("world", VIEWS["geopolitics"], 3, 2), ("science", ("science", "medicine", "space", "climate", "history"), 3, 1), ("technology", VIEWS["technology"], 2, 2))]
+        ("major", (), 5, 2), ("economy", VIEWS["economics"], 3, 2), ("world", VIEWS["geopolitics"], 3, 2), ("science", ("science", "medicine", "space", "climate", "history"), 3, 1), ("technology", VIEWS["technology"], 2, 2))]
     near = tuple(d for d, _ in interest.most_common(4))
     if near:
         sections.append({"key": "interests", "items": take(near, 3, 1)})

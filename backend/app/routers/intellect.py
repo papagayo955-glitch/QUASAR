@@ -104,7 +104,7 @@ def export(c: Ctx = Depends()) -> Response:
 def memory(c: Ideas = Depends()) -> dict[str, Any]:
     m = mind.Mind(c.db, c.user.id, c.lang)
     return {"items": [{"id": i.id, "category": i.category, "basis": i.basis, "text": i.text, "created_at": i.created_at.isoformat()} for i in sorted(m.memory, key=lambda i: i.id)],
-            "interests": m.interests(20), "hidden": [{"key": h, "name": mind.name(h[8:], c.lang)} for h in m.hidden if h[8:] in NODES], "switches": m.on,
+            "interests": m.interests(20), "hidden": [{"key": h[8:], "name": mind.name(h[8:], c.lang)} for h in m.hidden if h[8:] in NODES], "switches": m.on,
             "counts": {"positions": len(m.positions), "questions": len(m.dialogues), "reading": len(m.items), "notes": len(m.notes),
                        "conversations": len(list(c.db.scalars(select(CompanionMessage.id).where(CompanionMessage.user_id == c.user.id))))}}
 
