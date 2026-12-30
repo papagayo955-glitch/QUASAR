@@ -25,7 +25,7 @@ const VERDICT: Record<string, [string, "good" | "watch" | "risk" | "note", strin
   comfortable: ["Comfortable", "good", "Every check passes."], tight: ["Tight", "watch", "It works, with little room for surprises."], strained: ["Strained", "watch", "At least one safeguard breaks."],
   unsustainable: ["Not sustainable", "risk", "Your current figures do not support this."], unknown: ["Cannot say yet", "note", "Your income is missing."],
 };
-const STATE = { ok: ["good", "Pass"], warn: ["watch", "Close"], fail: ["risk", "Fail"], unknown: ["note", "Unknown"] } as const;
+const STATE = { ok: ["good", "Pass"], warn: ["watch", "Borderline"], fail: ["risk", "Fail"], unknown: ["note", "Unknown"] } as const;
 
 export default function Lifestyle() {
   const { t } = useT();

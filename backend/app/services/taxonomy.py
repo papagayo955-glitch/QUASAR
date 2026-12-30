@@ -81,3 +81,7 @@ def nature(title: str, source_type: str) -> str:
     if SPEC.search(t):
         return "speculation"
     return "official" if source_type == "official" else "reported"
+
+
+def in_headline(topic: str, title: str) -> bool:
+    return topic in _T and bool(_T[topic].search(norm(title)))

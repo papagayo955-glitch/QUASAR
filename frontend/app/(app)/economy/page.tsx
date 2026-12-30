@@ -13,7 +13,7 @@ type Impact = { relevance: { score: number; level: "high" | "moderate" | "low"; 
 type News = { items: (EventItem & { impact: Impact; state: string })[]; counts: Record<string, number>; freshness: Freshness; topics: Record<string, string> };
 type Ind = { key: string; group: string; name: string; unit: string; frequency: string; source: string; url: string; status: string; error: string; last_success: string | null; latest: { period: string; value: number } | null; previous: { period: string; value: number } | null; points: [string, number][] };
 type Tab = "news" | "indicators" | "whatif" | "sources";
-const LEVEL = { high: ["High relevance", "risk"], moderate: ["Moderate relevance", "watch"], low: ["Low relevance", "note"] } as const;
+const LEVEL = { high: ["High relevance", "watch"], moderate: ["Moderate relevance", "good"], low: ["Low relevance", "note"] } as const;
 
 export default function Economy() {
   const { t } = useT();
@@ -60,7 +60,7 @@ function Development({ e }: { e: News["items"][number] }) {
     <li className="py-5">
       <div className="flex flex-wrap items-start justify-between gap-2"><h2 className="min-w-0 flex-1 basis-72 font-serif text-[1.25rem] !font-medium leading-snug"><a href={e.articles[0].url} target="_blank" rel="noopener noreferrer" className="hover:underline">{e.title}</a></h2><Tag tone={LEVEL[i.relevance.level][1]}>{t(LEVEL[i.relevance.level][0])}</Tag></div>
       <EventMeta e={e} />
-      {e.summary && <p className="mt-2 max-w-[75ch] text-muted">{e.summary}</p>}
+      {e.summary && <p className="mt-2 line-clamp-3 max-w-[75ch] text-muted">{e.summary}</p>}
       {i.your_numbers && <p className="mt-2 max-w-[75ch]">{i.your_numbers}</p>}
       <details className="mt-2"><summary className="w-fit text-muted hover:text-ink">{t("What it could change for you")}</summary>
         <dl className="mt-3 max-w-[75ch] space-y-2">{rows.filter(([, v]) => v).map(([l, v]) => <div key={l} className="grid gap-x-4 sm:grid-cols-[11rem_1fr]"><dt className="text-muted">{t(l)}</dt><dd>{v}</dd></div>)}
@@ -73,8 +73,14 @@ function Development({ e }: { e: News["items"][number] }) {
 }
 
 function fmtInd(v: number, unit: string) {
-  if (unit === "%") return `${num(v, 2)} %`;
+  if (unit.startsWith("%")) return `${num(v, 2)} %`;
   return num(v, Math.abs(v) < 10 ? 4 : 1);
+}
+
+function period(p: string, f: string, lang: "en" | "fr") {
+  if (f === "annual") return p.slice(0, 4);
+  if (f === "quarterly") return `${lang === "fr" ? "T" : "Q"}${Math.ceil(Number(p.slice(5, 7)) / 3)} ${p.slice(0, 4)}`;
+  return day(p, lang, f === "monthly" ? "month" : "short");
 }
 
 function Indicators() {
@@ -93,8 +99,8 @@ function Indicators() {
       {!any ? <Empty title={t("No indicator has been downloaded yet")} text={t("They come from Eurostat, the ECB and the World Bank, without any key.")}><Button look="main" busy={act.busy} onClick={reload}>{t("Refresh indicators")}</Button></Empty> : (
         <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <div className="overflow-x-auto"><table className="data w-full"><thead><tr><th scope="col">{t("Indicator")}</th><th scope="col" className="r">{t("Latest")}</th><th scope="col" className="r">{t("Before")}</th><th scope="col" className="r hidden sm:table-cell">{t("Period")}</th></tr></thead><tbody>{d.map((x) => (
-            <tr key={x.key} className={cx(x.key === i.key && "bg-panel")}><td><button type="button" aria-pressed={x.key === i.key} className="text-left hover:underline" onClick={() => setSel(x.key)}>{x.name}</button><span className="block text-sm text-muted">{t(`freq_${x.frequency}`)}{x.status === "error" && <span className="text-red">. {t("Last fetch failed")}</span>}</span></td><td className="r num font-medium">{x.latest ? fmtInd(x.latest.value, x.unit) : "–"}</td><td className="r num text-muted">{x.previous ? fmtInd(x.previous.value, x.unit) : "–"}</td><td className="r hidden text-muted sm:table-cell">{x.latest && day(x.latest.period, lang, x.frequency === "daily" || x.frequency === "event" ? "short" : "month")}</td></tr>))}</tbody></table></div>
-          <div className="xl:sticky xl:top-8 xl:self-start"><Chart title={i.name} zero={false} fmt={(v) => fmtInd(v, i.unit)} rows={i.points.map(([p, v]) => ({ label: day(p, lang, "month"), v }))} series={[{ key: "v", name: i.unit === "%" ? "%" : i.unit, color: C.green }]} note={<><Source name={i.source} url={i.url} /><br />{t("Last updated here")}: {day(i.last_success, lang)}. {t("Unit")}: {t(i.unit)}.{i.error && <span className="block text-red">{i.error}</span>}</>} /></div>
+            <tr key={x.key} className={cx(x.key === i.key && "bg-panel")}><td><button type="button" aria-pressed={x.key === i.key} className="text-left hover:underline" onClick={() => setSel(x.key)}>{x.name}</button><span className="block text-sm text-muted">{t(`freq_${x.frequency}`)}{x.status === "error" && <span className="text-red">. {t("Last fetch failed")}</span>}</span></td><td className="r num font-medium">{x.latest ? fmtInd(x.latest.value, x.unit) : "–"}</td><td className="r num text-muted">{x.previous ? fmtInd(x.previous.value, x.unit) : "–"}</td><td className="r hidden text-muted sm:table-cell">{x.latest && period(x.latest.period, x.frequency, lang)}</td></tr>))}</tbody></table></div>
+          <div className="xl:sticky xl:top-8 xl:self-start"><Chart title={i.name} zero={false} fmt={(v) => fmtInd(v, i.unit)} rows={i.points.map(([p, v]) => ({ label: period(p, i.frequency, lang), v }))} series={[{ key: "v", name: t(i.unit), color: C.green }]} note={<><Source name={i.source} url={i.url} /><br />{t("Last updated here")}: {day(i.last_success, lang)}. {t("Unit")}: {t(i.unit)}.{i.error && <span className="block text-red">{i.error}</span>}</>} /></div>
         </div>)}
     </>
   );

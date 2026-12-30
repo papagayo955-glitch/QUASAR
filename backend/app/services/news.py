@@ -36,6 +36,7 @@ def clean(text: str, limit: int = 1200) -> str:
     text = re.sub(r"(?is)<(script|style).*?</\1>", " ", text or "")
     text = html.unescape(re.sub(r"<[^>]+>", " ", text))
     text = " ".join(text.split())
+    text = re.sub(r"(?<=[a-zé0-9%)])([.!?])(?=[A-ZÀ-Ý][a-zé'’ ])", r"\1 ", text)  # feeds often drop the space between paragraphs
     if text.startswith("arXiv:") and "Abstract:" in text:
         text = text.split("Abstract:", 1)[1].strip()
     return text if len(text) <= limit else text[:limit].rsplit(" ", 1)[0] + "…"

@@ -122,7 +122,7 @@ export function Tabs<V extends string>({ label, value, onChange, options }: { la
   return (
     <div role="group" aria-label={label} className="flex flex-wrap gap-x-6 border-b border-line">
       {options.map(([v, l]) => (
-        <button key={v} type="button" aria-pressed={v === value} onClick={() => onChange(v)}
+        <button key={v} type="button" data-tab={v} aria-pressed={v === value} onClick={() => onChange(v)}
           className={cx("-mb-px min-h-10 border-b-2", v === value ? "border-green font-medium" : "border-transparent text-muted hover:text-ink")}>{l}</button>
       ))}
     </div>
@@ -176,8 +176,8 @@ export function useAction() {
 }
 
 export function ErrorNote({ text }: { text?: string }) {
-  const { t } = useT();
-  return text ? <p role="alert" className="mt-3 rounded-md bg-[#2a1614] px-3 py-2 text-red">{t(text)}</p> : null;
+  const { note } = useT();
+  return text ? <p role="alert" className="mt-3 rounded-md bg-[#2a1614] px-3 py-2 text-red">{note(text)}</p> : null;
 }
 
 export function Section({ title, aside, children, className, note }: { title: string; aside?: ReactNode; note?: ReactNode; children: ReactNode; className?: string }) {

@@ -22,6 +22,8 @@ export default function Reports() {
   const options = kind === "income_expense" ? { granularity: gran } : kind === "salary" ? { nets: nets.split(";").map(parseNumber).filter((x) => x && x > 0) } : {};
   const body = { kind, anchor: anchor || today(), options };
   const { data: r, error } = useCalc<Report>("/reports/preview", body);
+  const cellText = (c: string | number | null) => (typeof c === "string" && /^\d{4}-\d{2}(-\d{2})?$/.test(c) ? day(c, lang) : c);
+  const right = (b: Extract<Block, { type: "table" }>, j: number) => b.money.includes(j) || (b.rows.length > 0 && b.rows.every((x) => typeof x[j] === "number" || (typeof x[j] === "string" && (x[j] as string).endsWith("%"))));
   return (
     <>
       <PageHead title={t("Reports")} intro={t("Preview a report, then export it with its tables, charts and calculation notes.")} />
@@ -34,9 +36,9 @@ export default function Reports() {
       </div>
       <ErrorNote text={act.error} />
       {!r ? <Loading error={error} /> : (
-        <article className="max-w-4xl space-y-7"><header><h2 className="font-serif !text-[1.7rem] !font-medium">{r.title}</h2><p className="text-muted">{r.period}{r.period && ", "}{t("generated on")} {day(r.generated, lang)}</p></header>
+        <article className="max-w-4xl space-y-7"><header><h2 className="font-serif !text-[1.7rem] !font-medium">{r.title}</h2><p className="text-muted">{cellText(r.period)}{r.period && ", "}{t("generated on")} {day(r.generated, lang)}</p></header>
           {r.blocks.map((b, i) => b.type === "text" ? <p key={i} className="max-w-[75ch] break-words">{b.text}</p> : b.type === "chart" ? b.labels.length > 0 && <Chart key={i} title={b.title} kind={b.kind} rows={b.labels.map((l, j) => ({ label: day(l, lang), ...Object.fromEntries(b.series.map((s, k) => [`s${k}`, s.values[j]])) }))} series={b.series.map((s, k) => ({ key: `s${k}`, name: s.name, color: COLORS[k % 4], dash: kind === "forecast" }))} /> : (
-            <section key={i}><h3 className="mb-1">{b.title}</h3><div className="overflow-x-auto"><table className="data w-full"><thead><tr>{b.columns.map((c, j) => <th key={j} scope="col" className={b.money.includes(j) ? "r" : undefined}>{c}</th>)}</tr></thead><tbody>{b.rows.map((row, k) => <tr key={k}>{row.map((c, j) => <td key={j} className={b.money.includes(j) ? "r num" : undefined}>{typeof c === "number" && b.money.includes(j) ? money(c, { cents: true }) : c}</td>)}</tr>)}</tbody></table></div></section>))}
+            <section key={i}><h3 className="mb-1">{b.title}</h3><div className="overflow-x-auto"><table className="data w-full"><thead><tr>{b.columns.map((c, j) => <th key={j} scope="col" className={right(b, j) ? "r" : undefined}>{c}</th>)}</tr></thead><tbody>{b.rows.map((row, k) => <tr key={k}>{row.map((c, j) => <td key={j} className={right(b, j) ? "r num" : undefined}>{typeof c === "number" && b.money.includes(j) ? money(c, { cents: true }) : cellText(c)}</td>)}</tr>)}</tbody></table></div></section>))}
           <footer className="border-t border-line pt-3 text-sm text-muted">{r.basis.map((x) => <p key={x}>{x}</p>)}</footer></article>)}
     </>
   );

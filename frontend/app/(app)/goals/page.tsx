@@ -50,7 +50,7 @@ export default function Goals() {
                 {g.status !== "active" ? <Tag>{g.status === "done" ? t("Reached") : t("Paused")}</Tag> : g.remaining === 0 ? <Tag tone="good">{t("Reached")}</Tag> : g.on_track ? <Tag tone="good">{t("On track")}</Tag> : <Tag tone="watch">{g.months_late > 0 ? t("{n} months late", { n: g.months_late }) : t("No contribution planned")}</Tag>}</div>
               <div className="my-3 flex items-center gap-3"><div className="flex-1"><Progress value={g.progress} label={g.name} /></div><span className="num text-sm">{percent(g.progress)}</span></div>
               <dl className="grid grid-cols-2 gap-x-6 gap-y-3 sm:grid-cols-4">
-                <div><dt className="text-sm text-muted">{t("Saved")}</dt><dd className="num">{money(g.saved_amount)} / {money(g.target_amount)}</dd></div><div><dt className="text-sm text-muted">{t("Remaining")}</dt><dd className="num">{money(g.remaining)}</dd></div>
+                <div><dt className="text-sm text-muted">{t("Saved so far")}</dt><dd className="num">{money(g.saved_amount)} / {money(g.target_amount)}</dd></div><div><dt className="text-sm text-muted">{t("Remaining")}</dt><dd className="num">{money(g.remaining)}</dd></div>
                 <div><dt className="text-sm text-muted">{t("Needed each month")}</dt><dd><Figure f={g.required_monthly} /> <span className="text-sm text-muted">{t("planned")} {money(g.monthly_contribution)}</span></dd></div><div><dt className="text-sm text-muted">{t("Projected date")}</dt><dd><Figure f={g.projected_date} /></dd></div></dl>
               <div className="-ml-2 mt-3 flex gap-1"><Button look="quiet" onClick={() => setOpen(g)}>{t("Edit")}</Button><Button look="quiet" onClick={() => setDel(g)}>{t("Delete")}</Button></div>
             </li>))}</ul>

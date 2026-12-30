@@ -2,6 +2,7 @@
 
 import csv
 import io
+import re
 import zipfile
 from datetime import date, timedelta
 from typing import Any
@@ -266,10 +267,11 @@ def to_pdf(r: dict[str, Any]) -> bytes:
     small = ParagraphStyle("s", parent=body, fontSize=8, leading=11, textColor=soft)
 
     def clean(s: Any) -> str:
-        s = str(s).replace("\u202f", "\u00a0").replace("\u2212", "-").replace("–", "-")
+        s = re.sub(r"\b(\d{4})-(\d{2})-(\d{2})\b", r"\3/\2/\1", str(s))
+        s = re.sub(r"^(\d{4})-(\d{2})$", r"\2/\1", s).replace("\u202f", "\u00a0").replace("\u2212", "-").replace("–", "-")
         return escape(s.encode("cp1252", "replace").decode("cp1252"))
 
-    flow: list[Any] = [Paragraph(clean(r["title"]), h1), Paragraph(clean(f"{r['period']}{', ' if r['period'] else ''}{'généré le' if r['language'] == 'fr' else 'generated on'} {r['generated']}"), small), Spacer(1, 5 * mm)]
+    flow: list[Any] = [Paragraph(clean(r["title"]), h1), Paragraph(clean(f"{re.sub(r'^(\d{4})-(\d{2})$', r'\2/\1', r['period'])}{', ' if r['period'] else ''}{'généré le' if r['language'] == 'fr' else 'generated on'} {r['generated']}"), small), Spacer(1, 5 * mm)]
     width = A4[0] - 40 * mm
     for b in r["blocks"]:
         if b["type"] == "text":

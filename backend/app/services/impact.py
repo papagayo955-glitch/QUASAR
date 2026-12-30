@@ -186,14 +186,23 @@ GOAL_TOPICS = {"moving": ["housing"], "property": ["housing", "rates"], "car": [
                "education": ["ai_work"], "career": ["employment", "ai_work"], "independence": ["markets", "rates", "inflation"], "emergency": ["employment"]}
 
 
+SCOPE = {"france": ("France", "France"), "europe": ("Europe", "Europe"), "global": ("Global or not specified", "Mondiale ou non précisée"),
+         "country": ("Another country", "Un autre pays")}
+EVIDENCE = {"primary": ("primary source", "source primaire"), "corroborated": ("several independent sources", "plusieurs sources indépendantes"),
+            "peer_reviewed": ("peer-reviewed", "évalué par des pairs"), "single_source": ("a single source", "une seule source"), "preprint": ("preprint", "prépublication")}
+
+
 def relevance(ev: dict[str, Any], x: dict[str, Any], lang: str) -> dict[str, Any]:
     """0-100 with every factor listed: exposure (50), geography (25), goals (15), source strength (10)."""
     topics = [t for t in ev["topics"] if t in T]
     if not topics:
         return {"score": 0, "level": "none", "factors": [], "topic": None}
+    from .taxonomy import in_headline
+    head = {t for t in topics if in_headline(t, ev["title"])}
     exp = {t: _amount(t, x, lang) for t in topics}
-    top = max(topics, key=lambda t: exp[t][0])
-    share = exp[top][0]
+    weight = {t: exp[t][0] * (1 if t in head else 0.45) for t in topics}  # a passing mention counts for less than the subject
+    top = max(topics, key=lambda t: weight[t])
+    share = weight[top]
     home = x["country"]
     euro = home in {"FR", "DE", "ES", "IT", "PT", "BE", "NL", "LU", "IE", "AT", "FI", "GR", "HR", "SK", "SI", "EE", "LV", "LT", "CY", "MT", "BG"}
     geo = {"france": 25 if home == "FR" else 3, "europe": 18 if euro else 5, "global": 9, "country": 3}[ev["scope"]]
@@ -210,12 +219,13 @@ def relevance(ev: dict[str, Any], x: dict[str, Any], lang: str) -> dict[str, Any
         src = min(src, 2)
     score = round(share * 50 + geo + (15 if goals else 0) + src)
     from .taxonomy import TOPICS
-    name = TOPICS[top][1 if lang == "fr" else 0]
+    i = 1 if lang == "fr" else 0
+    name = TOPICS[top][i]
     factors = [
         {"label": L(lang, f"Your exposure to {name.lower()}", f"Votre exposition : {name.lower()}"), "points": round(share * 50), "max": 50, "detail": exp[top][1]},
-        {"label": L(lang, "Where it happens", "Lieu de l'événement"), "points": geo, "max": 25, "detail": ev["scope"]},
+        {"label": L(lang, "Where it happens", "Lieu de l'événement"), "points": geo, "max": 25, "detail": SCOPE[ev["scope"]][i]},
         {"label": L(lang, "Your goals", "Vos objectifs"), "points": 15 if goals else 0, "max": 15, "detail": ", ".join(goals)},
-        {"label": L(lang, "Strength of the source", "Solidité de la source"), "points": src, "max": 10, "detail": ev["evidence_quality"]},
+        {"label": L(lang, "Strength of the source", "Solidité de la source"), "points": src, "max": 10, "detail": EVIDENCE[ev["evidence_quality"]][i] if ev["evidence_quality"] in EVIDENCE else ""},
     ]
     return {"score": score, "level": "high" if score >= 60 else "moderate" if score >= 38 else "low", "factors": factors, "topic": top}
 
@@ -227,8 +237,7 @@ def analysis(ev: dict[str, Any], x: dict[str, Any], lang: str) -> dict[str, Any]
         return None
     i = 1 if lang == "fr" else 0
     d = T[t]
-    scope = {"france": ("France", "France"), "europe": ("Europe", "Europe"), "global": ("Global or not specified", "Mondiale ou non précisée"),
-             "country": ("Another country", "Un autre pays")}[ev["scope"]][i]
+    scope = SCOPE[ev["scope"]][i]
     conf = {"primary": "high", "corroborated": "medium", "peer_reviewed": "medium"}.get(ev["evidence_quality"], "low")
     if ev["status"] in ("speculation", "allegation", "analysis"):
         conf = "low"
