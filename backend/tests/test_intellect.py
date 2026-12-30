@@ -299,6 +299,27 @@ def test_connections_are_typed_sourced_and_limited(api: TestClient, world: dict[
     assert {x["a"], x["b"]} == {"energy", "conflict"} and x["type"] and x["url"].startswith("https://") and x["limit"]
 
 
+def test_fields_can_be_removed_and_added(api: TestClient, world: dict[str, int]) -> None:
+    before = api.get("/api/observatory").json()["items"]
+    gone = before[0]["domain"]
+    assert next(f for f in api.put(f"/api/observatory/fields/{gone}?removed=true").json() if f["key"] == gone)["removed"]
+    left = api.get("/api/observatory").json()["items"]
+    assert left and gone not in {e["domain"] for e in left}
+    assert api.post("/api/observatory/fields", json={"name": "Mine", "words": ["a", " "]}).status_code == 422
+    word = max(before[0]["title"].split(), key=len)
+    own = api.post("/api/observatory/fields", json={"name": "Mine", "words": [word]}).json()[-1]
+    back = api.get(f"/api/observatory?domain={own['key']}").json()["items"]
+    assert before[0]["id"] in {e["id"] for e in back} and all("Mine" in e["own_fields"] for e in back)
+    api.put("/api/briefing", json={"frequency": "daily", "domains": [own["key"], gone]})  # saving the briefing keeps the fields
+    assert api.get("/api/briefing").json()["prefs"]["domains"] == [own["key"]]
+    b = api.post("/api/briefing").json()
+    assert {i["id"] for s in b["sections"] for i in s["items"]} == {e["id"] for e in back}
+    assert own["key"] not in {f["key"] for f in api.put(f"/api/observatory/fields/{own['key']}?removed=true").json()}
+    api.put(f"/api/observatory/fields/{gone}?removed=false")
+    assert len(api.get("/api/observatory").json()["items"]) == len(before)
+    assert api.put("/api/observatory/fields/nonsense?removed=true").status_code == 404
+
+
 def test_briefing_respects_preferences_and_schedule(api: TestClient, world: dict[str, int], db) -> None:
     b = api.get("/api/briefing").json()["briefing"]
     ids = [i["id"] for s in b["sections"] for i in s["items"]]

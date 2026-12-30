@@ -14,7 +14,7 @@ from ..knowledge.exercises import ARGUMENTS
 from ..knowledge.questions import QUESTIONS
 from ..models import Briefing, Event, EventRevision, IntellectState, NewsState, now
 from ..services import mind, news, observatory
-from ..services.taxonomy import DOMAINS
+from ..services.taxonomy import norm
 from .intellect import unresolved
 
 router = APIRouter(tags=["observatory"])
@@ -37,17 +37,34 @@ def my_states(c: Ctx) -> dict[int, str]:
     return {s.event_id: s.state for s in c.db.scalars(select(NewsState).where(NewsState.user_id == c.user.id))}
 
 
+def my_fields(c: Ctx) -> observatory.Fields:
+    st = c.db.get(IntellectState, c.user.id)
+    return observatory.Fields(st.briefing if st else None, c.lang)
+
+
+def save_prefs(c: Ctx, **change: Any) -> None:
+    st = c.db.get(IntellectState, c.user.id)
+    if not st:
+        st = IntellectState(user_id=c.user.id, briefing={})
+        c.db.add(st)
+    st.briefing = {**(st.briefing or {}), **change}
+    c.db.commit()
+
+
 @router.get("/observatory")
 def events(c: Ctx = Depends(), period: Literal["24h", "7d", "30d", "365d", "custom"] = "7d", start: date | None = None, end: date | None = None, domain: str = "", status: str = "",
            scope: str = "", following: bool = False, q: str = "", sort: Literal["significance", "date"] = "significance", limit: int = 60) -> dict[str, Any]:
     since, until = window(period, start, end)
     states = my_states(c)
-    domains = [d for d in domain.split(",") if d in DOMAINS] or None
-    rows = [slim(e, states) for e in news.load_events(c.db, since, until, domains, limit=1500, search=q[:100]) if states.get(e["id"]) != "dismissed" and (not status or e["status"] == status) and (not scope or e["scope"] == scope) and (not following or states.get(e["id"]) == "following")]
+    fields = my_fields(c)
+    found = news.load_events(c.db, since, until, limit=1500, search=q[:100])
+    if not following or domain:  # an event someone follows stays findable after its field is removed
+        found = fields.pick(found, fields.valid(domain.split(",")))
+    rows = [slim(e, states) for e in found if states.get(e["id"]) != "dismissed" and (not status or e["status"] == status) and (not scope or e["scope"] == scope) and (not following or states.get(e["id"]) == "following")]
     counts: dict[str, int] = {}
     for e in rows:
         counts[e["domain"]] = counts.get(e["domain"], 0) + 1
-    rows.sort(key=lambda e: (-e["significance"], e["last_published"]) if sort == "significance" else (0, e["last_published"]), reverse=sort == "date")
+    rows.sort(key=lambda e: (e["significance"] if sort == "significance" else 0, e["last_published"]), reverse=True)
     return {"items": rows[:min(max(limit, 1), 300)], "total": len(rows), "counts": counts, "freshness": news.freshness(c.db)}
 
 
@@ -55,10 +72,10 @@ def events(c: Ctx = Depends(), period: Literal["24h", "7d", "30d", "365d", "cust
 def timeline(c: Ctx = Depends(), period: Literal["24h", "7d", "30d", "365d", "custom"] = "7d", start: date | None = None, end: date | None = None, domain: str = "", per_day: int = 5) -> dict[str, Any]:
     """The most significant events of each day, with the number left out."""
     since, until = window(period, start, end)
-    domains = [d for d in domain.split(",") if d in DOMAINS] or None
+    fields = my_fields(c)
     days: dict[str, list[dict[str, Any]]] = {}
     states = my_states(c)
-    for e in news.load_events(c.db, since, until, domains, limit=3000):
+    for e in fields.pick(news.load_events(c.db, since, until, limit=3000), fields.valid(domain.split(","))):
         days.setdefault(e["first_published"][:10], []).append(slim(e, states))
     out = [{"date": d, "count": len(v), "items": sorted(v, key=lambda e: -e["significance"])[:min(max(per_day, 1), 20)]} for d, v in sorted(days.items(), reverse=True)]
     first = c.db.scalar(select(Event.first_published).order_by(Event.first_published).limit(1))
@@ -67,8 +84,47 @@ def timeline(c: Ctx = Depends(), period: Literal["24h", "7d", "30d", "365d", "cu
 
 @router.get("/observatory/connections")
 def connections(c: Ctx = Depends(), period: Literal["24h", "7d", "30d", "365d"] = "7d") -> dict[str, Any]:
-    evs = news.load_events(c.db, window(period, None, None)[0], limit=1500)
+    evs = my_fields(c).pick(news.load_events(c.db, window(period, None, None)[0], limit=1500))
     return {"items": observatory.connections(evs, c.lang), "library": [observatory.link_view(k, c.lang) for k in observatory.LINKS], "events": len(evs)}
+
+
+class OwnField(BaseModel):
+    name: str = Field(min_length=1, max_length=60)
+    words: list[str] = Field(min_length=1, max_length=20)
+
+
+@router.get("/observatory/fields")
+def fields(c: Ctx = Depends()) -> list[dict[str, Any]]:
+    return my_fields(c).view()
+
+
+@router.post("/observatory/fields", status_code=201)
+def add_field(body: OwnField, c: Ctx = Depends()) -> list[dict[str, Any]]:
+    words = list(dict.fromkeys(w.strip() for w in body.words if len(norm(w).strip()) >= 3))
+    if not words or not body.name.strip() or max(map(len, words)) > 60:
+        raise HTTPException(422, "Give a name and at least one word of three letters or more.")
+    f = my_fields(c)
+    if len(f.own) >= 20:
+        raise HTTPException(409, "You already have twenty fields of your own. Remove one first.")
+    n = max([int(x["key"].removeprefix("own_")) for x in f.own], default=0) + 1
+    save_prefs(c, own=[*f.own, {"key": f"own_{n}", "name": body.name.strip(), "words": words}])
+    return my_fields(c).view()
+
+
+@router.put("/observatory/fields/{key}")
+def show_field(key: str, removed: bool, c: Ctx = Depends()) -> list[dict[str, Any]]:
+    """Removes a field from this person's observatory, or puts it back. Their own fields are deleted."""
+    f = my_fields(c)
+    known = {x["key"]: x for x in f.view()}
+    if key not in known:
+        raise HTTPException(404, "Unknown field.")
+    if removed and len([x for x in known.values() if not x["removed"] and x["key"] != key]) == 0:
+        raise HTTPException(409, "Keep at least one field.")
+    if known[key]["words"]:
+        save_prefs(c, own=[x for x in f.own if not (removed and x["key"] == key)])
+    else:
+        save_prefs(c, removed=sorted(f.removed | {key} if removed else f.removed - {key}))
+    return my_fields(c).view()
 
 
 @router.get("/observatory/{id_}")
@@ -114,19 +170,15 @@ def current(c: Ctx) -> Briefing | None:
 @router.get("/briefing")
 def briefing(c: Ctx = Depends(), id: int | None = None) -> dict[str, Any]:
     st = c.db.get(IntellectState, c.user.id)
-    prefs = {"frequency": "daily", "domains": [], **(st.briefing if st else {})}
+    saved = st.briefing if st and st.briefing else {}
+    prefs = {"frequency": saved.get("frequency", "daily"), "domains": my_fields(c).valid(saved.get("domains", []))}
     b = next((x for x in briefings(c, 60) if x.id == id), None) if id else current(c)
     return {"briefing": view(b) if b else None, "prefs": prefs, "past": [{"id": x.id, "created_at": x.created_at.isoformat()} for x in briefings(c, 30)]}
 
 
 @router.put("/briefing", status_code=204)
 def set_prefs(body: BriefingPrefs, c: Ctx = Depends()) -> None:
-    st = c.db.get(IntellectState, c.user.id)
-    if not st:
-        st = IntellectState(user_id=c.user.id)
-        c.db.add(st)
-    st.briefing = {"frequency": body.frequency, "domains": [d for d in body.domains if d in DOMAINS]}
-    c.db.commit()
+    save_prefs(c, frequency=body.frequency, domains=my_fields(c).valid(body.domains))
 
 
 @router.post("/briefing")
@@ -141,7 +193,7 @@ def home(c: Ctx = Depends(), view_: Literal["world", "global", "philosophy", "sc
     fr = c.lang == "fr"
     states = my_states(c)
     domains = observatory.VIEWS.get(view_)
-    evs = [slim(e, states) for e in news.load_events(c.db, now() - timedelta(days=7), domains=list(domains) if domains else None, limit=800) if states.get(e["id"]) != "dismissed"]
+    evs = [slim(e, states) for e in my_fields(c).pick(news.load_events(c.db, now() - timedelta(days=7), domains=list(domains) if domains else None, limit=1500)) if states.get(e["id"]) != "dismissed"]
     interest = m.domains() if view_ == "world" else {}
     evs.sort(key=lambda e: -(e["significance"] + min(interest.get(e["domain"], 0) * 3, 15) + (25 if e["state"] == "following" else 0)))
     developing = [e for e in evs if e["state"] == "following" or (e["status"] in ("developing", "allegation", "confirmed") and len(e["articles"]) > 1)][:6]

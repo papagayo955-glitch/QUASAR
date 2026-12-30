@@ -6,7 +6,7 @@ from .common import strip_accents
 
 DOMAINS: dict[str, tuple[str, str, str]] = {
     "geopolitics": ("Geopolitics", "Géopolitique", r"diplomat|sanction|foreign minister|foreign policy|summit|\bnato\b|\botan\b|kremlin|beijing|treaty|embassy|geopoliti|bilateral|president \w+ (?:meets|visits)|sommet|affaires etrangeres|\bun security council\b|election"),
-    "conflict": ("Wars and conflicts", "Guerres et conflits", r"\bwar\b|ceasefire|airstrike|missile|troops|invasion|frontline|\bshelling|peacekeep|hostage|\bguerre\b|cessez.le.feu|frappe|offensive militaire|drone attack|gaza|insurgent|displaced"),
+    "conflict": ("Wars and conflicts", "Guerres et conflits", r"\bwar\b|ceasefire|airstrike|missile|troops|invasion|frontline|\bshelling|strikes? (?:on|against|kill)|(?:russian|us|israeli) (?:air)?strikes?|peacekeep|hostage|\bguerre\b|cessez.le.feu|frappe|offensive militaire|drone attack|gaza|insurgent|displaced"),
     "economics": ("Economics", "Économie", r"econom|inflation|\bgdp\b|\bpib\b|recession|growth|croissance|unemploy|chomage|wage|salaire|consumer price|prix a la consommation|tariff|trade|exports?|budget|deficit|\bdebt\b|\bdette\b|pouvoir d.achat|cost of living|menages|household spending|commerce|\bprices?\b|jobs"),
     "markets": ("Markets and monetary policy", "Marchés et politique monétaire", r"central bank|\becb\b|\bbce\b|federal reserve|\bfed\b|interest rates?|taux directeur|monetary|monetaire|\bbonds?\b|\byields?\b|stock market|shares|bourse|cac 40|euribor|\bbanks?\b|investors|\bfomc\b|credit"),
     "science": ("Science", "Science", r"scientist|researchers|physic|quantum|chemist|biolog|discover|experiment|species|fossil|genom|\bcern\b|scientifique|chercheurs"),
@@ -15,7 +15,7 @@ DOMAINS: dict[str, tuple[str, str, str]] = {
     "organized_crime": ("Organised crime", "Crime organisé", r"mafia|cartel|organi[sz]ed crime|traffick|smuggl|money launder|blanchiment|trafic de|narco|crime (?:group|ring|network)|gang"),
     "corruption": ("Corruption and power", "Corruption et pouvoir", r"corrupt|bribe|embezzl|oligarch|kickback|pot.de.vin|detournement de fonds|offshore|shell compan|abuse of power|conflict of interest"),
     "radicalization": ("Radicalisation and extremism", "Radicalisation et extrémisme", r"extremis|terroris|radicali|jihad|far.right|far.left|neo.nazi|hate group|attentat"),
-    "society": ("Sociology and demographics", "Sociologie et démographie", r"population|demograph|birth rate|fertility|natalite|migra|inequal|inegal|ageing|vieillissement|census|recensement|poverty|pauvrete|habitants|gender|protest|strike|greve"),
+    "society": ("Sociology and demographics", "Sociologie et démographie", r"population|demograph|birth rate|fertility|natalite|migra|inequal|inegal|ageing|vieillissement|census|recensement|poverty|pauvrete|habitants|gender|protest|(?<!russian )(?<!israeli )strikes?\b(?! on| against| kill)|greve"),
     "philosophy": ("Philosophy and ideas", "Philosophie et idées", r"philosoph|ethic|moral|consciousness|conscience|epistemolog|metaphysic|meaning of|existential|stoic|\bkant\b|nietzsche|free will"),
     "history": ("History and archaeology", "Histoire et archéologie", r"archaeolog|archeolog|ancient|medieval|roman empire|neolithic|holocene|excavat|historian|bronze age|century.old|tomb"),
     "climate": ("Environment and climate", "Environnement et climat", r"climat|global warming|emission|carbon|biodivers|deforest|flood|inondation|drought|secheresse|wildfire|heatwave|canicule|pollution|\bel nino\b|hurricane|\bstorms?\b|tempete|typhoon|cyclone"),
@@ -23,7 +23,7 @@ DOMAINS: dict[str, tuple[str, str, str]] = {
     "cybersecurity": ("Cybersecurity", "Cybersécurité", r"cyber|hack|ransomware|malware|phishing|data breach|botnet|vulnerabilit|zero.day|fuite de donnees|ddos|spyware"),
     "law": ("International law and legislation", "Droit et législation", r"\bcourt\b|tribunal|legislat|\blaws?\b|\bloi\b|human rights|droits humains|\bicc\b|\bicj\b|ruling|lawsuit|prosecut|regulation|parliament|decret|justice"),
     "culture": ("Culture and arts", "Culture et arts", r"film|cinema|novel|book|roman|museum|musee|music|album|artist|theatre|literat|festival|exhibition|exposition|actor|painting|\btv\b"),
-    "space": ("Space and astronomy", "Espace et astronomie", r"\bnasa\b|spacecraft|astronaut|telescope|galax|planet|\bmoon\b|\blune\b|\bmars\b|orbit|asteroid|rocket|satellite|black hole|supernova|\besa\b|stellar"),
+    "space": ("Space and astronomy", "Espace et astronomie", r"\bnasa\b|spacecraft|astronaut|telescope|galax|planet|\bmoon\b|\blune\b|\bmars\b|orbit|asteroid|rocket|satellite|black hole|supernova|sortie spatiale|\biss\b|spationaute|\besa\b|stellar"),
     "education": ("Education and research", "Éducation et recherche", r"school|universit|student|teacher|ecole|enseign|education|exam|curriculum|etudiant|bachelier|tuition"),
 }
 

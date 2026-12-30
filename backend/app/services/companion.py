@@ -13,6 +13,7 @@ from ..models import now
 from . import llm, news, reasoning
 from .common import L
 from .mind import EDGE_NAMES, Mind, concept_view, describe, index, mentioned, name
+from .observatory import Fields
 from .taxonomy import DOMAINS, norm
 
 _NEWS = re.compile(r"\b(news|today|this week|happening|latest|developments?|actualite|aujourd.hui|cette semaine|nouvelles|se passe)\b")
@@ -44,7 +45,7 @@ def answer_local(db: Session, m: Mind, mode: str, text: str) -> dict[str, Any]:
     ks = mentioned(text)
     if _NEWS.search(t):
         doms = [d for d, v in DOMAINS.items() if any(w in t for w in norm(f"{v[0]} {v[1]}").split() if len(w) > 4)]
-        evs = sorted(news.load_events(db, now() - timedelta(days=7), domains=doms or None, limit=300), key=lambda e: -e["significance"])[:4]
+        evs = sorted(Fields(m.state.briefing if m.state else None, lang).pick(news.load_events(db, now() - timedelta(days=7), domains=doms or None, limit=600)), key=lambda e: -e["significance"])[:4]
         if evs:
             parts.append(L(lang, "These are the most significant stored developments of the last seven days", "Voici les développements enregistrés les plus significatifs des sept derniers jours") + (f" ({', '.join(DOMAINS[d][lang == 'fr'] for d in doms)})" if doms else "") + ":")
             parts.append("\n".join(f"- [{e['title']}]({e['articles'][0]['url']}), {e['articles'][0]['source']}, {e['last_published'][:10]}" for e in evs))

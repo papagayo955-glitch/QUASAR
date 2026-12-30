@@ -281,5 +281,5 @@ export function Tag({ tone = "note", children }: { tone?: keyof typeof TONES; ch
 
 export function Source({ name, url, date }: { name: string; url?: string; date?: string }) {
   const { lang, t } = useT();
-  return <span className="text-sm text-muted">{t("Source")}: {url ? <a className="link" href={url} target="_blank" rel="noopener noreferrer">{name}</a> : name}{date && `, ${/^\d{4}-\d\d/.test(date) ? day(date.slice(0, 10), lang) : date}`}</span>;
+  return <span className="text-sm text-muted">{t("Source")}{t(":")} {url ? <a className="link" href={url} target="_blank" rel="noopener noreferrer">{name}</a> : name}{date && `, ${/^\d{4}-\d\d/.test(date) ? day(date.slice(0, 10), lang) : date}`}</span>;
 }

@@ -24,7 +24,7 @@ export default function Observatory() {
   if (event) return <Report id={event} onBack={() => q.set({ view: tab === "events" ? null : tab })} />;
   return (
     <>
-      <PageHead title={t("Global observatory")} intro={t("Significant developments in twenty fields, with their sources and how sure the reporting is.")} />
+      <PageHead title={t("Global observatory")} intro={t("Significant developments field by field, with their sources and how sure the reporting is.")} />
       <Tabs label={t("View")} value={tab} onChange={(v) => q.set({ view: v === "events" ? null : v })} options={[["events", t("Events")], ["timeline", t("Timeline")], ["links", t("Links between fields")], ["briefing", t("Daily briefing")], ["sources", t("Sources")]]} />
       <div className="pt-7">{tab === "events" && <Events />}{tab === "timeline" && <Timeline />}{tab === "links" && <Links />}{tab === "briefing" && <Briefing />}{tab === "sources" && <SourcesPanel />}</div>
     </>
@@ -44,11 +44,40 @@ function PeriodFields({ p, set }: { p: { period: Period; start: string; end: str
     {p.period === "custom" && <><TextField label={t("From date")} type="date" value={p.start} onChange={(v) => set({ ...p, start: v })} /><TextField label={t("To date")} type="date" min={p.start} value={p.end} onChange={(v) => set({ ...p, end: v })} /></>}</>;
 }
 
+type FieldT = { key: string; name: string; words: string[] | null; removed: boolean };
+const useFields = () => useApi<FieldT[]>("/observatory/fields").data ?? [];
+
+function FieldEditor() {
+  const { t } = useT();
+  const refresh = useRefresh();
+  const act = useAction();
+  const fields = useFields();
+  const [n, setN] = useState({ name: "", words: "" });
+  const go = (f: () => Promise<unknown>) => act.run(async () => { await f(); await refresh(); });
+  const show = (k: string, removed: boolean) => go(() => send("PUT", `/observatory/fields/${k}?removed=${removed}`));
+  const gone = fields.filter((x) => x.removed);
+  return (
+    <details className="mt-3"><summary className="w-fit text-muted hover:text-ink">{t("Add or remove fields")}</summary>
+      <div className="mt-3 max-w-3xl rounded-xl bg-panel p-5">
+        <p className="text-sm text-muted">{t("A removed field disappears from your events, timeline and briefing. The news itself stays stored, so you can put it back.")}</p>
+        <ul className="mt-3 flex flex-wrap gap-2">{fields.filter((x) => !x.removed).map((x) => <li key={x.key} className="flex items-center gap-1 rounded-md bg-raised py-1 pl-2.5 pr-1 text-sm" title={x.words?.join(", ")}>{x.name}<button type="button" className="grid size-6 place-items-center rounded text-muted hover:text-ink" aria-label={t("Remove {x}", { x: x.name })} onClick={() => show(x.key, true)}>×</button></li>)}</ul>
+        {gone.length > 0 && <div className="mt-4"><h3 className="text-sm text-muted">{t("Removed")}</h3><ul className="mt-1.5 flex flex-wrap gap-2">{gone.map((x) => <li key={x.key}><Button look="quiet" onClick={() => show(x.key, false)}>{t("Put back {x}", { x: x.name })}</Button></li>)}</ul></div>}
+        <form className="mt-5 grid items-end gap-3 sm:grid-cols-[12rem_1fr_auto]" onSubmit={(e) => { e.preventDefault(); go(async () => { await send("POST", "/observatory/fields", { name: n.name, words: n.words.split(",").map((w) => w.trim()).filter(Boolean) }); setN({ name: "", words: "" }); }); }}>
+          <TextField label={t("New field")} value={n.name} onChange={(v) => setN({ ...n, name: v })} required maxLength={60} />
+          <TextField label={t("Words to look for, separated by commas")} value={n.words} onChange={(v) => setN({ ...n, words: v })} required maxLength={600} />
+          <Button type="submit" busy={act.busy}>{t("Add")}</Button>
+        </form>
+        <p className="mt-2 text-sm text-muted">{t("Your field collects events whose headline or summary contains a word beginning with one of these.")}</p><ErrorNote text={act.error} />
+      </div>
+    </details>
+  );
+}
+
 function Events() {
   const { t } = useT();
   const refresh = useRefresh();
   const act = useAction();
-  const { data: domains } = useApi<Record<string, string>>("/domains");
+  const fields = useFields();
   const { p, set, ready, qs } = usePeriod("7d");
   const [f, setF] = useState({ domain: "", status: "", scope: "", q: "", sort: "significance", following: false });
   const [more, setMore] = useState(30);
@@ -58,14 +87,14 @@ function Events() {
     <>
       <div className="mb-4 grid grid-cols-2 items-end gap-3 sm:flex sm:flex-wrap">
         <PeriodFields p={p} set={set} />
-        <SelectField label={t("Field")} value={f.domain} onChange={(v) => setF({ ...f, domain: v })} options={[["", t("All")], ...Object.entries(domains ?? {})]} />
+        <SelectField label={t("Field")} value={f.domain} onChange={(v) => setF({ ...f, domain: v })} options={[["", t("All")], ...fields.filter((x) => !x.removed).map((x) => [x.key, x.name] as [string, string])]} />
         <SelectField label={t("Status")} value={f.status} onChange={(v) => setF({ ...f, status: v })} options={[["", t("All")], ...Object.entries(STATUS).map(([k, [l]]) => [k, t(l)] as [string, string])]} />
         <SelectField label={t("Where")} value={f.scope} onChange={(v) => setF({ ...f, scope: v })} options={[["", t("All")], ...SCOPES.map(([k, l]) => [k, t(l)] as [string, string])]} />
         <SelectField label={t("Order")} value={f.sort} onChange={(v) => setF({ ...f, sort: v })} options={[["significance", t("Most significant")], ["date", t("Most recent")]]} />
         <TextField label={t("Search")} value={f.q} onChange={(v) => setF({ ...f, q: v })} type="search" />
         <Button busy={act.busy} onClick={reload}>{act.busy ? t("Fetching sources") : t("Refresh sources")}</Button>
       </div>
-      <Check label={t("Only events I follow")} checked={f.following} onChange={(v) => setF({ ...f, following: v })} /><ErrorNote text={act.error} />
+      <Check label={t("Only events I follow")} checked={f.following} onChange={(v) => setF({ ...f, following: v })} /><FieldEditor /><ErrorNote text={act.error} />
       {!ready ? <p className="mt-6 text-muted">{t("Choose a start date.")}</p> : !d ? <Loading error={error} /> : (
         <div className="mt-4"><FreshnessLine f={d.freshness} />
           {!d.items.length ? <div className="mt-5"><Empty title={d.freshness.articles ? t("Nothing matches these filters") : t("No news has been fetched yet")} text={d.freshness.articles ? t("Try a longer period or another field.") : t("Fetch the configured public feeds. Nothing about you is sent to them.")} /></div>
@@ -77,14 +106,14 @@ function Events() {
 
 function Timeline() {
   const { t, lang } = useT();
-  const { data: domains } = useApi<Record<string, string>>("/domains");
+  const fields = useFields();
   const { p, set, ready, qs } = usePeriod("7d");
   const [domain, setDomain] = useState("");
   const { data: d, error } = useApi<{ days: { date: string; count: number; items: MyEvent[] }[]; earliest: string | null }>(ready ? `/observatory/timeline?${qs}&domain=${domain}` : null);
   const top = Math.max(1, ...(d?.days.map((x) => x.count) ?? []));
   return (
     <>
-      <div className="mb-6 grid grid-cols-2 items-end gap-3 sm:flex sm:flex-wrap"><PeriodFields p={p} set={set} /><SelectField label={t("Field")} value={domain} onChange={setDomain} options={[["", t("All")], ...Object.entries(domains ?? {})]} /></div>
+      <div className="mb-6 grid grid-cols-2 items-end gap-3 sm:flex sm:flex-wrap"><PeriodFields p={p} set={set} /><SelectField label={t("Field")} value={domain} onChange={setDomain} options={[["", t("All")], ...fields.filter((x) => !x.removed).map((x) => [x.key, x.name] as [string, string])]} /></div>
       {!ready ? <p className="text-muted">{t("Choose a start date.")}</p> : !d ? <Loading error={error} /> : (
         <><p className="mb-5 max-w-[75ch] text-sm text-muted">{d.earliest ? t("The five most significant events of each day, by first report. Events are stored since {d}, so an earlier period is empty.", { d: day(d.earliest, lang) }) : t("No news has been fetched yet")}</p>
           <ol className="border-l border-line-strong">{d.days.map((x) => (
@@ -110,10 +139,10 @@ function Links() {
       <div className="flex flex-wrap items-end justify-between gap-4"><p className="max-w-[72ch] text-muted">{t("Each link is a mechanism described by a named source. Events appear under it when words in their headlines fit both sides. That does not show that these particular events caused one another.")}</p><SelectField label={t("Period")} value={period} onChange={setPeriod} options={PERIODS.slice(0, 4).map(([k, l]) => [k, t(l)])} /></div>
       {!d.items.length && <p>{t("No pair of events in this period fits a documented mechanism.")}</p>}
       <ul className="divide-y divide-line border-y border-line">{d.items.map((x) => (
-        <li key={x.key} className="py-6"><div className="flex flex-wrap items-center gap-x-3 gap-y-1"><h2>{t("{a} and {b}", { a: x.a_name, b: x.b_name })}</h2><Tag tone={TONE[x.type]}>{x.type_name}</Tag></div>
-          <p className="mt-1.5 max-w-[72ch]">{x.text} <span className="text-muted">{x.limit}</span></p><p className="mt-1 text-sm text-muted">{t("Source")}: <a className="link" href={x.url} target="_blank" rel="noopener noreferrer">{x.source}</a></p>
-          <div className="mt-4 grid gap-x-10 gap-y-4 md:grid-cols-2">{([[x.a_name, x.left], [x.b_name, x.right]] as [string, Side[]][]).map(([n, s]) => <div key={n} className="border-t border-line-strong pt-2"><h3 className="text-muted">{n}</h3><ul className="mt-1 space-y-1.5">{s.map((e) => <li key={e.id}><Link className="hover:underline" href={`/observatory?event=${e.id}`}>{e.title}</Link><span className="block text-sm text-muted">{e.source}. {t("Matched on")}: {e.words.join(", ")}</span></li>)}</ul></div>)}</div></li>))}</ul>
-      <details><summary className="w-fit text-muted hover:text-ink">{t("Mechanisms without a matching pair of events now")}</summary><ul className="mt-3 divide-y divide-line">{d.library.filter((x) => !active.has(x.key)).map((x) => <li key={x.key} className="py-3"><span className="font-medium">{t("{a} and {b}", { a: x.a_name, b: x.b_name })}</span> <Tag tone={TONE[x.type]}>{x.type_name}</Tag><p className="max-w-[72ch] text-muted">{x.text} {x.limit} <a className="link" href={x.url} target="_blank" rel="noopener noreferrer">{x.source}</a></p></li>)}</ul></details>
+        <li key={x.key} className="py-6"><div className="flex flex-wrap items-center gap-x-3 gap-y-1"><h2>{t("{a} / {b}", { a: x.a_name, b: x.b_name })}</h2><Tag tone={TONE[x.type]}>{x.type_name}</Tag></div>
+          <p className="mt-1.5 max-w-[72ch]">{x.text} <span className="text-muted">{x.limit}</span></p><p className="mt-1 text-sm text-muted">{t("Source")}{t(":")} <a className="link" href={x.url} target="_blank" rel="noopener noreferrer">{x.source}</a></p>
+          <div className="mt-4 grid gap-x-10 gap-y-4 md:grid-cols-2">{([[x.a_name, x.left], [x.b_name, x.right]] as [string, Side[]][]).map(([n, s]) => <div key={n} className="border-t border-line-strong pt-2"><h3 className="text-muted">{n}</h3><ul className="mt-1 space-y-1.5">{s.map((e) => <li key={e.id}><Link className="hover:underline" href={`/observatory?event=${e.id}`}>{e.title}</Link><span className="block text-sm text-muted">{e.source}. {t("Matched on")}{t(":")} {e.words.join(", ")}</span></li>)}</ul></div>)}</div></li>))}</ul>
+      <details><summary className="w-fit text-muted hover:text-ink">{t("Mechanisms without a matching pair of events now")}</summary><ul className="mt-3 divide-y divide-line">{d.library.filter((x) => !active.has(x.key)).map((x) => <li key={x.key} className="py-3"><span className="font-medium">{t("{a} / {b}", { a: x.a_name, b: x.b_name })}</span> <Tag tone={TONE[x.type]}>{x.type_name}</Tag><p className="max-w-[72ch] text-muted">{x.text} {x.limit} <a className="link" href={x.url} target="_blank" rel="noopener noreferrer">{x.source}</a></p></li>)}</ul></details>
     </div>
   );
 }
@@ -123,18 +152,18 @@ function Briefing() {
   const refresh = useRefresh();
   const act = useAction();
   const [id, setId] = useState("");
-  const { data: domains } = useApi<Record<string, string>>("/domains");
+  const fields = useFields().filter((x) => !x.removed);
   const { data: d, error } = useApi<{ briefing: BriefingItem | null; prefs: { frequency: string; domains: string[] }; past: { id: number; created_at: string }[] }>(`/briefing${id ? `?id=${id}` : ""}`);
   if (!d) return <Loading error={error} />;
   const save = (p: Partial<typeof d.prefs>) => act.run(async () => { await send("PUT", "/briefing", { ...d.prefs, ...p }); await refresh(); });
-  const all = Object.keys(domains ?? {});
+  const all = fields.map((x) => x.key);
   const chosen = d.prefs.domains.length ? d.prefs.domains : all;
   return (
     <div className="grid gap-x-14 gap-y-10 xl:grid-cols-[minmax(0,1fr)_21rem]">
       <div>{d.briefing ? <BriefingBody b={d.briefing} /> : <Empty title={t("No briefing yet")} text={t("A briefing is prepared once news has been fetched.")} />}</div>
       <aside className="space-y-6 xl:border-l xl:border-line xl:pl-8">
         <SelectField label={t("How often")} value={d.prefs.frequency} onChange={(v) => save({ frequency: v })} options={[["daily", t("Every day")], ["weekly", t("Every week")], ["off", t("Only when I ask")]]} />
-        <fieldset><legend className="mb-2 text-sm text-muted">{t("Fields to include")}</legend><div className="grid gap-1.5 sm:grid-cols-2 xl:grid-cols-1">{all.map((k) => <Check key={k} label={domains?.[k] ?? k} checked={chosen.includes(k)} onChange={(on) => { const n = on ? [...chosen, k] : chosen.filter((x) => x !== k); if (n.length) save({ domains: n.length === all.length ? [] : n }); }} />)}</div></fieldset>
+        <fieldset><legend className="mb-2 text-sm text-muted">{t("Fields to include")}</legend><div className="grid gap-1.5 sm:grid-cols-2 xl:grid-cols-1">{fields.map(({ key: k, name }) => <Check key={k} label={name} checked={chosen.includes(k)} onChange={(on) => { const n = on ? [...chosen, k] : chosen.filter((x) => x !== k); if (n.length) save({ domains: n.length === all.length ? [] : n }); }} />)}</div></fieldset>
         <Button busy={act.busy} onClick={() => act.run(async () => { await send("POST", "/briefing"); setId(""); await refresh(); })}>{t("Prepare a new one now")}</Button><ErrorNote text={act.error} />
         {d.past.length > 1 && <SelectField label={t("Earlier briefings")} value={id} onChange={setId} options={[["", t("Latest")], ...d.past.slice(1).map((x) => [String(x.id), moment(x.created_at, lang)] as [string, string])]} />}
       </aside>
@@ -174,10 +203,10 @@ function Report({ id, onBack }: { id: string; onBack: () => void }) {
       </div>
       <Part title={t("What happened")} basis="reported"><p>{r.what}</p><p className="text-sm text-muted">{r.basis.sources === 1 ? t("Based on one source.") : t("Based on {n} sources.", { n: r.basis.sources })}</p></Part>
       <Part title={t("Background")} basis={r.background.basis}><p>{r.background.text}</p>{r.related.length > 0 && <><h3>{t("Related events, by similar wording")}</h3><ul className="space-y-1">{r.related.map((x) => <li key={x.id}><Link className="hover:underline" href={`/observatory?event=${x.id}`}>{x.title}</Link> <span className="text-sm text-muted">{x.source}, {day(x.date, lang)}</span></li>)}</ul></>}</Part>
-      <Part title={t("Underlying mechanisms")} basis={r.mechanisms.basis}><p>{r.mechanisms.text}</p>{r.concepts.length > 0 && <p className="text-muted">{t("Ideas that help")}: <Concepts list={r.concepts} /></p>}</Part>
+      <Part title={t("Underlying mechanisms")} basis={r.mechanisms.basis}><p>{r.mechanisms.text}</p>{r.concepts.length > 0 && <p className="text-muted">{t("Ideas that help")}{t(":")} <Concepts list={r.concepts} /></p>}</Part>
       <Part title={t("Key actors")} basis="reported">{e.actors.length ? <><p>{e.actors.join(", ")}</p><p className="text-sm text-muted">{t("Names picked out of the headlines automatically. Some may be places or titles.")}</p></> : <p className="text-muted">{t("No name could be picked out of the headlines.")}</p>}</Part>
       <Part title={t("Possible implications")} basis={r.implications.basis}>{r.implications.short.length + r.implications.long.length ? <>{r.implications.long.length > 0 && <h3>{t("Within months")}</h3>}<ul className="list-disc space-y-1 pl-5 marker:text-muted">{r.implications.short.map((x) => <li key={x}>{x}</li>)}</ul>{r.implications.long.length > 0 && <><h3>{t("Over years")}</h3><ul className="list-disc space-y-1 pl-5 marker:text-muted">{r.implications.long.map((x) => <li key={x}>{x}</li>)}</ul></>}</> : <p className="text-muted">{t("No documented mechanism fits this event, so no consequence is suggested here.")}</p>}
-        {r.links.map((k) => <p key={k.key} className="text-sm text-muted">{k.type_name}: {k.limit} <a className="link" href={k.url} target="_blank" rel="noopener noreferrer">{k.source}</a></p>)}</Part>
+        {r.links.map((k) => <p key={k.key} className="text-sm text-muted">{k.type_name}{t(":")} {k.limit} <a className="link" href={k.url} target="_blank" rel="noopener noreferrer">{k.source}</a></p>)}</Part>
       <Part title={t("Different interpretations")} basis={r.interpretations.basis}><ul className="space-y-1.5">{r.interpretations.items.map((x) => <li key={x}>{x}</li>)}</ul></Part>
       <Part title={t("What to watch")} basis={r.monitor.basis}><ul className="space-y-1.5">{r.monitor.items.map((x) => <li key={x}>{x}</li>)}</ul></Part>
       <Part title={t("Further reading")}><ul className="space-y-1">{r.reading.map((x) => <li key={x.url}><a className="link" href={x.url} target="_blank" rel="noopener noreferrer">{x.title}</a> <span className="text-sm text-muted">{x.source}, {t(TYPES[x.type] ?? x.type)}</span></li>)}</ul>{r.books.length > 0 && <><h3>{t("For the wider subject")}</h3><ul className="space-y-1">{r.books.map((x) => <li key={x.key}><a className="link" href={x.url} target="_blank" rel="noopener noreferrer">{x.title}</a> <span className="text-sm text-muted">{x.authors}</span></li>)}</ul></>}</Part>

@@ -14,7 +14,7 @@ export type Named = { key: string; name: string };
 export type NoteItem = { id: number; item_id: number | null; kind: string; text: string; chapter: string; page: string; concepts: Named[]; resolved: boolean; created_at: string };
 export type ResourceItem = { key: string; kind: string; title: string; authors: string; year: number | null; url: string; level: number; checked: string; why: string; learn: string; before: string; connects: Named[]; versus: { key: string; title: string; authors: string }[]; questions: string[]; item_id: number | null };
 export type State = { consent_at: string | null; memory_off: string[]; categories: string[]; ai: boolean; ai_configured: boolean };
-export type MyEvent = EventItem & { state: string };
+export type MyEvent = EventItem & { own_fields?: string[]; state: string };
 
 /** Shows the explanation and the consent button until the person has agreed. Nothing about their ideas is stored before that. */
 export function Consent({ children }: { children: ReactNode }) {
@@ -57,7 +57,7 @@ export function EventRow({ e, big, children }: { e: MyEvent; big?: boolean; chil
     <li className="py-3.5">
       <Link href={`/observatory?event=${e.id}`} className={cx("font-serif leading-snug hover:underline", big ? "text-[1.3rem]" : "text-[1.08rem]")}>{e.title}</Link>
       {big && e.summary && <p className="mt-1 line-clamp-2 max-w-[70ch] text-muted">{e.summary}</p>}
-      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted"><Tag tone={s[1]}>{t(s[0])}</Tag><span>{domains?.[e.domain] ?? ""}</span><span>{e.articles.length > 1 ? t("{n} articles", { n: e.articles.length }) : `${a.source} (${t(TYPES[a.source_type] ?? a.source_type)})`}, {day(e.last_published, lang)}</span>{e.state === "following" && <span className="text-green-ink">{t("Following")}</span>}</p>
+      <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted"><Tag tone={s[1]}>{t(s[0])}</Tag><span>{[domains?.[e.domain], ...(e.own_fields ?? [])].filter(Boolean).join(", ")}</span><span>{e.articles.length > 1 ? t("{n} articles", { n: e.articles.length }) : `${a.source} (${t(TYPES[a.source_type] ?? a.source_type)})`}, {day(e.last_published, lang)}</span>{e.state === "following" && <span className="text-green-ink">{t("Following")}</span>}</p>
       {children}
     </li>
   );

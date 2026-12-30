@@ -26,6 +26,34 @@ VIEWS: dict[str, tuple[str, ...]] = {
 }
 
 
+class Fields:
+    """A person's own list of fields: the built-in ones, less those they removed, plus keyword fields they added."""
+
+    def __init__(self, prefs: dict[str, Any] | None, lang: str):
+        p = prefs or {}
+        self.lang = lang
+        self.removed = {d for d in p.get("removed", []) if d in DOMAINS}
+        self.own: list[dict[str, Any]] = p.get("own", [])
+        self._cue = {f["key"]: re.compile("|".join(rf"\b{re.escape(norm(w))}" for w in f["words"])) for f in self.own}
+
+    def view(self) -> list[dict[str, Any]]:
+        return [{"key": k, "name": v[self.lang == "fr"], "words": None, "removed": k in self.removed} for k, v in DOMAINS.items()] + [{**f, "removed": False} for f in self.own]
+
+    def valid(self, keys: list[str]) -> list[str]:
+        return [k for k in keys if (k in DOMAINS and k not in self.removed) or k in self._cue]
+
+    def pick(self, events: list[dict[str, Any]], keys: list[str] | None = None) -> list[dict[str, Any]]:
+        """Events in the wanted fields. An event stays when its field was removed but one of the person's own fields matches it."""
+        out = []
+        for e in events:
+            text = norm(f"{e['title']} {e['summary']}")
+            own = [f for f in self.own if self._cue[f["key"]].search(text)]
+            mine = {f["key"] for f in own} | ({e["domain"]} - self.removed)
+            if mine & set(keys) if keys else mine:
+                out.append({**e, "own_fields": [f["name"] for f in own]})
+        return out
+
+
 def link_view(k: Link, lang: str) -> dict[str, Any]:
     fr = lang == "fr"
     return {"key": k.key, "a": k.a, "b": k.b, "a_name": DOMAINS[k.a][fr], "b_name": DOMAINS[k.b][fr], "type": k.type, "type_name": TYPES[k.type][fr], "text": k.fr if fr else k.en, "limit": k.limit_fr if fr else k.limit_en, "source": k.source, "url": k.url}
@@ -142,30 +170,33 @@ def build_briefing(db: Session, uid: int, lang: str) -> Briefing:
     last = db.scalar(select(Briefing).where(Briefing.user_id == uid).order_by(Briefing.id.desc()).limit(1))
     days = 7 if prefs.get("frequency") == "weekly" else 1
     since = now() - timedelta(days=days)
-    wanted = [d for d in prefs.get("domains", []) if d in DOMAINS] or list(DOMAINS)
-    pool = news.load_events(db, since, domains=wanted, limit=600)
+    fields = Fields(prefs, lang)
+    wanted = fields.valid(prefs.get("domains", []))
+    pool = fields.pick(news.load_events(db, since, limit=1500), wanted)
     window = days
     if len(pool) < 8:  # quiet sources: look back further and say so
         window = max(3, days)
-        pool = news.load_events(db, now() - timedelta(days=window), domains=wanted, limit=600)
+        pool = fields.pick(news.load_events(db, now() - timedelta(days=window), limit=1500), wanted)
     interest, fresh = m.domains(), last.created_at if last else since
     scored = sorted(((*rank(e, interest, fresh, lang), e) for e in pool), key=lambda x: -x[0])
     used: set[int] = set()
 
-    def take(domains: tuple[str, ...], n: int, each: int = 9) -> list[dict[str, Any]]:
+    def take(domains: tuple[str, ...], n: int, each: int = 9, own: bool = False) -> list[dict[str, Any]]:
         out, per = [], Counter[str]()
         for _, why, e in scored:
-            if e["id"] in used or (domains and e["domain"] not in domains) or per[e["domain"]] >= each:
+            if e["id"] in used or (domains and e["domain"] not in domains) or per[e["domain"]] >= each or (own and not e["own_fields"]):
                 continue
             per[e["domain"]] += 1
             used.add(e["id"])
             a = e["articles"][0]
-            out.append({"id": e["id"], "title": e["title"], "summary": e["summary"][:320], "domain": e["domain"], "domain_name": DOMAINS[e["domain"]][lang == "fr"], "status": e["status"], "source": a["source"], "source_type": a["source_type"], "url": a["url"], "date": a["published_at"], "why": why})
+            out.append({"id": e["id"], "title": e["title"], "summary": e["summary"][:320], "domain": e["domain"], "domain_name": ", ".join([DOMAINS[e["domain"]][lang == "fr"], *e["own_fields"]]), "status": e["status"], "source": a["source"], "source_type": a["source_type"], "url": a["url"], "date": a["published_at"], "why": why})
             if len(out) == n:
                 break
         return out
     sections = [{"key": k, "items": take(d, n, each)} for k, d, n, each in (
         ("major", (), 5, 2), ("economy", VIEWS["economics"], 3, 2), ("world", VIEWS["geopolitics"], 3, 2), ("science", ("science", "medicine", "space", "climate", "history"), 3, 1), ("technology", VIEWS["technology"], 2, 2))]
+    if fields.own:
+        sections.insert(1, {"key": "own", "items": take((), 4, own=True)})
     near = tuple(d for d, _ in interest.most_common(4))
     if near:
         sections.append({"key": "interests", "items": take(near, 3, 1)})

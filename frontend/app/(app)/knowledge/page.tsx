@@ -1,7 +1,7 @@
 "use client";
 import { forceCenter, forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY } from "d3-force";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Consent, type Named, type NoteItem, type ResourceItem, ResourceRow } from "@/components/mind";
 import { Button, Check, cx, ErrorNote, Loading, PageHead, Section, Segmented, SelectField, TextField, useAction } from "@/components/ui";
 import { send, useApi } from "@/lib/api";
@@ -28,6 +28,7 @@ function Map() {
   const key = q.get("concept");
   const [term, setTerm] = useState("");
   const [view, setView] = useState<"map" | "list">("map");
+  useEffect(() => { if (window.matchMedia("(max-width: 640px)").matches) setView("list"); }, []);  // labels are too small to read on a phone
   const [depth, setDepth] = useState("1");
   const { data: hits } = useApi<Hit[]>(term.trim().length > 2 ? `/search?q=${encodeURIComponent(term.trim())}` : null, { keepPreviousData: true });
   const { data: g, error } = useApi<G>(`/graph?center=${key ? `concept:${key}` : ""}&depth=${depth}`);
@@ -56,7 +57,7 @@ function Legend({ g }: { g: G }) {
 function Picture({ g, center, onPick }: { g: G; center: string; onPick: (n: N) => void }) {
   const { t } = useT();
   const small = g.nodes.length < 26;
-  const W = 900, H = small ? 560 : 820;
+  const W = small ? 660 : 900, H = small ? 500 : 900;
   const [hover, setHover] = useState("");
   const [zoom, setZoom] = useState({ k: 1, x: 0, y: 0 });
   const drag = useRef<{ x: number; y: number; moved: boolean } | null>(null);
@@ -64,8 +65,11 @@ function Picture({ g, center, onPick }: { g: G; center: string; onPick: (n: N) =
     const ns = g.nodes.map((n) => ({ id: n.ref, r: 5 + Math.min(n.degree, 9), x: 0, y: 0, fx: n.ref === center ? W / 2 : undefined, fy: n.ref === center ? H / 2 : undefined }));
     ns.forEach((n, i) => { const a = i * 2.4; n.x = W / 2 + Math.cos(a) * 14 * Math.sqrt(i); n.y = H / 2 + Math.sin(a) * 14 * Math.sqrt(i); });
     const links = g.edges.map((e) => ({ source: e.a, target: e.b }));
-    forceSimulation(ns).force("link", forceLink(links).id((d) => (d as { id: string }).id).distance(small ? 125 : 62).strength(0.45)).force("charge", forceManyBody().strength(small ? -420 : -190)).force("center", forceCenter(W / 2, H / 2)).force("x", forceX(W / 2).strength(0.06)).force("y", forceY(H / 2).strength(0.085)).force("hit", forceCollide((d) => (d as { r?: number }).r! + (small ? 26 : 13))).stop().tick(260);
-    return new globalThis.Map(ns.map((n) => [n.id, { x: Math.min(Math.max(n.x, 55), W - 55), y: Math.min(Math.max(n.y, 18), H - 26) }]));
+    forceSimulation(ns).force("link", forceLink(links).id((d) => (d as { id: string }).id).distance(small ? 125 : 70).strength(0.35)).force("charge", forceManyBody().strength(small ? -420 : -330)).force("center", forceCenter(W / 2, H / 2)).force("x", forceX(W / 2).strength(0.06)).force("y", forceY(H / 2).strength(0.08)).force("hit", forceCollide((d) => (d as { r?: number }).r! + (small ? 26 : 13))).stop().tick(260);
+    // Stretch the settled layout to fill the frame, so that labels get all the room there is.
+    const fit = (vs: number[], lo: number, hi: number) => { const a = Math.min(...vs), b = Math.max(...vs); return (v: number) => b - a < 1 ? (lo + hi) / 2 : lo + ((v - a) / (b - a)) * (hi - lo); };
+    const fx = fit(ns.map((n) => n.x), small ? 90 : 70, W - (small ? 90 : 70)), fy = fit(ns.map((n) => n.y), small ? 50 : 24, H - 32);
+    return new globalThis.Map(ns.map((n) => [n.id, { x: fx(n.x), y: fy(n.y) }]));
   }, [g, center, small, H]);
   const lit = useMemo(() => new Set(hover ? [hover, ...g.edges.filter((e) => e.a === hover || e.b === hover).flatMap((e) => [e.a, e.b])] : []), [hover, g]);
   const scale = (f: number) => setZoom((z) => { const k = Math.min(Math.max(z.k * f, 1), 4); return { k, x: k === 1 ? 0 : z.x + (W / 2) * (1 / z.k - 1 / k), y: k === 1 ? 0 : z.y + (H / 2) * (1 / z.k - 1 / k) }; });
@@ -79,7 +83,7 @@ function Picture({ g, center, onPick }: { g: G; center: string; onPick: (n: N) =
         {g.nodes.map((n) => { const p = pos.get(n.ref)!; const on = !hover || lit.has(n.ref); const label = small || zoom.k > 1.7 || n.degree >= 4 || lit.has(n.ref); const r = (n.ref === center ? 9 : 4 + Math.min(n.degree, 8) * 0.55);
           return <g key={n.ref} role="link" tabIndex={0} aria-label={n.title} className="cursor-pointer outline-none" opacity={on ? 1 : 0.2} onPointerEnter={() => setHover(n.ref)} onPointerLeave={() => setHover("")} onFocus={() => setHover(n.ref)} onBlur={() => setHover("")} onClick={() => { if (!drag.current?.moved) onPick(n); }} onKeyDown={(e) => { if (e.key === "Enter") onPick(n); }}>
             <circle cx={p.x} cy={p.y} r={15} fill="transparent" />{hover === n.ref && <circle cx={p.x} cy={p.y} r={r + 4} fill="none" stroke="#6cd0a0" strokeWidth={1.5} />}<circle cx={p.x} cy={p.y} r={r} fill={n.own ? "#e0a13a" : n.explored ? "#2fa36f" : n.type === "person" ? "#c9cfca" : "#7d8583"} stroke="#0e1011" strokeWidth={2} />
-            {label && <text x={p.x} y={p.y + r + 12} textAnchor="middle" fontSize={small ? 13 : 11} fill={lit.has(n.ref) || n.ref === center ? "#e9ebe8" : "#b3b9b5"} stroke="#0e1011" strokeWidth={3} paintOrder="stroke">{short(n.title)}</text>}</g>; })}
+            {label && <text x={p.x} y={p.y + r + 12} textAnchor="middle" fontSize={small ? 14 : 13.5 / Math.sqrt(zoom.k)} fill={lit.has(n.ref) || n.ref === center ? "#e9ebe8" : "#b3b9b5"} stroke="#0e1011" strokeWidth={3} paintOrder="stroke">{short(n.title)}</text>}</g>; })}
       </svg>
       <div className="absolute right-3 top-3 flex gap-1"><Button className="bg-side" aria-label={t("Zoom in")} onClick={() => scale(1.5)}>+</Button><Button className="bg-side" aria-label={t("Zoom out")} disabled={zoom.k === 1} onClick={() => scale(1 / 1.5)}>−</Button></div>
     </div>
@@ -113,7 +117,7 @@ function Detail({ k }: { k: string }) {
   const targets: [string, string][] = lib ? [...lib.items.map((i) => [`item:${i.id}`, i.title] as [string, string]), ...[...lib.notes, ...lib.items.flatMap((i) => i.notes)].map((n) => [`note:${n.id}`, n.text.slice(0, 60)] as [string, string]), ...lib.concepts.filter((x) => x.key !== k).map((x) => [`concept:${x.key}`, x.name] as [string, string])] : [];
   return (
     <div className="space-y-8">
-      <div><h2 className="font-serif !text-[1.6rem] !font-medium">{c.name}</h2><p className="text-sm text-muted">{[c.years, c.field_name].filter(Boolean).join(", ")}</p><p className="mt-2 text-[1.05rem]">{c.summary}</p><p className="mt-1.5 text-sm text-muted">{t("Source")}: <a className="link" href={c.source} target="_blank" rel="noopener noreferrer">{c.source_name}</a></p>
+      <div><h2 className="font-serif !text-[1.6rem] !font-medium">{c.name}</h2><p className="text-sm text-muted">{[c.years, c.field_name].filter(Boolean).join(", ")}</p><p className="mt-2 text-[1.05rem]">{c.summary}</p><p className="mt-1.5 text-sm text-muted">{t("Source")}{t(":")} <a className="link" href={c.source} target="_blank" rel="noopener noreferrer">{c.source_name}</a></p>
         <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2"><Check label={t("I understand this")} checked={c.understood} onChange={(v) => go(() => send("PUT", `/concepts/${k}`, { understood: v }))} /><Link className="link" href={`/learn?path=${k}`}>{t("Study pathway")}</Link><Link className="link" href={`/companion?ask=${encodeURIComponent(c.name)}`}>{t("Discuss it")}</Link></div></div>
       <Section title={t("Relations")}><ul className="space-y-3">{c.relations.map((r) => <li key={r.key + r.type}><Link className="link" href={`/knowledge?concept=${r.key}`}>{r.name}</Link> <span className="text-sm text-muted">{r.type_name}{r.type === "influence" && ` (${r.outgoing ? t("influenced them") : t("influenced by them")})`}</span><p className="text-[0.95rem]">{r.why} <a className="text-sm text-muted underline hover:text-ink" href={r.source} target="_blank" rel="noopener noreferrer">{r.source_name}</a></p></li>)}</ul></Section>
       {c.near.length > 0 && <Section title={t("Close in wording")} note={t("Found by text similarity. No influence is implied.")}><ul className="space-y-1">{c.near.map((n) => <li key={n.ref}>{n.href.startsWith("/") ? <Link className="link" href={n.href}>{n.title}</Link> : <a className="link" href={n.href} target="_blank" rel="noopener noreferrer">{n.title}</a>} <span className="text-sm text-muted">{t(`kind_${n.type}`)}</span></li>)}</ul></Section>}
