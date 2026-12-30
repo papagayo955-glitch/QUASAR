@@ -319,3 +319,181 @@ class NewsState(Base):
     event_id: Mapped[int] = mapped_column(ForeignKey("knowledge.events.id", ondelete="CASCADE"), primary_key=True)
     state: Mapped[str] = mapped_column(String(12), default="read")  # read following dismissed
     at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+# ---------------------------------------------------------------- intellect (private ideas; no link to any finance table)
+class IntellectState(Base):
+    """Consent and choices. Without consent_at no idea, belief, note or conversation may be stored. Briefing choices do not need it."""
+
+    __tablename__ = "states"
+    __table_args__ = {"schema": "intellect"}
+    user_id: Mapped[int] = mapped_column(ForeignKey("core.users.id", ondelete="CASCADE"), primary_key=True)
+    consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    memory_off: Mapped[list[str]] = mapped_column(Json, default=list)
+    briefing: Mapped[dict[str, Any]] = mapped_column(Json, default=dict)  # frequency, domains
+
+
+class Dialogue(Base):
+    """One question of the worldview conversation and everything said about it."""
+
+    __tablename__ = "dialogues"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    question_key: Mapped[str] = mapped_column(String(60))
+    dimension: Mapped[str] = mapped_column(String(30))
+    turns: Mapped[list[dict[str, Any]]] = mapped_column(Json, default=list)
+    status: Mapped[str] = mapped_column(String(12), default="open")  # open done skipped
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class Position(Base):
+    __tablename__ = "positions"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    dimension: Mapped[str] = mapped_column(String(30))
+    topic: Mapped[str] = mapped_column(String(300))
+    statement: Mapped[str] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(12), default="tentative")  # confirmed tentative interest hypothetical unresolved
+    confidence: Mapped[str] = mapped_column(String(10), default="unstated")  # low medium high unstated
+    supporting: Mapped[list[str]] = mapped_column(Json, default=list)
+    counter: Mapped[list[str]] = mapped_column(Json, default=list)
+    concepts: Mapped[list[str]] = mapped_column(Json, default=list)  # related traditions and ideas
+    open_questions: Mapped[list[str]] = mapped_column(Json, default=list)
+    knowledge_level: Mapped[str] = mapped_column(String(12), default="exploring")  # exploring familiar studied
+    question_key: Mapped[str] = mapped_column(String(60), default="")
+    lens: Mapped[str] = mapped_column(String(40), default="")  # the reading the person accepted, if any
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class PositionRevision(Base):
+    __tablename__ = "position_revisions"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    position_id: Mapped[int] = mapped_column(ForeignKey("intellect.positions.id", ondelete="CASCADE"), index=True)
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    before: Mapped[dict[str, Any]] = mapped_column(Json)
+    reason: Mapped[str] = mapped_column(String(500), default="")
+
+
+class LibraryItem(Base):
+    __tablename__ = "library_items"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    kind: Mapped[str] = mapped_column(String(20), default="book")
+    title: Mapped[str] = mapped_column(String(400))
+    authors: Mapped[str] = mapped_column(String(300), default="")
+    year: Mapped[int | None]
+    url: Mapped[str] = mapped_column(String(1000), default="")
+    identifier: Mapped[str] = mapped_column(String(120), default="")
+    verified_by: Mapped[str] = mapped_column(String(80), default="")  # empty: typed by the person, not checked
+    catalogue_key: Mapped[str] = mapped_column(String(40), default="")
+    status: Mapped[str] = mapped_column(String(12), default="want")  # want reading done abandoned
+    lists: Mapped[list[str]] = mapped_column(Json, default=list)
+    page: Mapped[int] = mapped_column(default=0)
+    pages: Mapped[int | None]
+    concepts: Mapped[list[str]] = mapped_column(Json, default=list)
+    author_argument: Mapped[str] = mapped_column(Text, default="")
+    interpretation: Mapped[str] = mapped_column(Text, default="")
+    context: Mapped[str] = mapped_column(Text, default="")
+    reflection: Mapped[str] = mapped_column(Text, default="")
+    added_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    finished_on: Mapped[date | None] = mapped_column(Date)
+
+
+class Note(Base):
+    __tablename__ = "notes"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    item_id: Mapped[int | None] = mapped_column(ForeignKey("intellect.library_items.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(12), default="note")  # note quote question reflection
+    text: Mapped[str] = mapped_column(Text)
+    chapter: Mapped[str] = mapped_column(String(200), default="")
+    page: Mapped[str] = mapped_column(String(30), default="")
+    concepts: Mapped[list[str]] = mapped_column(Json, default=list)
+    resolved: Mapped[bool] = mapped_column(default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class Attempt(Base):
+    """An answer to a reasoning exercise."""
+
+    __tablename__ = "attempts"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    exercise: Mapped[str] = mapped_column(String(40))
+    answer: Mapped[dict[str, Any]] = mapped_column(Json, default=dict)
+    understood: Mapped[str] = mapped_column(String(10), default="")  # yes partly no, as judged by the person or the key
+    at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class ConceptState(Base):
+    __tablename__ = "concept_states"
+    __table_args__ = {"schema": "intellect"}
+    user_id: Mapped[int] = mapped_column(ForeignKey("core.users.id", ondelete="CASCADE"), primary_key=True)
+    concept: Mapped[str] = mapped_column(String(60), primary_key=True)
+    views: Mapped[int] = mapped_column(default=0)
+    understood: Mapped[bool] = mapped_column(default=False)
+    last_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class GraphLink(Base):
+    """A link the person drew. Nodes are written 'concept:kant', 'note:12', 'item:3', 'position:4' or 'event:9'."""
+
+    __tablename__ = "graph_links"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    a: Mapped[str] = mapped_column(String(80))
+    b: Mapped[str] = mapped_column(String(80))
+    relation: Mapped[str] = mapped_column(String(20))
+    explanation: Mapped[str] = mapped_column(String(600), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class MemoryItem(Base):
+    __tablename__ = "memory_items"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    category: Mapped[str] = mapped_column(String(20))  # interests formats ambitions learning other
+    basis: Mapped[str] = mapped_column(String(10), default="stated")  # stated corrected
+    text: Mapped[str] = mapped_column(String(600))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class HiddenInference(Base):
+    """An inferred interest the person removed. Kept so that it is not inferred again."""
+
+    __tablename__ = "hidden_inferences"
+    __table_args__ = {"schema": "intellect"}
+    user_id: Mapped[int] = mapped_column(ForeignKey("core.users.id", ondelete="CASCADE"), primary_key=True)
+    key: Mapped[str] = mapped_column(String(80), primary_key=True)
+
+
+class Briefing(Base):
+    __tablename__ = "briefings"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    since: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    content: Mapped[dict[str, Any]] = mapped_column(Json)
+
+
+class CompanionMessage(Base):
+    __tablename__ = "companion_messages"
+    __table_args__ = {"schema": "intellect"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    mode: Mapped[str] = mapped_column(String(10), default="explore")  # explore challenge
+    role: Mapped[str] = mapped_column(String(10))
+    text: Mapped[str] = mapped_column(Text)
+    meta: Mapped[dict[str, Any]] = mapped_column(Json, default=dict)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
