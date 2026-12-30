@@ -1,0 +1,34 @@
+{
+  "checked_on": "2026-12-30",
+  "items": [
+    {"key": "navigo_month", "group": "transport", "en": "Navigo monthly pass, all zones", "fr": "Forfait Navigo Mois, toutes zones", "price": 93.40, "unit_en": "month", "unit_fr": "mois", "place": "Paris", "coverage": "Île-de-France", "date": "2027-01-01", "source": "Île-de-France Mobilités", "url": "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun"},
+    {"key": "metro_ticket", "group": "transport", "en": "Metro-Train-RER ticket", "fr": "Ticket Métro-Train-RER", "price": 2.60, "unit_en": "ticket", "unit_fr": "ticket", "place": "Paris", "coverage": "Île-de-France", "date": "2027-01-01", "source": "Île-de-France Mobilités", "url": "https://www.iledefrance-mobilites.fr/tarifs-titres-de-transport-en-commun"},
+    {"key": "tcl_month", "group": "transport", "en": "TCL monthly pass, age 26-64, zones 1-2", "fr": "Abonnement TCL mensuel, 26-64 ans, zones 1-2", "price": 75.90, "unit_en": "month", "unit_fr": "mois", "place": "Lyon", "coverage": "Lyon, zones 1-2", "date": "2026-09-01", "source": "TCL / SYTRAL Mobilités", "url": "https://www.tcl.fr/sites/default/files/2026-05/TCL_Campagne_Unification_Guide_Tarifaire_Mai2026_W.pdf"},
+    {"key": "tcl_ticket", "group": "transport", "en": "TCL single trip, zones 1-2", "fr": "Voyage TCL, zones 1-2", "price": 2.10, "unit_en": "trip", "unit_fr": "voyage", "place": "Lyon", "coverage": "Lyon, zones 1-2", "date": "2026-09-01", "source": "TCL / SYTRAL Mobilités", "url": "https://www.tcl.fr/sites/default/files/2026-05/TCL_Campagne_Unification_Guide_Tarifaire_Mai2026_W.pdf"},
+    {"key": "e10", "group": "transport", "en": "Petrol SP95-E10", "fr": "Essence SP95-E10", "price": 1.893, "unit_en": "litre", "unit_fr": "litre", "place": "", "coverage": "France, national average", "date": "2026-12-24", "source": "prix-carburant.eu, from station declarations", "url": "https://prix-carburant.eu/article/prix-carburants-2026-12-24"},
+    {"key": "diesel", "group": "transport", "en": "Diesel", "fr": "Gazole", "price": 1.936, "unit_en": "litre", "unit_fr": "litre", "place": "", "coverage": "France, national average", "date": "2026-12-24", "source": "prix-carburant.eu, from station declarations", "url": "https://prix-carburant.eu/article/prix-carburants-2026-12-24"},
+    {"key": "kwh", "group": "housing", "en": "Electricity, regulated base tariff", "fr": "Électricité, Tarif Bleu option Base", "price": 0.2001, "unit_en": "kWh", "unit_fr": "kWh", "place": "", "coverage": "France", "date": "2026-08-01", "source": "EDF", "url": "https://particulier.edf.fr/fr/accueil/guide-energie/electricite/prix-kwh-electricite.html"},
+    {"key": "elec_sub", "group": "housing", "en": "Electricity standing charge, 6 kVA", "fr": "Abonnement électricité, 6 kVA", "price": 15.86, "unit_en": "month", "unit_fr": "mois", "place": "", "coverage": "France", "date": "2026-08-01", "source": "EDF", "url": "https://particulier.edf.fr/fr/accueil/guide-energie/electricite/prix-kwh-electricite.html"}
+  ],
+  "rents": {
+    "what_en": "Median private rent for a three-room flat, excluding charges, per m² per month. Studios cost more per m².",
+    "what_fr": "Loyer médian du parc privé pour un trois-pièces, hors charges, par m² et par mois. Les studios coûtent plus cher au m².",
+    "date": "2024-12-31", "period": "2024", "source": "ANIL, Observatoires locaux des loyers (February 2026 edition)",
+    "url": "https://www.journaldelagence.com/wp-content/uploads/2026/02/Les_loyers_du_parc_prive_en_France_2026.pdf",
+    "cities": {
+      "Paris": [24.2, "City of Paris"], "Paris suburbs": [15.9, "Paris agglomeration outside the city"],
+      "Nice": [13.5, "Alpes-Maritimes department"], "Marseille": [12.1, "Aix-Marseille agglomeration"], "Montpellier": [12.0, "agglomeration"],
+      "Lyon": [11.9, "agglomeration"], "Bordeaux": [11.5, "agglomeration"], "Lille": [11.3, "agglomeration"], "Nantes": [11.0, "agglomeration"],
+      "Toulouse": [10.9, "agglomeration"], "Grenoble": [10.8, "agglomeration"], "Rennes": [10.6, "agglomeration"], "Strasbourg": [10.4, "agglomeration"]
+    }
+  },
+  "spatial": {
+    "what_en": "Price level of the Paris agglomeration against the rest of mainland France, excluding Corsica (Fisher index).",
+    "what_fr": "Niveau de prix de l'agglomération parisienne par rapport à la province hors Corse (indice de Fisher).",
+    "date": "2022-04-30", "period": "March-April 2022", "source": "Insee Première n° 1959",
+    "url": "https://www.insee.fr/fr/statistiques/7649921",
+    "paris_vs_province": {"overall_excluding_rent": 0.05, "overall": 0.07, "food": 0.072, "housing_other": 0.083, "transport": 0.01, "restaurants": 0.013, "accommodation": 0.285, "rent": 0.396}
+  },
+  "inflation_reference": {"value": 0.029, "period": "2026-11", "status": "provisional", "source": "Insee, Informations Rapides, consumer prices November 2026", "url": "https://www.insee.fr/en/statistiques/9162928",
+    "components": {"food": 0.013, "energy": 0.192, "services": 0.023, "manufactured": -0.002}}
+}
