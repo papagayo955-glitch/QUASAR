@@ -3,6 +3,7 @@
 Inferred interests are computed from activity each time and never stored. Beliefs are only what the person saved.
 """
 
+import re
 from collections import Counter, defaultdict
 from collections.abc import Iterable
 from datetime import date, timedelta
@@ -31,6 +32,7 @@ from ..models import (
 )
 from .common import L
 from .search import Doc, Index
+from .taxonomy import norm
 
 CATEGORIES = ("positions", "questions", "interests", "reading", "formats", "ambitions", "learning", "conversations")
 EDGE_NAMES: dict[str, tuple[str, str]] = {
@@ -42,6 +44,24 @@ EDGE_NAMES: dict[str, tuple[str, str]] = {
 
 def name(k: str, lang: str) -> str:
     return NODES[k][2 if lang == "fr" else 1]
+
+
+_ALIAS = {"avicenna": "ibn_sina", "avicenne": "ibn_sina", "averroes": "ibn_rushd", "algazel": "ghazali", "scepticism": "skepticism", "materialism": "physicalism", "materialisme": "physicalism", "utilitarianism": "consequentialism",
+          "utilitarisme": "consequentialism", "turing": "machine_mind", "inequality": "equality", "inegalite": "equality", "paradigms": "paradigm", "nozick": "libertarianism", "epictetus": "stoicism", "epictete": "stoicism"}
+
+
+def mentioned(text: str) -> list[str]:
+    t = f" {norm(text)} "
+    found = []
+    for k, n in NODES.items():
+        for label in (n[1], n[2]):
+            full = norm(re.sub(r"\(.*?\)", "", label)).strip(" ?")
+            last = full.split()[-1]
+            if re.search(rf"\b{re.escape(full)}\b", t) or (n[0] == "person" and len(last) > 3 and re.search(rf"\b{re.escape(last)}\b", t)):
+                found.append((t.find(last), k))
+                break
+    found += [(t.find(a), k) for a, k in _ALIAS.items() if re.search(rf"\b{a}\b", t)]
+    return list(dict.fromkeys(k for _, k in sorted(found)))
 
 
 def concept_view(k: str, lang: str) -> dict[str, Any]:
@@ -92,6 +112,9 @@ class Mind:
                 add([k], min(s.views, 4) * 0.5, L(self.lang, "you opened it", "vous l'avez consulté"))
             for n in self.notes:
                 add(n.concepts, 1, L(self.lang, "you wrote notes on it", "vous avez pris des notes dessus"))
+        for x in self.memory:
+            if x.category in ("learning", "ambitions", "interests") and self.on[x.category]:
+                add(mentioned(x.text), 3, L(self.lang, "you told the app about it", "vous l'avez indiqué à l'application"))
         if self.on["reading"]:
             for i in self.items:
                 add(i.concepts, 1.5, L(self.lang, f"\"{i.title}\" is in your library", f"« {i.title} » est dans votre bibliothèque"))

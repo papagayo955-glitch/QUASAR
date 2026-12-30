@@ -12,34 +12,17 @@ from ..knowledge.resources import RESOURCES
 from ..models import now
 from . import llm, news, reasoning
 from .common import L
-from .mind import EDGE_NAMES, Mind, concept_view, describe, index, name
+from .mind import EDGE_NAMES, Mind, concept_view, describe, index, mentioned, name
 from .taxonomy import DOMAINS, norm
 
 _NEWS = re.compile(r"\b(news|today|this week|happening|latest|developments?|actualite|aujourd.hui|cette semaine|nouvelles|se passe)\b")
 _COMPARE = re.compile(r"\b(compare|versus|vs|difference|differ|against|comparer|contre|oppose)\b")
-_ALIAS = {"avicenna": "ibn_sina", "avicenne": "ibn_sina", "averroes": "ibn_rushd", "algazel": "ghazali", "scepticism": "skepticism", "materialism": "physicalism", "materialisme": "physicalism", "utilitarianism": "consequentialism",
-          "utilitarisme": "consequentialism", "turing": "machine_mind", "inequality": "equality", "inegalite": "equality", "paradigms": "paradigm", "nozick": "libertarianism", "epictetus": "stoicism", "epictete": "stoicism"}
-
 # Everyday words that name one of the prepared questions directly.
 _ABOUT = [(re.compile(rx), k) for rx, k in (
     (r"free will|libre arbitre|determinis|destiny|destin\b", "determinism"), (r"capitalis|free market|libre marche|inequal|inegal", "capitalism"), (r"conscious|conscience|\bsoul\b|\bame\b", "consciousness_role"),
     (r"artificial intelligence|machines? think|\bai\b|\bia\b|machines? pens", "machine"), (r"morality|\bmoral|moralite", "moral_objective"), (r"meaning of life|meaningful|sens de la vie", "meaningful"), (r"\bdeath\b|\bmort\b|immortal", "death"),
     (r"\bstate\b|government|\betat\b|gouvernement", "state_role"), (r"legitima|legitim", "legit"), (r"\btruth|verite", "objective_truth"), (r"science|scientif", "science_trust"), (r"religio|\bgod\b|\bdieu\b|spiritual", "spiritual_religion"),
     (r"human nature|nature humaine|selfish|egoist", "cooperate"), (r"\bfreedom|liberty|liberte", "liberty_authority"), (r"suffering|souffrance", "suffering"), (r"ambition", "ambition"))]
-
-
-def mentioned(text: str) -> list[str]:
-    t = f" {norm(text)} "
-    found = []
-    for k, n in NODES.items():
-        for label in (n[1], n[2]):
-            full = norm(re.sub(r"\(.*?\)", "", label)).strip(" ?")
-            last = full.split()[-1]
-            if re.search(rf"\b{re.escape(full)}\b", t) or (n[0] == "person" and len(last) > 3 and re.search(rf"\b{re.escape(last)}\b", t)):
-                found.append((t.find(last), k))
-                break
-    found += [(t.find(a), k) for a, k in _ALIAS.items() if re.search(rf"\b{a}\b", t)]
-    return list(dict.fromkeys(k for _, k in sorted(found)))
 
 
 def _links(k: str, lang: str, types: tuple[str, ...], limit: int = 3) -> list[str]:

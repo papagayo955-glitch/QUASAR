@@ -244,6 +244,10 @@ def test_memory_is_visible_correctable_and_can_be_switched_off(mindful: TestClie
     i = mindful.post("/api/memory", json={"category": "ambitions", "text": "Teach"}).json()["id"]
     mindful.put(f"/api/memory/{i}", json={"category": "ambitions", "text": "Teach history"})
     assert mindful.get("/api/memory").json()["items"][0]["basis"] == "corrected"
+    mindful.post("/api/memory", json={"category": "learning", "text": "I want to understand Spinoza"})
+    assert [x["key"] for x in mindful.get("/api/memory").json()["interests"]] == ["spinoza"]
+    mindful.put("/api/memory-switch", json={"category": "learning", "on": False})
+    assert not mindful.get("/api/memory").json()["interests"]
 
 
 def test_conversation_memory_off_stores_nothing(mindful: TestClient) -> None:
