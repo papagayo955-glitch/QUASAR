@@ -68,6 +68,11 @@ def set_state(id_: int, body: StateIn, c: Ctx = Depends()) -> None:
     c.db.commit()
 
 
+@router.get("/domains")
+def domains(c: Ctx = Depends()) -> dict[str, str]:
+    return {k: v[1 if c.lang == "fr" else 0] for k, v in DOMAINS.items()}
+
+
 @router.get("/sources")
 def sources(c: Ctx = Depends()) -> list[dict[str, Any]]:
     news.seed_sources(c.db)
