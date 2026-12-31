@@ -1,0 +1,231 @@
+{
+ "fallacies": {
+  "ad_hominem": "Attack on the person",
+  "straw_man": "Distorting the opposing view",
+  "false_dilemma": "False choice between two options",
+  "post_hoc": "After it, therefore because of it",
+  "circular": "Circular reasoning",
+  "slippery": "Unsupported chain of consequences",
+  "authority": "Misplaced authority",
+  "hasty": "Generalising from too few cases",
+  "nature": "Natural, therefore good",
+  "popularity": "Everyone thinks so",
+  "none": "No fallacy"
+ },
+ "items": [
+  {
+   "text": "Crime fell after the new mayor was elected, so the mayor's policy works.",
+   "answer": "post_hoc",
+   "why": "Order in time is not enough. Did crime also fall in towns with no new mayor?"
+  },
+  {
+   "text": "You cannot take her climate argument seriously: she flies to conferences.",
+   "answer": "ad_hominem",
+   "why": "Her conduct may be inconsistent, but the argument stands or falls on its evidence."
+  },
+  {
+   "text": "Either we accept total surveillance or we give in to terrorists.",
+   "answer": "false_dilemma",
+   "why": "There are many policies between the two."
+  },
+  {
+   "text": "He wants rent rules, so he thinks owners should have no rights at all.",
+   "answer": "straw_man",
+   "why": "The reply attacks a stronger claim than the one made."
+  },
+  {
+   "text": "This book is reliable because it says so itself, and a reliable book would not lie.",
+   "answer": "circular",
+   "why": "The conclusion is used to support itself."
+  },
+  {
+   "text": "If pupils may use calculators, they will soon be unable to count, and then to think.",
+   "answer": "slippery",
+   "why": "Each step needs its own evidence, and none is given."
+  },
+  {
+   "text": "A famous physicist says this diet works, so it does.",
+   "answer": "authority",
+   "why": "Expertise in one field does not carry over to another."
+  },
+  {
+   "text": "My two colleagues from that city are rude. People there are rude.",
+   "answer": "hasty",
+   "why": "Two people cannot represent a city."
+  },
+  {
+   "text": "This remedy is better because it is natural.",
+   "answer": "nature",
+   "why": "Many natural things are harmful, and many useful ones are not natural."
+  },
+  {
+   "text": "The trial compared two randomly assigned groups of 4,000 people. Fewer fell ill in the vaccinated group. So the vaccine probably reduces illness.",
+   "answer": "none",
+   "why": "Random assignment rules out most other explanations, and the conclusion is stated as probable."
+  },
+  {
+   "text": "Most people believe in destiny, so there must be something in it.",
+   "answer": "popularity",
+   "why": "Widespread belief needs explaining, but it is not evidence that the belief is true."
+  }
+ ],
+ "arguments": [
+  {
+   "title": "Will the sun rise tomorrow?",
+   "passage": "Every past day has had a sunrise, so tomorrow will too. When asked why the past should guide us about the future, we reply that it always has.",
+   "hints": [
+    "What does the reply rely on?",
+    "Could you give that reply to someone who doubts the future will resemble the past?"
+   ],
+   "premises": [
+    "The future has resembled the past so far.",
+    "What has held so far will go on holding."
+   ],
+   "conclusion": "So the future will resemble the past.",
+   "weak": "The second premise is the conclusion in other words. Hume's point is that our habit of expecting has a cause but not this kind of proof.",
+   "about": [
+    "induction",
+    "hume"
+   ]
+  },
+  {
+   "title": "No one is to blame",
+   "passage": "Every act has causes that reach back before we were born. We do not control what happened before we were born. So we control none of our acts, and blame is always unfair.",
+   "hints": [
+    "There are two conclusions. What links them?",
+    "Does lacking control over a cause mean lacking control over its effect?"
+   ],
+   "premises": [
+    "Every act is fully caused by events before our birth.",
+    "We do not control events before our birth.",
+    "If we do not control the causes, we do not control the act.",
+    "Blame is fair only where there is control."
+   ],
+   "conclusion": "Blame is always unfair.",
+   "weak": "The third premise is unstated and disputed. Compatibilists say control means acting on one's own reasons, whatever caused them.",
+   "about": [
+    "determinism",
+    "free-will",
+    "compatibilism"
+   ]
+  },
+  {
+   "title": "Different customs",
+   "passage": "Societies disagree deeply about right and wrong. So there is no moral truth, and nobody should judge another culture.",
+   "hints": [
+    "Do people disagree about things that have a true answer?",
+    "Is 'nobody should judge' itself a moral claim?"
+   ],
+   "premises": [
+    "Societies disagree about morality.",
+    "Where there is deep disagreement there is no truth.",
+    "Without moral truth, judging others is wrong."
+   ],
+   "conclusion": "Nobody should judge another culture.",
+   "weak": "Disagreement does not show there is no answer. And the conclusion states a universal moral rule, which the argument has just ruled out.",
+   "about": [
+    "moral-relativism",
+    "is-ought"
+   ]
+  },
+  {
+   "title": "The scientist and the colour red",
+   "passage": "A scientist raised in black and white learns every physical fact about colour. Leaving, she sees a red apple and learns what red looks like. So not every fact is a physical fact.",
+   "hints": [
+    "Does she learn a new fact, or gain something else?",
+    "Can one fact be known in two ways?"
+   ],
+   "premises": [
+    "Before leaving she knew every physical fact about colour.",
+    "On leaving she learned something.",
+    "What she learned is a fact."
+   ],
+   "conclusion": "Some facts are not physical.",
+   "weak": "The third premise carries the weight. She may have gained an ability to recognise red, or met an old fact in a new way.",
+   "about": [
+    "consciousness",
+    "physicalism"
+   ]
+  },
+  {
+   "title": "You agreed by staying",
+   "passage": "You use the country's roads and could leave if you wished. By staying you have agreed to its laws, so you must obey them.",
+   "hints": [
+    "What makes an agreement binding between two people?",
+    "What would refusing look like here?"
+   ],
+   "premises": [
+    "You benefit from the country and could leave.",
+    "Staying when one could leave is consent.",
+    "Consent creates a duty to obey."
+   ],
+   "conclusion": "You have a duty to obey the laws.",
+   "weak": "Consent needs a real option to refuse. Leaving is costly, and other countries make the same demand.",
+   "about": [
+    "legitimacy",
+    "social-contract",
+    "locke"
+   ]
+  },
+  {
+   "title": "Nothing lasts",
+   "passage": "In a million years nothing we do now will matter. So nothing we do now matters.",
+   "hints": [
+    "Matter to whom, and when?",
+    "Turn it around: does what happens in a million years matter now?"
+   ],
+   "premises": [
+    "Nothing we do now will matter in a million years.",
+    "Only what matters forever matters at all."
+   ],
+   "conclusion": "Nothing we do now matters.",
+   "weak": "The second premise is hidden and needs its own defence. A pain does not have to last forever to be bad now.",
+   "about": [
+    "absurd",
+    "meaning",
+    "camus"
+   ]
+  },
+  {
+   "title": "One black swan",
+   "passage": "A theory that makes a false prediction is refuted. In the nineteenth century Uranus did not follow the path predicted by Newton's theory. So Newton's theory should have been dropped at once.",
+   "hints": [
+    "What besides the theory went into the prediction?",
+    "What did astronomers find when they looked for another cause?"
+   ],
+   "premises": [
+    "A false prediction refutes the theory that made it.",
+    "Newton's theory predicted the wrong path for Uranus."
+   ],
+   "conclusion": "Newton's theory should have been dropped.",
+   "weak": "The prediction also assumed that no unknown planet was near. That assumption was the false one, and the search led to Neptune.",
+   "about": [
+    "falsifiability",
+    "paradigm",
+    "popper",
+    "kuhn"
+   ]
+  },
+  {
+   "title": "The famous player",
+   "passage": "Start from any distribution you think fair. A million people each freely give a coin to watch a player. The player is now rich. Since everyone acted freely from a fair start, the result is fair and taxing it is not.",
+   "hints": [
+    "Were the coins theirs without conditions?",
+    "Are people outside the exchange affected?"
+   ],
+   "premises": [
+    "The starting distribution is fair.",
+    "Free exchanges preserve fairness.",
+    "People own their shares without conditions such as tax."
+   ],
+   "conclusion": "Taxing the result is unfair.",
+   "weak": "The third premise is what the two sides dispute. If fair shares already come with a duty to pay tax, the exchange does not remove it.",
+   "about": [
+    "justice",
+    "equality",
+    "libertarianism",
+    "rawls"
+   ]
+  }
+ ]
+}
