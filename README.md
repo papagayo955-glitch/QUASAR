@@ -1,6 +1,6 @@
 # Quasar
 
-A personal financial operating system you run yourself. It shows where your money goes, projects where it is heading, works out what salary a chosen life requires, and explains which economic news touches your own budget.
+A personal finance and knowledge application you run yourself. One half shows where your money goes, projects where it is heading, works out what salary a chosen life requires, and explains which economic news touches your budget. The other half follows world events, helps you work out what you think, and keeps your reading and ideas connected.
 
 Interface in English and French, amounts in euros and European number formats.
 
@@ -16,6 +16,11 @@ Interface in English and French, amounts in euros and European number formats.
 | Economic intelligence | News from public feeds ranked by how much it touches your budget, official indicators, what-if calculations |
 | Goals, subscriptions, reports | Goal conflicts, price rises and unused subscriptions, ten report types in PDF, Excel and CSV |
 | Analyst | Answers questions with the application's own calculations, with or without an AI model |
+| Intelligence, observatory | Events in twenty fields plus your own, with status, evidence, report, timeline, sourced links between fields and a daily or weekly briefing |
+| Worldview | One question at a time in your own words; a position is recorded only when you save it |
+| Library, learning | Books and papers with chapter notes and page references, checked reading suggestions that include opposing views, reasoning exercises |
+| Knowledge map | Thinkers, ideas and events with sourced relations, joined to your own notes |
+| Companion | A discussion partner for exploring ideas, or an opponent who tests them, with or without an AI model |
 
 Every calculated number carries its origin: recorded, assumption, estimate or projection. Select an underlined number to see how it was obtained.
 
@@ -34,7 +39,7 @@ The site is published on this machine only. To reach it from elsewhere, put an H
 
 ### Optional: AI answers
 
-Without a key, the analyst recognises a fixed set of questions and answers from calculations. To have a model write the answers, set `FI_AI_API_KEY` in `.env`, restart, then turn it on in Settings. The provider charges for use. The default model, `claude-opus-5-6`, requires the provider to keep requests for 30 days; choose another with `FI_AI_MODEL` if that does not suit you. Nothing is sent until you turn it on, and individual transactions need a second, separate permission.
+Without a key, the analyst recognises a fixed set of questions and answers from calculations. To have a model write the answers, set `FI_AI_API_KEY` in `.env`, restart, then turn it on in Settings. The provider charges for use. The default model, `claude-opus-5-6`, requires the provider to keep requests for 30 days; choose another with `FI_AI_MODEL` if that does not suit you. Nothing is sent until you turn it on, and individual transactions need a second, separate permission. The parts that hold your ideas have their own switch.
 
 ### Backups
 

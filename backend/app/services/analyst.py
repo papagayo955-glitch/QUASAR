@@ -215,7 +215,7 @@ class Toolbox:
         for i in dashboard(self.db, self.lang):
             if i["latest"]:
                 self._source(f"{i['source']}, {i['name']}", i["url"], i["latest"]["period"])
-            out.append({k: i[k] for k in ("key", "name", "unit", "frequency", "source", "latest", "previous", "status")})
+            out.append({k: i[k] for k in ("key", "name", "unit", "frequency", "source", "latest", "previous", "status", "projected_from")})
         return out
 
     def search(self, a: SearchIn) -> list[dict[str, Any]]:

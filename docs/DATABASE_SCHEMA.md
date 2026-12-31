@@ -127,6 +127,20 @@ Everything about the person's money. Every row belongs to one user and is delete
 | place | varchar(80) | required |
 | observed_on | date | required |
 
+### finance.report_schedules
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| kind | varchar(20) | required |
+| frequency | varchar(10) | required |
+| options | json | required |
+| active | boolean | required |
+| last_start | date |  |
+| error | varchar(200) | required |
+| created_at | datetime | required |
+
 ### finance.scenarios
 
 | Column | Type | Notes |
@@ -160,6 +174,17 @@ Everything about the person's money. Every row belongs to one user and is delete
 | status | varchar(12) | required |
 | created_at | datetime | required |
 | row_count | integer | required |
+
+### finance.saved_reports
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| schedule_id | integer | references finance.report_schedules.id, on delete set null |
+| content | json | required |
+| opened | boolean | required |
+| created_at | datetime | required |
 
 ### finance.subscriptions
 
@@ -291,3 +316,174 @@ Public information: sources, articles, events, indicators. Holds nothing persona
 | indicator_key | varchar(60) | primary key, references knowledge.indicators.key, on delete cascade |
 | period | date | primary key |
 | value | double | required |
+
+## intellect
+
+Worldview, notes, reading, memory and companion conversations. No foreign key leads from here to the finance schema.
+
+### intellect.attempts
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| exercise | varchar(40) | required |
+| answer | json | required |
+| understood | varchar(10) | required |
+| at | datetime | required |
+
+### intellect.briefings
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| created_at | datetime | required |
+| since | datetime | required |
+| content | json | required |
+
+### intellect.companion_messages
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| mode | varchar(10) | required |
+| role | varchar(10) | required |
+| text | text | required |
+| meta | json | required |
+| created_at | datetime | required |
+
+### intellect.concept_states
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| user_id | integer | primary key, references core.users.id, on delete cascade |
+| concept | varchar(60) | primary key |
+| views | integer | required |
+| understood | boolean | required |
+| last_at | datetime | required |
+
+### intellect.dialogues
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| question_key | varchar(60) | required |
+| dimension | varchar(30) | required |
+| turns | json | required |
+| status | varchar(12) | required |
+| created_at | datetime | required |
+
+### intellect.graph_links
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| a | varchar(80) | required |
+| b | varchar(80) | required |
+| relation | varchar(20) | required |
+| explanation | varchar(600) | required |
+| created_at | datetime | required |
+
+### intellect.hidden_inferences
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| user_id | integer | primary key, references core.users.id, on delete cascade |
+| key | varchar(80) | primary key |
+
+### intellect.library_items
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| kind | varchar(20) | required |
+| title | varchar(400) | required |
+| authors | varchar(300) | required |
+| year | integer |  |
+| url | varchar(1000) | required |
+| identifier | varchar(120) | required |
+| verified_by | varchar(80) | required |
+| catalogue_key | varchar(40) | required |
+| status | varchar(12) | required |
+| lists | json | required |
+| page | integer | required |
+| pages | integer |  |
+| concepts | json | required |
+| author_argument | text | required |
+| interpretation | text | required |
+| context | text | required |
+| reflection | text | required |
+| added_at | datetime | required |
+| finished_on | date |  |
+
+### intellect.memory_items
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| category | varchar(20) | required |
+| basis | varchar(10) | required |
+| text | varchar(600) | required |
+| created_at | datetime | required |
+
+### intellect.positions
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| dimension | varchar(30) | required |
+| topic | varchar(300) | required |
+| statement | text | required |
+| status | varchar(12) | required |
+| confidence | varchar(10) | required |
+| supporting | json | required |
+| counter | json | required |
+| concepts | json | required |
+| open_questions | json | required |
+| knowledge_level | varchar(12) | required |
+| question_key | varchar(60) | required |
+| lens | varchar(40) | required |
+| created_at | datetime | required |
+| updated_at | datetime | required |
+
+### intellect.states
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| user_id | integer | primary key, references core.users.id, on delete cascade |
+| consent_at | datetime |  |
+| memory_off | json | required |
+| briefing | json | required |
+
+### intellect.notes
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| item_id | integer | references intellect.library_items.id, on delete cascade |
+| kind | varchar(12) | required |
+| text | text | required |
+| chapter | varchar(200) | required |
+| page | varchar(30) | required |
+| concepts | json | required |
+| resolved | boolean | required |
+| created_at | datetime | required |
+
+### intellect.position_revisions
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| position_id | integer | required, references intellect.positions.id, on delete cascade |
+| at | datetime | required |
+| before | json | required |
+| reason | varchar(500) | required |

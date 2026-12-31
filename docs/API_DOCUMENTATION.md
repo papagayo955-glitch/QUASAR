@@ -105,6 +105,23 @@ Calculated amounts are objects: `{value, kind, how, unit}`. `kind` is `recorded`
 | POST | `/api/reports/preview` | Report Preview |  | ReportIn |
 | POST | `/api/reports/{fmt}` | Report File |  | ReportIn |
 
+## report-schedules
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/report-schedules` | Schedules |  |  |
+| POST | `/api/report-schedules` | The report for the last complete period is prepared at once, so its content can be checked straight away. |  | ScheduleIn |
+| PATCH | `/api/report-schedules/{id_}` | Pause | active |  |
+| DELETE | `/api/report-schedules/{id_}` | Reports already prepared stay. |  |  |
+
+## saved-reports
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/saved-reports/{id_}` | Saved Report |  |  |
+| DELETE | `/api/saved-reports/{id_}` | Remove Saved |  |  |
+| GET | `/api/saved-reports/{id_}/{fmt}` | Saved File |  |  |
+
 ## analyst
 
 | Method | Path | Purpose | Query | Body |
@@ -205,11 +222,163 @@ Calculated amounts are objects: `{value, kind, how, unit}`. `kind` is `recorded`
 | POST | `/api/sources` | Add Source |  | SourceIn |
 | PATCH | `/api/sources/{id_}` | Edit Source |  | SourceEdit |
 
+## intellect
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/intellect` | State |  |  |
+| POST | `/api/intellect/consent` | Consent |  |  |
+| POST | `/api/intellect/delete` | Erases the whole intellect schema for this person, consent included. Finances are untouched. |  | DeleteAll |
+| GET | `/api/intellect/export` | Export |  |  |
+
+## memory
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/memory` | Memory |  |  |
+| POST | `/api/memory` | Add Memory |  | MemoryIn |
+| PUT | `/api/memory/{id_}` | Edit Memory |  | MemoryIn |
+| DELETE | `/api/memory/{id_}` | Delete Memory |  |  |
+
+## memory-inferred
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| PUT | `/api/memory-inferred` | Hide Interest |  | HideIn |
+
+## memory-switch
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| PUT | `/api/memory-switch` | Switch |  | SwitchIn |
+
+## worldview
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/worldview` | Overview |  |  |
+| POST | `/api/worldview/next` | Opens a question. An unanswered open one is dropped; an answered one is kept as done. |  | NextIn |
+| POST | `/api/worldview/{id_}/answer` | Answer |  | AnswerIn |
+| POST | `/api/worldview/{id_}/close` | Close |  |  |
+| DELETE | `/api/worldview/{id_}` | Delete Dialogue |  |  |
+
+## positions
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/positions` | Positions |  |  |
+| POST | `/api/positions` | Add Position |  | PositionIn |
+| PUT | `/api/positions/{id_}` | Edit Position |  | PositionIn |
+| DELETE | `/api/positions/{id_}` | Delete Position |  |  |
+
+## library
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/library` | Library |  |  |
+| POST | `/api/library` | Add Item |  | AddIn |
+| PUT | `/api/library/{id_}` | Edit Item |  | ItemIn |
+| DELETE | `/api/library/{id_}` | Delete Item |  |  |
+| GET | `/api/library/lookup` | Find | q |  |
+
+## notes
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| POST | `/api/notes` | Add Note |  | NoteIn |
+| PUT | `/api/notes/{id_}` | Edit Note |  | NoteIn |
+| DELETE | `/api/notes/{id_}` | Delete Note |  |  |
+
+## learning
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/learning` | Learning | kind |  |
+| GET | `/api/learning/pathway/{concept}` | Pathway |  |  |
+
+## exercises
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/exercises` | Exercises |  |  |
+| GET | `/api/exercises/{key}/hint/{n}` | Hint |  |  |
+| POST | `/api/exercises/{key}` | Records the attempt first. The analysis comes back only with it. |  | AttemptIn |
+
+## attempts
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| PUT | `/api/attempts/{id_}` | Self Check |  | SelfCheck |
+
+## graph
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/graph` | Graph | center, depth |  |
+| POST | `/api/graph/links` | Add Link |  | LinkIn |
+| DELETE | `/api/graph/links/{id_}` | Delete Link |  |  |
+
+## concepts
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/concepts/{key}` | Concept |  |  |
+| PUT | `/api/concepts/{key}` | Mark |  | Understood |
+
+## search
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/search` | Search | q |  |
+
+## companion
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/companion` | Talk |  |  |
+| POST | `/api/companion` | Say |  | Say |
+| DELETE | `/api/companion` | Forget |  |  |
+
+## observatory
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/observatory` | Events | period, start, end, domain, status, scope, following, q, sort, limit |  |
+| GET | `/api/observatory/timeline` | The most significant events of each day, with the number left out. | period, start, end, domain, per_day |  |
+| GET | `/api/observatory/connections` | Connections | period |  |
+| GET | `/api/observatory/fields` | Fields |  |  |
+| POST | `/api/observatory/fields` | Add Field |  | OwnField |
+| PUT | `/api/observatory/fields/{key}` | Removes a field from this person's observatory, or puts it back. Their own fields are deleted. | removed |  |
+| GET | `/api/observatory/{id_}` | Event Report |  |  |
+| POST | `/api/observatory/{id_}/analyse` | Ai Report |  |  |
+
+## briefing
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/briefing` | Briefing | id |  |
+| PUT | `/api/briefing` | Set Prefs |  | BriefingPrefs |
+| POST | `/api/briefing` | Rebuild |  |  |
+
+## intelligence
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/intelligence` | Home | view_ |  |
+
 ## Request bodies
 
 **AccountIn**: `name`, `kind`?, `currency`?, `opening_balance`?, `opening_date`, `archived`?
 
+**AddIn**: `kind`?, `title`?, `authors`?, `year`?, `url`?, `status`?, `lists`?, `page`?, `pages`?, `concepts`?, `author_argument`?, `interpretation`?, `context`?, `reflection`?, `finished_on`?, `catalogue_key`?, `identifier`?, `verified_by`?
+
+**AnswerIn**: `text`
+
 **Assumptions**: `income_growth`?, `expense_growth`?, `variable_factor`?, `unexpected_monthly`?, `savings_yield`?
+
+**AttemptIn**: `answer`?, `premises`?, `conclusion`?, `weak`?
+
+**BriefingPrefs**: `frequency`?, `domains`?
 
 **CategoryIn**: `name`?, `kind`?, `nature`?, `essential`?
 
@@ -227,19 +396,37 @@ Calculated amounts are objects: `{value, kind, how, unit}`. `kind` is `recorded`
 
 **Decision**: `label`, `month`?, `monthly`?, `one_off`?
 
+**DeleteAll**: `confirm`
+
 **DeleteIn**: `password`
 
 **ForecastIn**: `months`?, `overrides`?, `decisions`?, `emergency_months`?
 
 **GoalIn**: `name`, `kind`?, `target_amount`, `saved_amount`?, `monthly_contribution`?, `target_date`?, `priority`?, `status`?
 
+**HideIn**: `concept`, `hidden`
+
+**ItemIn**: `kind`?, `title`, `authors`?, `year`?, `url`?, `status`?, `lists`?, `page`?, `pages`?, `concepts`?, `author_argument`?, `interpretation`?, `context`?, `reflection`?, `finished_on`?
+
 **LifeTarget**: `lines`, `buffer_pct`?, `current_net`?, `salary`?
+
+**LinkIn**: `a`, `b`, `explanation`?
 
 **Mapping**: `date`?, `description`?, `amount`?, `debit`?, `credit`?, `type`?, `merchant`?, `currency`?, `date_order`?, `invert`?
 
+**MemoryIn**: `category`, `text`
+
 **NetTarget**: `status`?, `gross_monthly`?, `months`?, `bonus_annual`?, `monthly_hours`?, `health_plan_monthly`?, `civil_bonus_share`?, `withholding_rate`?, `parts`?, `couple`?, `other_taxable_annual`?, `target_net_monthly`, `after_tax`?
 
+**NextIn**: `dimension`?, `question`?
+
+**NoteIn**: `item_id`?, `kind`?, `text`, `chapter`?, `page`?, `concepts`?, `resolved`?
+
+**OwnField**: `name`, `words`
+
 **PasswordIn**: `current`, `new`
+
+**PositionIn**: `dimension`, `topic`, `statement`, `status`?, `confidence`?, `supporting`?, `counter`?, `concepts`?, `open_questions`?, `knowledge_level`?, `question_key`?, `lens`?, `reason`?
 
 **PowerIn**: `amount`, `place`?, `inflation`?, `years`?, `surface`?
 
@@ -259,7 +446,13 @@ Calculated amounts are objects: `{value, kind, how, unit}`. `kind` is `recorded`
 
 **SalaryInput**: `status`?, `gross_monthly`?, `months`?, `bonus_annual`?, `monthly_hours`?, `health_plan_monthly`?, `civil_bonus_share`?, `withholding_rate`?, `parts`?, `couple`?, `other_taxable_annual`?
 
+**Say**: `text`, `mode`?
+
 **ScenarioIn**: `kind`, `name`, `data`
+
+**ScheduleIn**: `kind`, `frequency`, `options`?
+
+**SelfCheck**: `understood`
 
 **SettingsIn**: `name`?, `language`?, `ai_enabled`?, `ai_transactions`?, `ai_intellect`?, `profile`?
 
@@ -273,8 +466,12 @@ Calculated amounts are objects: `{value, kind, how, unit}`. `kind` is `recorded`
 
 **SubscriptionIn**: `name`, `provider`?, `merchant_key`?, `price`, `currency`?, `cadence`?, `category_id`?, `next_payment`?, `renewal_date`?, `cancelled_on`?, `payment_method`?, `status`?, `last_used`?, `notes`?
 
+**SwitchIn**: `category`, `on`
+
 **TargetLine**: `category`?, `label`?, `amount`?, `saving`?
 
 **TransactionIn**: `account_id`, `date`, `amount`, `description`?, `merchant`?, `category_id`?, `currency`?, `notes`?, `apply_to_merchant`?
+
+**Understood**: `understood`
 
 **WhatIf**: `kind`, `value`?, `expenses`?, `benefit`?, `cut`?, `import_share`?, `pass_through`?

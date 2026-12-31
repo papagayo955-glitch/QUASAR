@@ -19,11 +19,22 @@ The browser only talks to the website's own origin. The API, worker and database
 
 | Choice | Reason |
 | --- | --- |
-| APScheduler in a worker process instead of Celery and Redis | Two light periodic jobs on one machine. A PostgreSQL advisory lock stops two workers from running the same job. Move to a queue when jobs become per-user or long. |
+| APScheduler in a worker process instead of Celery and Redis | Four light periodic jobs on one machine. A PostgreSQL advisory lock stops two workers from running the same job. Move to a queue when jobs become per-user or long. |
 | Pandas and NumPy only where they help | NumPy runs the forecast resampling. Plain Python over a few thousand rows is fast enough and easier to audit for the rest. |
 | Rules, not a model, for news relevance and impact | The result can be explained factor by factor and works without any paid service. |
 | Medians for forecasts, averages for current figures | One unusual month should not bend a multi-year projection. |
 | Uncertainty band from resampling the person's own months | It needs no assumption about the shape of the distribution. It cannot represent events absent from the history, and the interface says so. |
+
+## The Intelligence half
+
+- `knowledge/` holds reference content as reviewed code: questions, concepts and relations with a source each, works checked against a catalogue, exercises, and mechanisms between fields.
+- `services/news.py` stores facts from feeds: articles, their grouping into events, and each change of assessment. `services/observatory.py` interprets them and never writes to them. AI text is marked and kept out of the stored facts.
+- `services/mind.py` reads one person's private rows once per request and respects the memory categories they switched off. Interests are worked out each time and never stored; a removed one is remembered as removed.
+- `services/worldview.py` chooses follow-up questions from what an answer seems to assume. It proposes a draft and never writes a position.
+- `services/search.py` ranks by shared words and by word patterns (TF-IDF and latent semantic analysis) on this server.
+- Fields a person removes or adds are a personal filter over the shared events.
+
+PostgreSQL schemas keep the halves apart: `finance`, `knowledge` (shared events and sources), `intellect` (private ideas) and `core` (accounts). No financial service reads `intellect`, and no intellect service reads `finance`.
 
 ## Data origins
 
@@ -32,11 +43,14 @@ The browser only talks to the website's own origin. The API, worker and database
 | Inflation, unemployment, GDP, house prices, price levels | Eurostat API | monthly to annual |
 | Policy rates, exchange rates | ECB data API | on decision, daily |
 | World GDP | World Bank API | annual |
+| Leading indicator, consumer confidence | OECD API | monthly |
+| Growth and inflation outlook | IMF World Economic Outlook | twice a year; the current year and later are projections. World growth differs from the World Bank figure because the IMF weights countries by purchasing power |
+| Medical trials and reviews | PubMed, reference data only | fetched hourly |
 | News | 31 public RSS or Atom feeds in `data/sources.json` | fetched hourly |
 | Rents | ANIL, local rent observatories | annual |
 | Payroll, tax, minimum wage | Service-Public and the sources listed in `fr_payroll.json` | when rules change |
 
-Not integrated: Banque de France (its API needs a registered key), OECD and IMF (no series here that Eurostat, the ECB or the World Bank do not already cover). Feeds can be added from the interface.
+Not integrated: Banque de France (its API needs a registered key). Feeds can be added from the interface.
 
 If a source fails, the last stored value stays with its date and the failure is shown. Nothing is filled in.
 
@@ -51,9 +65,12 @@ If a source fails, the last stored value stays with its date and the failure is 
 - Exported cells that could run as spreadsheet formulas are neutralised.
 - A content security policy limits scripts, styles, fonts and connections to this origin.
 
+- Routes that store ideas refuse to work until the person has agreed. Withdrawing consent deletes those rows.
+- Looking up a book sends the search words, and nothing else, to Open Library and Crossref.
+
 ### AI
 
-`services/llm.py` is the only place that contacts a provider. It runs only when a key is configured and the user has turned it on. The model receives the question and the results of the calculation tools it calls. Searching individual transactions is a separate permission. No tool can write: a suggested change is stored as a pending action and applied only when the person confirms it. News text is marked as untrusted in the instructions.
+`services/llm.py` is the only place that contacts a provider. It runs only when a key is configured and the user has turned it on. The model receives the question and the results of the calculation tools it calls. Searching individual transactions is a separate permission. No tool can write: a suggested change is stored as a pending action and applied only when the person confirms it. News text is marked as untrusted in the instructions. Conversations about ideas have a separate switch, and that model has no tool that reads finances.
 
 ### Bank connections
 

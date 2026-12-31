@@ -18,7 +18,9 @@ from .http import FetchError, get, many
 ECB = "https://data-api.ecb.europa.eu/service/data/"
 EUROSTAT = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 WB = "https://api.worldbank.org/v2/country/"
-NAMES = {"eurostat": "Eurostat", "ecb": "European Central Bank", "worldbank": "World Bank"}
+OECD = "https://sdmx.oecd.org/public/rest/data/"
+IMF = "https://www.imf.org/external/datamapper/api/v1/"
+NAMES = {"oecd": "OECD", "imf": "IMF, World Economic Outlook", "eurostat": "Eurostat", "ecb": "European Central Bank", "worldbank": "World Bank"}
 
 
 def spec(key: str) -> dict[str, Any] | None:
@@ -70,6 +72,22 @@ def parse_worldbank(body: bytes) -> dict[date, float]:
     return {date(int(r["date"]), 1, 1): float(r["value"]) for r in d[1] if r["value"] is not None}
 
 
+def parse_oecd(body: bytes) -> dict[date, float]:
+    rows = [r for r in csv.DictReader(io.StringIO(body.decode("utf-8-sig"))) if r.get("OBS_VALUE") not in (None, "", "NaN")]
+    out = {parse_period(r["TIME_PERIOD"]): float(r["OBS_VALUE"]) for r in rows}
+    if len(out) != len(rows):
+        raise FetchError("Ambiguous series: several values for one period.")
+    return out
+
+
+def parse_imf(body: bytes, indicator: str, area: str) -> dict[date, float]:
+    """The IMF ignores an unknown area and sends every country, so the area is always checked."""
+    v = json.loads(body).get("values", {}).get(indicator, {}).get(area)
+    if not v:
+        raise FetchError("No data from the IMF for this country.")
+    return {date(int(y), 1, 1): float(x) for y, x in v.items() if x is not None}
+
+
 def fetch(s: dict[str, Any]) -> dict[date, float]:
     start = date.today().replace(day=1) - timedelta(days=365 * 6)
     if s["provider"] == "ecb":
@@ -88,6 +106,12 @@ def fetch(s: dict[str, Any]) -> dict[date, float]:
     if s["provider"] == "worldbank":
         c, i = s["series"].split("/")
         return parse_worldbank(get(f"{WB}{c}/indicator/{i}?format=json&per_page=30"))
+    if s["provider"] == "oecd":
+        return parse_oecd(get(f"{OECD}{s['series']}?startPeriod={start.year}-01&format=csvfile", 60))
+    if s["provider"] == "imf":
+        i, area = s["series"].split("/")
+        data = parse_imf(get(f"{IMF}{i}/{area}"), i, area)
+        return {d: v for d, v in data.items() if date.today().year - 10 <= d.year <= date.today().year + 2}
     raise FetchError("Unknown provider.")
 
 
@@ -97,6 +121,10 @@ def source_url(s: dict[str, Any]) -> str:
         return f"https://data.ecb.europa.eu/data/datasets/{flow}/{flow}.{key}"
     if s["provider"] == "eurostat":
         return f"https://ec.europa.eu/eurostat/databrowser/view/{s['dataset']}/default/table"
+    if s["provider"] == "oecd":
+        return "https://data-explorer.oecd.org/vis?df[ds]=dsDisseminateFinalDMZ&df[id]=DSD_STES%40DF_CLI&df[ag]=OECD.SDD.STES"
+    if s["provider"] == "imf":
+        return f"https://www.imf.org/external/datamapper/{s['series'].split('/')[0]}@WEO"
     return f"https://data.worldbank.org/indicator/{s['series'].split('/')[1]}"
 
 
@@ -159,17 +187,19 @@ def dashboard(db: Session, lang: str) -> list[dict[str, Any]]:
     out = []
     for s in load_data("indicators.json")["indicators"]:
         r, pts = rows.get(s["key"]), obs.get(s["key"], [])
-        last = pts[-1] if pts else None
-        prev = pts[-2] if len(pts) > 1 else None
+        # IMF figures from the current year on are projections. The headline stops at this year and says so.
+        known = [p for p in pts if p.period.year <= now().year] if s["provider"] == "imf" else pts
+        last = known[-1] if known else None
+        prev = known[-2] if len(known) > 1 else None
         if s["frequency"] == "event" and last:  # compare with the previous rate, not the previous day
             prev = next((p for p in reversed(pts) if p.value != last.value), None)
         elif s["frequency"] == "daily" and last:
             prev = next((p for p in reversed(pts) if (last.period - p.period).days >= 30), None)
-        out.append({"key": s["key"], "group": s["group"], "name": s[lang], "unit": s["unit"], "frequency": s["frequency"],
+        out.append({"key": s["key"], "group": s["group"], "name": s[lang], "unit": s["unit"], "frequency": s["frequency"], "projected_from": now().year if s["provider"] == "imf" else None,
                     "source": NAMES[s["provider"]], "url": source_url(s), "status": r.status if r else "never", "error": r.error if r else "",
                     "last_success": r.last_success.isoformat() if r and r.last_success else None,
                     "last_attempt": r.last_attempt.isoformat() if r and r.last_attempt else None,
-                    "latest": {"period": last.period.isoformat(), "value": last.value} if last else None,
+                    "latest": {"period": last.period.isoformat(), "value": last.value, "projection": s["provider"] == "imf" and last.period.year >= now().year} if last else None,
                     "previous": {"period": prev.period.isoformat(), "value": prev.value} if prev else None,
                     "points": [[p.period.isoformat(), p.value] for p in (pts if s["frequency"] != "daily" else pts[::5] + pts[-1:])]})
     return out

@@ -12,4 +12,8 @@ export const labels: Record<string, [string, string]> = {
   field_name: ["Name", "Nom"], field_amount: ["Amount", "Montant"], field_category: ["Category", "Catégorie"], field_on: ["Date", "Date"], field_monthly_contribution: ["Each month", "Chaque mois"],
   "% y/y": ["% over one year", "% sur un an"], "% q/q": ["% over the previous quarter", "% sur le trimestre précédent"], "%": ["%", "%"],
   index: ["index", "indice"], "USD per EUR": ["USD per EUR", "USD pour 1 EUR"], "GBP per EUR": ["GBP per EUR", "GBP pour 1 EUR"], "CHF per EUR": ["CHF per EUR", "CHF pour 1 EUR"],
+  kind_book: ["Book", "Livre"], kind_paper: ["Paper", "Article scientifique"], kind_essay: ["Essay", "Essai"], kind_course: ["Course", "Cours"], kind_podcast: ["Podcast", "Podcast"], kind_documentary: ["Documentary", "Documentaire"], kind_lecture: ["Lecture", "Conférence"], kind_article: ["Article", "Article"], kind_report: ["Report", "Rapport"],
+  kind_person: ["thinker", "penseur"], kind_concept: ["idea", "idée"], kind_school: ["school of thought", "courant de pensée"], kind_event: ["historical event", "événement historique"], kind_news: ["news", "actualité"], kind_note: ["your note", "votre note"], kind_position: ["your position", "votre position"], kind_library: ["in your library", "dans votre bibliothèque"], kind_question: ["question", "question"],
+  ev_primary: ["Primary source", "Source primaire"], ev_corroborated: ["Several independent sources", "Plusieurs sources indépendantes"], ev_single_source: ["Single source", "Source unique"], ev_peer_reviewed: ["Peer-reviewed", "Évalué par les pairs"], ev_preprint: ["Preprint, not reviewed", "Prépublication non évaluée"],
+  unc_low: ["Low", "Faible"], unc_medium: ["Medium", "Moyenne"], unc_high: ["High", "Élevée"],
 };

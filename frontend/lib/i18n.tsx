@@ -7,7 +7,7 @@ import type { Lang } from "./format";
 export type T = (en: string, vars?: Record<string, string | number>) => string;
 
 /** "1 month", not "1 months". */
-const ONE: Record<Lang, [RegExp, string]> = { en: [/(\{n\} (?:full )?(?:month|year|payment|transaction|article|source|row))s/, "$1"], fr: [/(\{n\} (?:an|opération|article|source|ligne|paiement))s/, "$1"] };
+const ONE: Record<Lang, [RegExp, string]> = { en: [/(\{n\} (?:full )?(?:month|year|payment|transaction|article|source|row|event|note))s/, "$1"], fr: [/(\{n\} (?:an|opération|article|source|ligne|paiement|événement|note))s/, "$1"] };
 
 export function translate(lang: Lang, en: string, vars?: Record<string, string | number>): string {
   const l = labels[en];

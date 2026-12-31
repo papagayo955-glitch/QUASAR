@@ -92,8 +92,9 @@ def build(ctx: Ctx, kind: str, anchor: date, options: dict[str, Any]) -> dict[st
             big = sorted((x for x in led.between(start, end) if x.kind == "expense"), key=lambda x: x.amount)[:10]
             blocks.append(table(t("Largest expenses", "Plus grosses dépenses"), ["Date", t("Merchant", "Marchand"), t("Category", "Catégorie"), t("Amount", "Montant")],
                                 [[x.date.isoformat(), x.merchant or x.description, cat(x.cat_key), -x.amount] for x in big], [3]))
-            if start <= today < add_months(end, 1):
-                for i in insights.build(led, rec, goals, today, lang)[:6]:
+            if start <= today < add_months(end, 1) and (seen := insights.build(led, rec, goals, today, lang)[:6]):
+                blocks.append(text(t(f"Observations as of {today:%d/%m/%Y}, from all your recent transactions:", f"Observations au {today:%d/%m/%Y}, à partir de toutes vos opérations récentes :")))
+                for i in seen:
                     blocks.append(text(f"{i['title']}. {i['body']} [{i['calc']}]"))
     elif kind == "savings":
         sr = series(led, "month", today, 12, today)
@@ -165,7 +166,7 @@ def build(ctx: Ctx, kind: str, anchor: date, options: dict[str, Any]) -> dict[st
             blocks.append(text(f"{e['title']} ({a['relevance']['level']}, {sc}/100). {a['why']} {a['your_numbers']} {a['expenses']} {src['source']}, {src['published_at'][:10]}: {src['url']}"))
         from .indicators import dashboard
         blocks.append(table(t("Indicators", "Indicateurs"), [t("Indicator", "Indicateur"), t("Value", "Valeur"), t("Unit", "Unité"), t("Period", "Période"), "Source"],
-                            [[i["name"], i["latest"]["value"], i["unit"], i["latest"]["period"], i["source"]] for i in dashboard(ctx.db, lang) if i["latest"]]))
+                            [[i["name"], i["latest"]["value"], i["unit"], i["latest"]["period"] + (" (projection)" if i["latest"]["projection"] else ""), i["source"]] for i in dashboard(ctx.db, lang) if i["latest"]]))
         basis.append(t("Relevance measures your exposure to a topic, not the probability of a loss.", "La pertinence mesure votre exposition à un sujet, pas la probabilité d'une perte."))
     else:
         raise ValueError("Unknown report type.")

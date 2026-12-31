@@ -4,6 +4,7 @@ This layer records facts about sources. Interpretation lives in impact.py and ob
 """
 
 import html
+import json
 import re
 from calendar import timegm
 from collections import Counter
@@ -20,7 +21,7 @@ from ..config import get_settings
 from ..models import Article, Event, EventRevision, Source, now
 from .common import load_data
 from .http import FetchError, get, many
-from .taxonomy import classify, nature, norm
+from .taxonomy import ROUTINE, STAKES, classify, nature, norm
 
 RESEARCH = {"research", "preprint"}
 STOP = set(["the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "as", "at", "by", "with", "from", "is", "are", "was", "were", "be", "been", "has", "have", "had", "it", "its", "this", "that", "these", "those", "after", "over", "under", "into", "about", "more", "than", "new", "says", "said", "will", "would", "could", "may", "not", "no", "but", "how", "why", "what", "who", "when", "his", "her", "their", "he", "she", "they", "we", "you", "our", "us", "up", "out", "le", "la", "les", "un", "une", "des", "du", "de", "et", "ou", "en", "au", "aux", "dans", "pour", "par", "sur", "avec", "est", "sont", "a", "ont", "que", "qui", "ne", "pas", "plus", "ce", "cette", "ces", "son", "sa", "ses", "leur", "il", "elle", "apres", "entre", "comme", "d", "l", "s", "n", "c", "qu", "se", "y", "world", "news", "brief", "bbc", "france", "live", "update", "day", "year", "years", "people", "first", "two", "one"])
@@ -68,6 +69,34 @@ def parse_feed(body: bytes, source: Source, limit: int) -> list[dict[str, Any]]:
     return out
 
 
+def parse_pubmed(body: bytes) -> list[dict[str, Any]]:
+    """Titles, journals and study types only. Abstracts belong to their publishers and are not copied."""
+    r = json.loads(body)["result"]
+    out = []
+    for uid in r["uids"]:
+        d = r[uid]
+        title = clean(d.get("title", ""), 480).rstrip(".")
+        if not title or "error" in d:
+            continue
+        added = next((h["date"] for h in d.get("history", []) if h.get("pubstatus") == "entrez"), d.get("sortpubdate", ""))
+        try:
+            when = datetime.strptime(added[:10], "%Y/%m/%d").replace(tzinfo=UTC)
+        except ValueError:
+            continue
+        people = [a["name"] for a in d.get("authors", []) if a.get("name")]
+        kinds = [k for k in d.get("pubtype", []) if k != "Journal Article" and not k.startswith("Research Support")]
+        out.append({"url": f"https://pubmed.ncbi.nlm.nih.gov/{uid}/", "title": title, "author": clean(", ".join(people[:3]) + (" et al." if len(people) > 3 else ""), 190),
+                    "summary": clean(". ".join(x for x in (d.get("fulljournalname") or d.get("source", ""), ", ".join(kinds)) if x) + "."), "published_at": min(when, now())})
+    return out
+
+
+def fetch_source(s: Source) -> list[dict[str, Any]]:
+    if urlparse(s.url).hostname != "eutils.ncbi.nlm.nih.gov":
+        return parse_feed(get(s.url), s, 15 if s.source_type == "preprint" else 40)
+    ids = json.loads(get(s.url))["esearchresult"]["idlist"]  # two requests an hour, far below the limit of three a second
+    return parse_pubmed(get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?" + urlencode({"db": "pubmed", "id": ",".join(ids), "retmode": "json"}))) if ids else []
+
+
 def _quality(arts: list[Article], srcs: dict[int, Source]) -> tuple[str, str, str]:
     """(status, evidence quality, uncertainty) from who reports it and how the headlines are framed."""
     owners = {urlparse(srcs[a.source_id].homepage).netloc for a in arts}
@@ -99,7 +128,8 @@ def _assess(db: Session, ev: Event, srcs: dict[int, Source], first: bool = False
     owners = len({urlparse(srcs[a.source_id].homepage).netloc for a in arts})
     rel = max({"primary": 3, "high": 2, "medium": 1}.get(srcs[a.source_id].reliability, 0) for a in arts)
     ev.significance = round(min(owners, 5) * 12 + min(len(arts), 6) * 4 + rel * 6 + (6 if ev.topics else 0)
-                            - (12 if ev.evidence_quality == "preprint" else 0), 1)
+                            - (12 if ev.evidence_quality == "preprint" else 0)
+                            + (14 if STAKES.search(norm(ev.title)) else 0) - (20 if ROUTINE.search(norm(ev.title)) else 0), 1)
     after = {"status": ev.status, "evidence_quality": ev.evidence_quality, "uncertainty": ev.uncertainty, "domain": ev.domain}
     if first:
         db.add(EventRevision(event_id=ev.id, change={"created": True, **after}))
@@ -129,7 +159,7 @@ def ingest(db: Session, only: list[int] | None = None, budget: int | None = None
     report: dict[str, Any] = {"new_articles": 0, "new_events": 0, "sources": {}}
     todo = [s for s in srcs.values() if s.enabled and (not only or s.id in only)][:budget]
     fresh: list[Article] = []
-    for s, items in many(todo, lambda s: parse_feed(get(s.url), s, 15 if s.source_type == "preprint" else 40)):
+    for s, items in many(todo, fetch_source):
         s.last_attempt = now()
         if isinstance(items, Exception):
             s.status, s.error = "error", str(items)[:400]

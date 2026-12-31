@@ -1,18 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
-
-const PASSWORD = "a-long-test-password";
-
-async function register(page: Page) {
-  const email = `t${Date.now()}${Math.random().toString(36).slice(2, 8)}@example.com`;
-  await page.goto("/login");
-  await page.getByRole("button", { name: "Create an account" }).click();
-  await page.getByLabel("Name").fill("Test");
-  await page.getByLabel("Email").fill(email);
-  await page.getByLabel("Password").fill(PASSWORD);
-  await page.getByRole("button", { name: "Create account", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Start with your own numbers" })).toBeVisible();
-  return email;
-}
+import { PASSWORD, register } from "./helpers";
 
 async function addAccount(page: Page) {
   await page.getByRole("button", { name: "Add account" }).click();
@@ -100,4 +87,25 @@ test("French, then account deletion", async ({ page }) => {
   await expect(page).toHaveURL(/login/);
   const r = await page.request.post("/api/auth/login", { headers: { "x-requested-with": "fi", origin: "http://localhost:3100" }, data: { email, password: PASSWORD } });
   expect(r.status()).toBe(401);
+});
+
+test("a report can be prepared regularly, opened, exported and stopped", async ({ page }) => {
+  await register(page);
+  await page.goto("/reports?view=regular");
+  await expect(page.getByText("No report yet")).toBeVisible();
+  await page.getByLabel("Report", { exact: true }).selectOption("savings");
+  await page.getByLabel("How often").selectOption("week");
+  await page.getByRole("button", { name: "Prepare regularly" }).click();
+  await expect(page.getByText("Every week. Next", { exact: false })).toBeVisible();
+  await expect(page.getByText("New", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Savings report", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Savings report" })).toBeVisible();
+  const file = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Excel" }).click();
+  expect((await file).suggestedFilename()).toMatch(/^savings-.*\.xlsx$/);
+  await page.getByRole("button", { name: "Back to regular reports" }).click();
+  await expect(page.getByText("New", { exact: true })).toHaveCount(0);
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.getByText("Every week. Next", { exact: false })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Savings report", exact: true })).toBeVisible();
 });

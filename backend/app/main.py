@@ -7,7 +7,7 @@ from sqlalchemy import text
 
 from .config import get_settings
 from .db import engine
-from .routers import auth, economy, finance, insight, planning
+from .routers import auth, economy, finance, insight, intellect, observatory, planning
 from .services.csv_import import ImportError_
 
 settings = get_settings()
@@ -55,5 +55,5 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-for r in (auth, finance, insight, planning, economy):
+for r in (auth, finance, insight, planning, economy, intellect, observatory):
     app.include_router(r.router, prefix="/api")

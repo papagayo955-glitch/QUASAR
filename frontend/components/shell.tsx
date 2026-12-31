@@ -13,6 +13,10 @@ const NAV: [string, string][] = [
   ["/lifestyle", "Lifestyle simulator"], ["/economy", "Economic intelligence"], ["/goals", "Financial goals"], ["/subscriptions", "Subscriptions"],
   ["/reports", "Reports"], ["/analyst", "AI financial analyst"],
 ];
+const MIND: [string, string][] = [
+  ["/intelligence", "Intelligence"], ["/observatory", "Global observatory"], ["/worldview", "Worldview"], ["/library", "Library"],
+  ["/learn", "Learning"], ["/knowledge", "Knowledge map"], ["/companion", "AI companion"],
+];
 
 function Nav({ me, onGo }: { me: Me; onGo?: () => void }) {
   const path = usePathname();
@@ -21,13 +25,14 @@ function Nav({ me, onGo }: { me: Me; onGo?: () => void }) {
     const on = href === "/" ? path === "/" : path.startsWith(href);
     return (
       <li key={href}><Link href={href} onClick={onGo} aria-current={on ? "page" : undefined}
-        className={cx("flex min-h-9 items-center rounded-md px-3 text-[0.93rem]", on ? "bg-raised font-medium text-ink shadow-[inset_2px_0_0_var(--color-green)]" : "text-muted hover:bg-panel hover:text-ink")}>{t(label)}</Link></li>
+        className={cx("flex min-h-8 items-center rounded-md px-3 text-[0.93rem]", on ? "bg-raised font-medium text-ink shadow-[inset_2px_0_0_var(--color-green)]" : "text-muted hover:bg-panel hover:text-ink")}>{t(label)}</Link></li>
     );
   };
   return (
-    <nav aria-label={t("Main")} className="flex h-full flex-col gap-5 p-4">
+    <nav aria-label={t("Main")} className="flex h-full flex-col gap-4 p-4">
       <Link href="/" onClick={onGo} className="px-3 pt-2 font-serif text-[1.35rem] font-medium">Quasar</Link>
-      <ul className="space-y-0.5">{NAV.map(item)}</ul>
+      <div><h2 id="nav-money" className="mb-1 px-3 text-sm !font-medium text-muted">{t("Your money")}</h2><ul aria-labelledby="nav-money">{NAV.map(item)}</ul></div>
+      <div><h2 id="nav-mind" className="mb-1 px-3 text-sm !font-medium text-muted">{t("The world and your ideas")}</h2><ul aria-labelledby="nav-mind">{MIND.map(item)}</ul></div>
       <div className="mt-auto border-t border-line pt-3">
         <ul>{item(["/settings", "Settings"])}</ul>
         <p className="mt-2 truncate px-3 text-sm text-muted" title={me.email}>{me.name || me.email}</p>
