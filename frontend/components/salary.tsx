@@ -92,7 +92,7 @@ export function Calculator({ me }: { me: Me }) {
           <Section title={t("What it means for your life")} note={r.life.basis_months ? t("Compared with your average spending over {n} full months.", { n: r.life.basis_months }) : t("Import transactions to see what would be left after your own spending.")}>
             <dl className="grid gap-x-8 gap-y-4 sm:grid-cols-2">{([["After fixed costs", r.life.disposable], ["You could save, per month", r.life.savings_capacity], ["Income beyond essentials", r.life.flexibility], ["Rent most landlords would accept", r.life.housing_max]] as [string, Fig | null][]).map(([l, f]) => f && <div key={l}><dt className="text-sm text-muted">{t(l)}</dt><dd className="text-lg font-semibold"><Figure f={f} /></dd></div>)}</dl>
           </Section>
-          <p className="text-sm text-muted">{t("Rates")}: {r.parameters.label}. {t("Your payslip prevails.")} {params?.sources?.slice(0, 8).map((x, i) => <span key={x.url}>{i > 0 && ", "}<a className="link" href={x.url} target="_blank" rel="noopener noreferrer">{x.name ?? x.title ?? new URL(x.url).hostname}</a></span>)}</p>
+          <p className="text-sm text-muted">{t("Rates")}{t(":")} {r.parameters.label}. {t("Your payslip prevails.")} {params?.sources?.slice(0, 8).map((x, i) => <span key={x.url}>{i > 0 && ", "}<a className="link" href={x.url} target="_blank" rel="noopener noreferrer">{x.name ?? x.title ?? new URL(x.url).hostname}</a></span>)}</p>
         </div>
       )}
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSWRConfig } from "swr";
 import { Button, Check, Dialog, ErrorNote, Loading, PageHead, Section, SelectField, TextField, useAction } from "@/components/ui";
@@ -46,6 +47,8 @@ export default function Settings() {
         <div className="space-y-4">
           <Check label={t("Let the analyst use an AI model")} checked={!!me.settings.ai_enabled} onChange={(v) => a.run(() => patch({ ai_enabled: v }))} hint={t("Sends your questions and calculated totals, such as average spending, balances and goals, to the provider. Individual transactions are not sent.")} />
           <Check label={t("Also allow individual transactions")} checked={!!me.settings.ai_transactions} disabled={!me.settings.ai_enabled} onChange={(v) => a.run(() => patch({ ai_transactions: v }))} hint={t("Lets the model search dates, amounts and merchants when a question needs them.")} />
+          <Check label={t("Let an AI model read your ideas")} checked={!!me.settings.ai_intellect} onChange={(v) => a.run(() => patch({ ai_intellect: v }))} hint={t("Applies to the worldview conversation and the companion. Sends what you write there, your saved positions and matching notes. Your finances are never included.")} />
+          <p className="text-sm">{t("What the app remembers about your ideas is on its own page.")} <Link className="link" href="/worldview?view=memory">{t("Open memory settings")}</Link></p>
         </div>
       </Section>
       <Section title={t("Categories")} note={t("Fixed or variable and essential or not drive the statement, the emergency fund and the simulator.")}>

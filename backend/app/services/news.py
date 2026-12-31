@@ -20,7 +20,7 @@ from ..config import get_settings
 from ..models import Article, Event, EventRevision, Source, now
 from .common import load_data
 from .http import FetchError, get, many
-from .taxonomy import classify, nature, norm
+from .taxonomy import ROUTINE, STAKES, classify, nature, norm
 
 RESEARCH = {"research", "preprint"}
 STOP = set(["the", "a", "an", "of", "to", "in", "on", "for", "and", "or", "as", "at", "by", "with", "from", "is", "are", "was", "were", "be", "been", "has", "have", "had", "it", "its", "this", "that", "these", "those", "after", "over", "under", "into", "about", "more", "than", "new", "says", "said", "will", "would", "could", "may", "not", "no", "but", "how", "why", "what", "who", "when", "his", "her", "their", "he", "she", "they", "we", "you", "our", "us", "up", "out", "le", "la", "les", "un", "une", "des", "du", "de", "et", "ou", "en", "au", "aux", "dans", "pour", "par", "sur", "avec", "est", "sont", "a", "ont", "que", "qui", "ne", "pas", "plus", "ce", "cette", "ces", "son", "sa", "ses", "leur", "il", "elle", "apres", "entre", "comme", "d", "l", "s", "n", "c", "qu", "se", "y", "world", "news", "brief", "bbc", "france", "live", "update", "day", "year", "years", "people", "first", "two", "one"])
@@ -99,7 +99,8 @@ def _assess(db: Session, ev: Event, srcs: dict[int, Source], first: bool = False
     owners = len({urlparse(srcs[a.source_id].homepage).netloc for a in arts})
     rel = max({"primary": 3, "high": 2, "medium": 1}.get(srcs[a.source_id].reliability, 0) for a in arts)
     ev.significance = round(min(owners, 5) * 12 + min(len(arts), 6) * 4 + rel * 6 + (6 if ev.topics else 0)
-                            - (12 if ev.evidence_quality == "preprint" else 0), 1)
+                            - (12 if ev.evidence_quality == "preprint" else 0)
+                            + (14 if STAKES.search(norm(ev.title)) else 0) - (20 if ROUTINE.search(norm(ev.title)) else 0), 1)
     after = {"status": ev.status, "evidence_quality": ev.evidence_quality, "uncertainty": ev.uncertainty, "domain": ev.domain}
     if first:
         db.add(EventRevision(event_id=ev.id, change={"created": True, **after}))
