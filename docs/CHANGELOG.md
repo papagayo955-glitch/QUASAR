@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.0
+
+Reports prepared regularly, kept as they were and exportable. OECD leading indicator and consumer confidence, IMF outlook with projections marked, and major trials and reviews from PubMed. Observations in a report now state the day they were made.
+
 ## 0.2.0
 
 The Intelligence half: worldview conversation and private profile, library, reasoning practice and pathways, world observatory with reports, timeline, links between fields and briefing, knowledge map, memory, and companion. Ideas are stored only after consent, apart from finances, with their own export and deletion.

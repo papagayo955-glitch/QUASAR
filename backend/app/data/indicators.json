@@ -213,6 +213,56 @@
    "frequency": "annual",
    "provider": "worldbank",
    "series": "WLD/NY.GDP.MKTP.KD.ZG"
+  },
+  {
+   "key": "oecd_cli_fr",
+   "group": "growth",
+   "en": "Leading indicator, France (100 = long-run trend)",
+   "fr": "Indicateur avancé, France (100 = tendance longue)",
+   "unit": "index",
+   "frequency": "monthly",
+   "provider": "oecd",
+   "series": "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/FRA.M.LI...AA...H"
+  },
+  {
+   "key": "oecd_confidence_fr",
+   "group": "growth",
+   "en": "Consumer confidence, France (100 = long-run average)",
+   "fr": "Confiance des ménages, France (100 = moyenne longue)",
+   "unit": "index",
+   "frequency": "monthly",
+   "provider": "oecd",
+   "series": "OECD.SDD.STES,DSD_STES@DF_CLI,4.1/FRA.M.CCICP...AA...H"
+  },
+  {
+   "key": "imf_gdp_fr",
+   "group": "growth",
+   "en": "GDP growth outlook, France",
+   "fr": "Perspectives de croissance, France",
+   "unit": "% y/y",
+   "frequency": "annual",
+   "provider": "imf",
+   "series": "NGDP_RPCH/FRA"
+  },
+  {
+   "key": "imf_inflation_fr",
+   "group": "prices",
+   "en": "Inflation outlook, France",
+   "fr": "Perspectives d'inflation, France",
+   "unit": "% y/y",
+   "frequency": "annual",
+   "provider": "imf",
+   "series": "PCPIPCH/FRA"
+  },
+  {
+   "key": "imf_gdp_world",
+   "group": "growth",
+   "en": "GDP growth outlook, world",
+   "fr": "Perspectives de croissance, monde",
+   "unit": "% y/y",
+   "frequency": "annual",
+   "provider": "imf",
+   "series": "NGDP_RPCH/WEOWORLD"
   }
  ],
  "price_levels": [

@@ -4,6 +4,7 @@ This layer records facts about sources. Interpretation lives in impact.py and ob
 """
 
 import html
+import json
 import re
 from calendar import timegm
 from collections import Counter
@@ -68,6 +69,34 @@ def parse_feed(body: bytes, source: Source, limit: int) -> list[dict[str, Any]]:
     return out
 
 
+def parse_pubmed(body: bytes) -> list[dict[str, Any]]:
+    """Titles, journals and study types only. Abstracts belong to their publishers and are not copied."""
+    r = json.loads(body)["result"]
+    out = []
+    for uid in r["uids"]:
+        d = r[uid]
+        title = clean(d.get("title", ""), 480).rstrip(".")
+        if not title or "error" in d:
+            continue
+        added = next((h["date"] for h in d.get("history", []) if h.get("pubstatus") == "entrez"), d.get("sortpubdate", ""))
+        try:
+            when = datetime.strptime(added[:10], "%Y/%m/%d").replace(tzinfo=UTC)
+        except ValueError:
+            continue
+        people = [a["name"] for a in d.get("authors", []) if a.get("name")]
+        kinds = [k for k in d.get("pubtype", []) if k != "Journal Article" and not k.startswith("Research Support")]
+        out.append({"url": f"https://pubmed.ncbi.nlm.nih.gov/{uid}/", "title": title, "author": clean(", ".join(people[:3]) + (" et al." if len(people) > 3 else ""), 190),
+                    "summary": clean(". ".join(x for x in (d.get("fulljournalname") or d.get("source", ""), ", ".join(kinds)) if x) + "."), "published_at": min(when, now())})
+    return out
+
+
+def fetch_source(s: Source) -> list[dict[str, Any]]:
+    if urlparse(s.url).hostname != "eutils.ncbi.nlm.nih.gov":
+        return parse_feed(get(s.url), s, 15 if s.source_type == "preprint" else 40)
+    ids = json.loads(get(s.url))["esearchresult"]["idlist"]  # two requests an hour, far below the limit of three a second
+    return parse_pubmed(get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?" + urlencode({"db": "pubmed", "id": ",".join(ids), "retmode": "json"}))) if ids else []
+
+
 def _quality(arts: list[Article], srcs: dict[int, Source]) -> tuple[str, str, str]:
     """(status, evidence quality, uncertainty) from who reports it and how the headlines are framed."""
     owners = {urlparse(srcs[a.source_id].homepage).netloc for a in arts}
@@ -130,7 +159,7 @@ def ingest(db: Session, only: list[int] | None = None, budget: int | None = None
     report: dict[str, Any] = {"new_articles": 0, "new_events": 0, "sources": {}}
     todo = [s for s in srcs.values() if s.enabled and (not only or s.id in only)][:budget]
     fresh: list[Article] = []
-    for s, items in many(todo, lambda s: parse_feed(get(s.url), s, 15 if s.source_type == "preprint" else 40)):
+    for s, items in many(todo, fetch_source):
         s.last_attempt = now()
         if isinstance(items, Exception):
             s.status, s.error = "error", str(items)[:400]

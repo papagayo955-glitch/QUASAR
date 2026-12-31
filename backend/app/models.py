@@ -219,6 +219,35 @@ class ChatMessage(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
+class ReportSchedule(Base):
+    """A report the person asked to have prepared regularly."""
+
+    __tablename__ = "report_schedules"
+    __table_args__ = {"schema": "finance"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    kind: Mapped[str] = mapped_column(String(20))
+    frequency: Mapped[str] = mapped_column(String(10))  # week month quarter year
+    options: Mapped[dict[str, Any]] = mapped_column(Json, default=dict)
+    active: Mapped[bool] = mapped_column(default=True)
+    last_start: Mapped[date | None] = mapped_column(Date)  # start of the period in which it last ran
+    error: Mapped[str] = mapped_column(String(200), default="")
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class SavedReport(Base):
+    """A prepared report, kept as it was on that day. Later corrections to transactions do not change it."""
+
+    __tablename__ = "saved_reports"
+    __table_args__ = {"schema": "finance"}
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = owner()
+    schedule_id: Mapped[int | None] = mapped_column(ForeignKey("finance.report_schedules.id", ondelete="SET NULL"))
+    content: Mapped[dict[str, Any]] = mapped_column(Json)
+    opened: Mapped[bool] = mapped_column(default=False)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
 # ---------------------------------------------------------------- knowledge (shared, external, factual)
 class Indicator(Base):
     __tablename__ = "indicators"
