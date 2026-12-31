@@ -1,13 +1,4 @@
-.env
-.venv/
-__pycache__/
+dist/
 node_modules/
-.next/
-*.pyc
-test-results/
-playwright-report/
-.pytest_cache/
-.ruff_cache/
-backups/
-tsconfig.tsbuildinfo
-next-env.d.ts
+.env
+.DS_Store

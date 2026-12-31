@@ -1,0 +1,128 @@
+[
+ {
+  "a": "conflict",
+  "b": "energy",
+  "type": "Established causal relationship",
+  "text": "War can cut energy supplies or make buyers fear a cut, and prices rise. The 2022 gas crisis is the clearest recent case.",
+  "limit": "It holds where the countries involved produce, carry or refine energy. Other conflicts move prices little.",
+  "source": "International Energy Agency",
+  "url": "https://www.iea.org/topics/2022-energy-crisis"
+ },
+ {
+  "a": "markets",
+  "b": "economics",
+  "type": "Established causal relationship",
+  "text": "Policy rates pass into mortgage rates, which change what buyers can borrow and how much is built.",
+  "limit": "Speed and size depend on the share of fixed-rate loans, high in France, and on housing supply.",
+  "source": "European Central Bank",
+  "url": "https://www.ecb.europa.eu/press/economic-bulletin/articles/2025/html/ecb.ebart202504_01~b621c01098.en.html"
+ },
+ {
+  "a": "technology",
+  "b": "economics",
+  "type": "Plausible causal mechanism",
+  "text": "AI can replace some tasks and make others more productive, which moves employment and pay in both directions.",
+  "limit": "Exposure to AI is not the same as job loss. Published estimates measure exposure.",
+  "source": "International Monetary Fund, Gen-AI: Artificial Intelligence and the Future of Work (2024)",
+  "url": "https://www.imf.org/en/Publications/staff-discussion-notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379"
+ },
+ {
+  "a": "society",
+  "b": "economics",
+  "type": "Plausible causal mechanism",
+  "text": "Fewer people of working age slow total output and raise pension and care spending.",
+  "limit": "Productivity, migration and working longer can offset part of it.",
+  "source": "European Commission, 2024 Ageing Report",
+  "url": "https://economy-finance.ec.europa.eu/document/download/971dd209-41c2-425d-94f8-e3c3c3459af9_en?filename=ip279_en.pdf"
+ },
+ {
+  "a": "organized-crime",
+  "b": "corruption",
+  "type": "Established causal relationship",
+  "text": "Criminal networks pay officials to move goods, avoid inquiries and win contracts.",
+  "limit": "Two reports in the same week do not show that these two cases are connected.",
+  "source": "Europol, EU Serious and Organised Crime Threat Assessment 2025",
+  "url": "https://www.europol.europa.eu/media-press/newsroom/news/dna-of-organised-crime-changing-and-so-threat-to-europe"
+ },
+ {
+  "a": "science",
+  "b": "philosophy",
+  "type": "Conceptual connection",
+  "text": "Findings about the brain bear on old questions about consciousness and free will.",
+  "limit": "A finding rarely settles such a question: it changes what an answer must explain.",
+  "source": "Stanford Encyclopedia of Philosophy, Consciousness",
+  "url": "https://plato.stanford.edu/entries/consciousness/"
+ },
+ {
+  "a": "technology",
+  "b": "philosophy",
+  "type": "Conceptual connection",
+  "text": "Machines that converse revive Turing's question of what would count as thinking.",
+  "limit": "Fluent language is not agreed to be evidence of experience.",
+  "source": "Stanford Encyclopedia of Philosophy, The Turing Test",
+  "url": "https://plato.stanford.edu/entries/turing-test/"
+ },
+ {
+  "a": "climate",
+  "b": "society",
+  "type": "Plausible causal mechanism",
+  "text": "Water shortage, failing crops and rising seas can push people to move, mostly within their own country.",
+  "limit": "Climate acts together with poverty and conflict, so a single departure is hard to attribute.",
+  "source": "World Bank, Groundswell (2021)",
+  "url": "https://www.worldbank.org/en/news/press-release/2021/09/13/climate-change-could-force-216-million-people-to-migrate-within-their-own-countries-by-2050"
+ },
+ {
+  "a": "climate",
+  "b": "economics",
+  "type": "Plausible causal mechanism",
+  "text": "Hot spells have been followed by higher food prices in data covering many countries.",
+  "limit": "It is an average over many places. One hot summer does not have to raise prices in your shop.",
+  "source": "Kotz et al., Communications Earth & Environment (2024)",
+  "url": "https://www.nature.com/articles/s43247-023-01173-x.pdf"
+ },
+ {
+  "a": "conflict",
+  "b": "society",
+  "type": "Established causal relationship",
+  "text": "War and persecution are the main causes of forced displacement recorded by the UN.",
+  "limit": "Most displaced people stay in their own country or the one next to it.",
+  "source": "UNHCR, Global Trends",
+  "url": "https://www.unhcr.org/global-trends"
+ },
+ {
+  "a": "geopolitics",
+  "b": "cybersecurity",
+  "type": "Historical association",
+  "text": "Tension between states has gone together with more activity by state-aligned hacking groups.",
+  "limit": "Attribution is slow and often disputed.",
+  "source": "ENISA Threat Landscape 2025",
+  "url": "https://www.enisa.europa.eu/news/etl-2025-eu-consistently-targeted-by-diverse-yet-convergent-threat-groups"
+ },
+ {
+  "a": "technology",
+  "b": "energy",
+  "type": "Established causal relationship",
+  "text": "Training and running AI takes electricity, and data centres are a fast-growing source of demand.",
+  "limit": "Their share of total demand is still small nationally. The strain is local.",
+  "source": "International Energy Agency, Energy and AI",
+  "url": "https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai"
+ },
+ {
+  "a": "geopolitics",
+  "b": "economics",
+  "type": "Established causal relationship",
+  "text": "Tariffs raise what importers pay. In the 2018 US case, buyers there bore nearly the whole cost.",
+  "limit": "That study covers one country and one episode. Exchange rates and margins can share the cost elsewhere.",
+  "source": "Amiti, Redding and Weinstein, Journal of Economic Perspectives (2019)",
+  "url": "https://www.aeaweb.org/doi/10.1257/jep.33.4.187"
+ },
+ {
+  "a": "society",
+  "b": "radicalization",
+  "type": "Hypothesis to investigate",
+  "text": "Poverty is often said to cause extremism. A well-known study found little direct connection.",
+  "limit": "Grievance, networks and politics may matter more. The question is open.",
+  "source": "Krueger and Maleckova, Journal of Economic Perspectives (2003)",
+  "url": "https://www.nber.org/papers/w9074"
+ }
+]

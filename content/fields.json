@@ -1,0 +1,163 @@
+{
+  "epistemology": {
+    "name": "Knowledge",
+    "group": "philosophy"
+  },
+  "metaphysics": {
+    "name": "Reality",
+    "group": "philosophy"
+  },
+  "ethics": {
+    "name": "Morality",
+    "group": "philosophy"
+  },
+  "existential": {
+    "name": "Meaning of life",
+    "group": "philosophy"
+  },
+  "political": {
+    "name": "Politics and society",
+    "group": "philosophy"
+  },
+  "spirituality": {
+    "name": "Spirituality and religion",
+    "group": "philosophy"
+  },
+  "human-nature": {
+    "name": "Human nature",
+    "group": "philosophy"
+  },
+  "geopolitics": {
+    "name": "Geopolitics",
+    "group": "world",
+    "context": "States act without a higher authority able to force agreement, so alliances and threats matter.",
+    "look": "Look at security interests, domestic politics and economic dependence.",
+    "follow": "Official statements, votes, sanctions lists, troop movements."
+  },
+  "conflict": {
+    "name": "Wars and conflicts",
+    "group": "world",
+    "context": "Early reports from war zones are often incomplete, and each side has reasons to shape them.",
+    "look": "Territory, supply, outside support and the cost of stopping drive decisions.",
+    "follow": "Independent verification, talks, aid access, displacement figures."
+  },
+  "economics": {
+    "name": "Economics",
+    "group": "world",
+    "context": "Economic figures are estimates, and most are revised after first publication.",
+    "look": "Demand, costs, expectations and policy act together, with delays.",
+    "follow": "The next statistical release, and revisions to this one."
+  },
+  "markets": {
+    "name": "Money and markets",
+    "group": "world",
+    "context": "Prices reflect expectations, so they often move before a decision rather than after it.",
+    "look": "Central bank rates pass through banks and bonds to loans and savings.",
+    "follow": "Central bank minutes, inflation releases, bank lending surveys."
+  },
+  "science": {
+    "name": "Science",
+    "group": "world",
+    "context": "One study is a first word. Confidence comes from repeated, independent results.",
+    "look": "Look at the method, the size of the effect and what was compared.",
+    "follow": "Peer review, replication, published data."
+  },
+  "technology": {
+    "name": "AI and technology",
+    "group": "world",
+    "context": "Company announcements describe intentions. Use in practice comes later, or not at all.",
+    "look": "Cost, available chips and data, regulation and competition set the pace.",
+    "follow": "Independent tests, prices, regulatory decisions."
+  },
+  "medicine": {
+    "name": "Biotechnology and medicine",
+    "group": "world",
+    "context": "Results in animals or small groups often do not carry over to patients.",
+    "look": "Trials move through phases. Approval needs safety as well as effect.",
+    "follow": "Later trial phases, regulator decisions, side effects."
+  },
+  "organized-crime": {
+    "name": "Organised crime",
+    "group": "world",
+    "context": "What is known comes mostly from seizures and trials, which show the part that failed.",
+    "look": "Profit, weak control and corrupted access points let networks last.",
+    "follow": "Court rulings, asset seizures, official threat assessments."
+  },
+  "corruption": {
+    "name": "Corruption and power",
+    "group": "world",
+    "context": "An accusation is not a finding. People named are presumed innocent until a court rules.",
+    "look": "Discretion without oversight, and closeness between money and office.",
+    "follow": "Charges, trials, audits, changes in the law."
+  },
+  "radicalization": {
+    "name": "Radicalisation and extremism",
+    "group": "world",
+    "context": "Paths into extremism differ from person to person, and no single profile predicts them.",
+    "look": "Grievance, group ties and ideology combine in different ways.",
+    "follow": "Court findings, official threat levels, research on prevention."
+  },
+  "society": {
+    "name": "Society and population",
+    "group": "world",
+    "context": "Social change is slow, so one year's figure says little without the trend.",
+    "look": "Age structure, income, education and norms move together.",
+    "follow": "Census updates, longer series, comparisons between regions."
+  },
+  "history": {
+    "name": "History and archaeology",
+    "group": "world",
+    "context": "A find becomes evidence once its date and setting are established.",
+    "look": "Dating methods, comparison with other sites and written sources.",
+    "follow": "Publication of the dig, second datings, dissenting specialists."
+  },
+  "climate": {
+    "name": "Environment and climate",
+    "group": "world",
+    "context": "Climate describes decades and weather describes days. A single event needs its own attribution study.",
+    "look": "Greenhouse gases warm the planet. Local effects depend on oceans, land and exposure.",
+    "follow": "Attribution studies, emission data, policy decisions."
+  },
+  "energy": {
+    "name": "Energy and resources",
+    "group": "world",
+    "context": "Energy prices react fast to supply fears, and household bills follow later and only in part.",
+    "look": "Supply, stocks, weather, transport routes and taxes.",
+    "follow": "Stock levels, producer decisions, regulated tariffs."
+  },
+  "cybersecurity": {
+    "name": "Cybersecurity",
+    "group": "world",
+    "context": "The first account of a breach usually understates or misjudges its extent.",
+    "look": "Known flaws left open, stolen passwords and suppliers are the usual ways in.",
+    "follow": "Official advisories, patches, notices to affected people."
+  },
+  "law": {
+    "name": "International law and legislation",
+    "group": "world",
+    "context": "A bill, a vote and a law in force are three different stages.",
+    "look": "Courts, parliaments and governments check one another at different speeds.",
+    "follow": "Date of entry into force, appeals, implementing decrees."
+  },
+  "culture": {
+    "name": "Culture and arts",
+    "group": "world",
+    "context": "Reception changes with time: works ignored at first are sometimes the ones that last.",
+    "look": "Funding, institutions and audiences shape what is made and seen.",
+    "follow": "Reviews from different places, festival and prize selections."
+  },
+  "space": {
+    "name": "Space and astronomy",
+    "group": "world",
+    "context": "Mission dates often slip, and first images are processed again before conclusions are drawn.",
+    "look": "Physics sets the launch windows. Budgets set the rest.",
+    "follow": "Agency updates, peer-reviewed results, funding votes."
+  },
+  "education": {
+    "name": "Education and research",
+    "group": "world",
+    "context": "Reforms take years to show in results, and test scores measure only part of learning.",
+    "look": "Teaching, home background and resources all contribute.",
+    "follow": "Independent evaluations, enrolment, teacher numbers."
+  }
+}

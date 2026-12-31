@@ -1,0 +1,892 @@
+[
+ {
+  "key": "problems",
+  "kind": "book",
+  "title": "The Problems of Philosophy",
+  "authors": "Bertrand Russell",
+  "year": 1912,
+  "url": "https://openlibrary.org/books/OL657314M/The_problems_of_philosophy",
+  "level": 1,
+  "about": [
+   "knowledge",
+   "truth",
+   "induction"
+  ],
+  "learn": "A short first tour of what we can know, starting from an ordinary table.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "structure"
+  ]
+ },
+ {
+  "key": "meditations",
+  "kind": "book",
+  "title": "Meditations on First Philosophy",
+  "authors": "René Descartes",
+  "year": 1641,
+  "url": "https://openlibrary.org/books/OL1412710M/Meditations_on_first_philosophy",
+  "level": 2,
+  "about": [
+   "descartes",
+   "skepticism",
+   "dualism"
+  ],
+  "learn": "How far doubt can go, and what Descartes thinks survives it.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "enquiry",
+   "dennett"
+  ]
+ },
+ {
+  "key": "enquiry",
+  "kind": "book",
+  "title": "An Enquiry Concerning Human Understanding",
+  "authors": "David Hume",
+  "year": 1748,
+  "url": "https://openlibrary.org/works/OL14982127W/An_enquiry_concerning_the_human_understanding",
+  "level": 2,
+  "about": [
+   "hume",
+   "induction",
+   "knowledge",
+   "free-will"
+  ],
+  "learn": "Why experience, not reason, is behind our beliefs about causes.",
+  "before": "Some patience with eighteenth-century prose.",
+  "versus": [
+   "meditations",
+   "logic"
+  ]
+ },
+ {
+  "key": "logic",
+  "kind": "book",
+  "title": "The Logic of Scientific Discovery",
+  "authors": "Karl Popper",
+  "year": 1934,
+  "url": "https://openlibrary.org/books/OL6271266M/The_Logic_of_Scientific_Discovery",
+  "level": 3,
+  "about": [
+   "popper",
+   "falsifiability",
+   "induction"
+  ],
+  "learn": "The full argument for refutation as the mark of science.",
+  "before": "The problem of induction, for example from Hume's Enquiry.",
+  "versus": [
+   "structure"
+  ]
+ },
+ {
+  "key": "structure",
+  "kind": "book",
+  "title": "The Structure of Scientific Revolutions",
+  "authors": "Thomas S. Kuhn",
+  "year": 1962,
+  "url": "https://openlibrary.org/works/OL3259254W/The_Structure_of_Scientific_Revolutions",
+  "level": 2,
+  "about": [
+   "kuhn",
+   "paradigm",
+   "scientific-revolution"
+  ],
+  "learn": "Why scientists rarely abandon a framework over a single failed test.",
+  "before": "A rough idea of the Copernican shift.",
+  "versus": [
+   "logic"
+  ]
+ },
+ {
+  "key": "gettier",
+  "kind": "paper",
+  "title": "Is Justified True Belief Knowledge?",
+  "authors": "Edmund L. Gettier",
+  "year": 1963,
+  "url": "https://iep.utm.edu/gettier/",
+  "level": 2,
+  "about": [
+   "knowledge"
+  ],
+  "learn": "How two short counterexamples unsettled a standard definition of knowledge. The link opens a reference article about the paper.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "problems"
+  ]
+ },
+ {
+  "key": "epist_sep",
+  "kind": "essay",
+  "title": "Epistemology",
+  "authors": "Ram Neta",
+  "year": 2005,
+  "url": "https://plato.stanford.edu/entries/epistemology/",
+  "level": 2,
+  "about": [
+   "knowledge",
+   "skepticism"
+  ],
+  "learn": "A map of present debates on knowledge, with references for each side.",
+  "before": "Nothing in particular.",
+  "versus": []
+ },
+ {
+  "key": "kahneman",
+  "kind": "book",
+  "title": "Thinking, Fast and Slow",
+  "authors": "Daniel Kahneman",
+  "year": 2011,
+  "url": "https://openlibrary.org/works/OL15992072W/Thinking_Fast_and_Slow",
+  "level": 1,
+  "about": [
+   "knowledge",
+   "induction"
+  ],
+  "learn": "How quick judgement goes wrong. Some of the priming studies it reports have not replicated, which is a lesson of its own.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "problems"
+  ]
+ },
+ {
+  "key": "bat",
+  "kind": "paper",
+  "title": "What Is It Like to Be a Bat?",
+  "authors": "Thomas Nagel",
+  "year": 1974,
+  "url": "https://en.wikipedia.org/wiki/What_Is_It_Like_to_Be_a_Bat%3F",
+  "level": 2,
+  "about": [
+   "consciousness",
+   "physicalism"
+  ],
+  "learn": "Why a complete outside description may miss what experience is like. The link opens an article about the paper.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "dennett"
+  ]
+ },
+ {
+  "key": "chalmers",
+  "kind": "book",
+  "title": "The Conscious Mind",
+  "authors": "David J. Chalmers",
+  "year": 1996,
+  "url": "https://openlibrary.org/books/OL799767M/The_Conscious_Mind",
+  "level": 3,
+  "about": [
+   "consciousness",
+   "dualism",
+   "panpsychism"
+  ],
+  "learn": "The case that experience is not explained by physical facts alone.",
+  "before": "Nagel's paper on bats is a good way in.",
+  "versus": [
+   "dennett"
+  ]
+ },
+ {
+  "key": "dennett",
+  "kind": "book",
+  "title": "Consciousness Explained",
+  "authors": "Daniel C. Dennett",
+  "year": 1991,
+  "url": "https://openlibrary.org/works/OL2463703W/Consciousness_explained",
+  "level": 2,
+  "about": [
+   "consciousness",
+   "physicalism"
+  ],
+  "learn": "The case that the mystery comes from a misleading picture of the mind.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "chalmers",
+   "bat"
+  ]
+ },
+ {
+  "key": "turing",
+  "kind": "paper",
+  "title": "Computing Machinery and Intelligence",
+  "authors": "Alan M. Turing",
+  "year": 1950,
+  "url": "https://courses.cs.umbc.edu/471/papers/turing.shtml",
+  "level": 1,
+  "about": [
+   "machine-mind",
+   "consciousness"
+  ],
+  "learn": "The original proposal of the test, with Turing's replies to nine objections.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "bat"
+  ]
+ },
+ {
+  "key": "ai_conscious",
+  "kind": "paper",
+  "title": "Consciousness in Artificial Intelligence: Insights from the Science of Consciousness",
+  "authors": "Patrick Butlin, Robert Long et al.",
+  "year": 2023,
+  "url": "https://arxiv.org/abs/2308.08708",
+  "level": 3,
+  "about": [
+   "machine-mind",
+   "consciousness"
+  ],
+  "learn": "How scientific theories of consciousness could be turned into indicators to check in AI systems. A preprint.",
+  "before": "The question raised by Turing's paper.",
+  "versus": [
+   "chalmers"
+  ]
+ },
+ {
+  "key": "libet",
+  "kind": "paper",
+  "title": "Time of conscious intention to act in relation to onset of cerebral activity (readiness-potential)",
+  "authors": "Benjamin Libet et al.",
+  "year": 1983,
+  "url": "https://academic.oup.com/brain/article-abstract/106/3/623/271932",
+  "level": 3,
+  "about": [
+   "free-will",
+   "determinism"
+  ],
+  "learn": "The experiment most often cited against free will. What it shows is still argued over.",
+  "before": "The difference between determinism and its rivals.",
+  "versus": [
+   "libet_review"
+  ]
+ },
+ {
+  "key": "libet_review",
+  "kind": "paper",
+  "title": "Conscious intention and human action: Review of the rise and fall of the readiness potential and Libet's clock",
+  "authors": "See the PubMed record",
+  "year": 2021,
+  "url": "https://pubmed.ncbi.nlm.nih.gov/34325185/",
+  "level": 3,
+  "about": [
+   "free-will"
+  ],
+  "learn": "A review of how the interpretation of Libet's result has been challenged.",
+  "before": "Libet's 1983 paper.",
+  "versus": [
+   "libet"
+  ]
+ },
+ {
+  "key": "freewill_sep",
+  "kind": "essay",
+  "title": "Free Will",
+  "authors": "Christopher Franklin",
+  "year": 2002,
+  "url": "https://plato.stanford.edu/entries/freewill/",
+  "level": 2,
+  "about": [
+   "free-will",
+   "compatibilism",
+   "determinism"
+  ],
+  "learn": "The main positions on free will and the arguments that separate them.",
+  "before": "Nothing in particular.",
+  "versus": []
+ },
+ {
+  "key": "nicomachean",
+  "kind": "book",
+  "title": "Nicomachean Ethics",
+  "authors": "Aristotle",
+  "year": null,
+  "url": "https://openlibrary.org/books/OL2853369M/Nicomachean_ethics",
+  "level": 2,
+  "about": [
+   "aristotle",
+   "virtue-ethics",
+   "meaning"
+  ],
+  "learn": "What a flourishing life requires, and why character is built by practice.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "genealogy",
+   "utilitarianism"
+  ]
+ },
+ {
+  "key": "groundwork",
+  "kind": "book",
+  "title": "Groundwork of the Metaphysics of Morals",
+  "authors": "Immanuel Kant",
+  "year": 1785,
+  "url": "https://openlibrary.org/works/OL99843W/Grundlegung_zur_Metaphysik_der_Sitten",
+  "level": 3,
+  "about": [
+   "kant",
+   "deontology"
+  ],
+  "learn": "The argument that duty binds whatever we happen to want.",
+  "before": "Short but dense. An introduction to Kant's ethics helps.",
+  "versus": [
+   "utilitarianism"
+  ]
+ },
+ {
+  "key": "utilitarianism",
+  "kind": "book",
+  "title": "Utilitarianism",
+  "authors": "John Stuart Mill",
+  "year": 1861,
+  "url": "https://openlibrary.org/books/OL24295852M/Utilitarianism",
+  "level": 1,
+  "about": [
+   "mill",
+   "consequentialism"
+  ],
+  "learn": "The case for judging acts by the happiness they bring, with replies to objections.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "groundwork",
+   "nicomachean"
+  ]
+ },
+ {
+  "key": "genealogy",
+  "kind": "book",
+  "title": "On the Genealogy of Morality",
+  "authors": "Friedrich Nietzsche",
+  "year": 1887,
+  "url": "https://openlibrary.org/books/OL5544772M/On_the_genealogy_of_morals.",
+  "level": 2,
+  "about": [
+   "nietzsche",
+   "moral-relativism",
+   "moral-evolution"
+  ],
+  "learn": "A history of moral ideas meant to make us question their value.",
+  "before": "Know that it is a polemic, not neutral history.",
+  "versus": [
+   "groundwork",
+   "nicomachean"
+  ]
+ },
+ {
+  "key": "realism_sep",
+  "kind": "essay",
+  "title": "Moral Realism",
+  "authors": "Geoff Sayre-McCord",
+  "year": 2005,
+  "url": "https://plato.stanford.edu/entries/moral-realism/",
+  "level": 3,
+  "about": [
+   "moral-realism",
+   "moral-relativism"
+  ],
+  "learn": "What it would take for moral claims to be true, and the main reasons to doubt it.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "relativism_sep"
+  ]
+ },
+ {
+  "key": "relativism_sep",
+  "kind": "essay",
+  "title": "Moral Relativism",
+  "authors": "Chris Gowans",
+  "year": 2004,
+  "url": "https://plato.stanford.edu/entries/moral-relativism/",
+  "level": 2,
+  "about": [
+   "moral-relativism"
+  ],
+  "learn": "What moral relativism claims, what supports it and where it runs into trouble.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "realism_sep"
+  ]
+ },
+ {
+  "key": "enchiridion",
+  "kind": "book",
+  "title": "The Enchiridion",
+  "authors": "Epictetus",
+  "year": null,
+  "url": "https://openlibrary.org/works/OL27292376W/The_Enchiridion",
+  "level": 1,
+  "about": [
+   "stoicism",
+   "free-will"
+  ],
+  "learn": "A short manual on separating what depends on you from what does not.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "genealogy"
+  ]
+ },
+ {
+  "key": "sisyphus",
+  "kind": "book",
+  "title": "The Myth of Sisyphus",
+  "authors": "Albert Camus",
+  "year": 1942,
+  "url": "https://openlibrary.org/books/OL18467953M/The_myth_of_Sisyphus",
+  "level": 2,
+  "about": [
+   "camus",
+   "absurd",
+   "meaning"
+  ],
+  "learn": "How to live without expecting the world to supply a meaning.",
+  "before": "It opens with the subject of suicide, treated philosophically.",
+  "versus": [
+   "frankl"
+  ]
+ },
+ {
+  "key": "humanism",
+  "kind": "book",
+  "title": "Existentialism Is a Humanism",
+  "authors": "Jean-Paul Sartre",
+  "year": 1946,
+  "url": "https://openlibrary.org/books/OL10319288M/Existentialism_Is_a_Humanism",
+  "level": 1,
+  "about": [
+   "sartre",
+   "existentialism",
+   "free-will"
+  ],
+  "learn": "A public lecture that sets out his view of freedom in plain terms.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "nicomachean"
+  ]
+ },
+ {
+  "key": "frankl",
+  "kind": "book",
+  "title": "Man's Search for Meaning",
+  "authors": "Viktor E. Frankl",
+  "year": 1946,
+  "url": "https://openlibrary.org/books/OL2848339M/Man's_Search_for_Meaning",
+  "level": 1,
+  "about": [
+   "meaning"
+  ],
+  "learn": "A psychiatrist's account of the camps and of what kept people going.",
+  "before": "It describes concentration camps directly.",
+  "versus": [
+   "sisyphus"
+  ]
+ },
+ {
+  "key": "death_course",
+  "kind": "course",
+  "title": "Death (PHIL 176)",
+  "authors": "Shelly Kagan, Open Yale Courses",
+  "year": 2007,
+  "url": "https://oyc.yale.edu/philosophy/death",
+  "level": 1,
+  "about": [
+   "death",
+   "meaning",
+   "dualism"
+  ],
+  "learn": "Twenty-six recorded lectures on what death is and whether it is bad for us.",
+  "before": "One part discusses suicide.",
+  "versus": [
+   "enchiridion"
+  ]
+ },
+ {
+  "key": "meaning_sep",
+  "kind": "essay",
+  "title": "The Meaning of Life",
+  "authors": "Thaddeus Metz",
+  "year": 2007,
+  "url": "https://plato.stanford.edu/entries/life-meaning/",
+  "level": 2,
+  "about": [
+   "meaning"
+  ],
+  "learn": "The main theories of what makes a life meaningful, religious and secular.",
+  "before": "Nothing in particular.",
+  "versus": []
+ },
+ {
+  "key": "leviathan",
+  "kind": "book",
+  "title": "Leviathan",
+  "authors": "Thomas Hobbes",
+  "year": 1651,
+  "url": "https://openlibrary.org/books/OL1437185M/Leviathan",
+  "level": 3,
+  "about": [
+   "hobbes",
+   "social-contract",
+   "legitimacy"
+  ],
+  "learn": "Why fear of disorder could justify a very strong state.",
+  "before": "Parts one and two carry the political argument.",
+  "versus": [
+   "on_liberty"
+  ]
+ },
+ {
+  "key": "on_liberty",
+  "kind": "book",
+  "title": "On Liberty",
+  "authors": "John Stuart Mill",
+  "year": 1859,
+  "url": "https://openlibrary.org/works/OL1068103W/On_Liberty",
+  "level": 1,
+  "about": [
+   "mill",
+   "liberty",
+   "liberalism"
+  ],
+  "learn": "Where society may interfere with a person, and why dissent is useful even when mistaken.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "leviathan",
+   "capital"
+  ]
+ },
+ {
+  "key": "theory_justice",
+  "kind": "book",
+  "title": "A Theory of Justice",
+  "authors": "John Rawls",
+  "year": 1971,
+  "url": "https://openlibrary.org/works/OL30310W/A_theory_of_justice",
+  "level": 3,
+  "about": [
+   "rawls",
+   "justice",
+   "social-contract",
+   "equality"
+  ],
+  "learn": "Principles people would choose for society without knowing their own place in it.",
+  "before": "Long. Part one states the theory.",
+  "versus": [
+   "anarchy",
+   "capital"
+  ]
+ },
+ {
+  "key": "anarchy",
+  "kind": "book",
+  "title": "Anarchy, State, and Utopia",
+  "authors": "Robert Nozick",
+  "year": 1974,
+  "url": "https://openlibrary.org/works/OL3336954W/Anarchy_State_and_Utopia",
+  "level": 3,
+  "about": [
+   "libertarianism",
+   "justice",
+   "liberty"
+  ],
+  "learn": "The case for a minimal state, and a direct answer to Rawls.",
+  "before": "The outline of Rawls's theory.",
+  "versus": [
+   "theory_justice"
+  ]
+ },
+ {
+  "key": "capital",
+  "kind": "book",
+  "title": "Capital, Volume 1",
+  "authors": "Karl Marx",
+  "year": 1867,
+  "url": "https://openlibrary.org/books/OL13519152M/Capital_a_critique_of_political_economy",
+  "level": 3,
+  "about": [
+   "marx",
+   "historical-materialism",
+   "industrialization",
+   "socialism"
+  ],
+  "learn": "How Marx explains profit, wages and the working day.",
+  "before": "The first chapters are the hardest.",
+  "versus": [
+   "serfdom",
+   "anarchy"
+  ]
+ },
+ {
+  "key": "serfdom",
+  "kind": "book",
+  "title": "The Road to Serfdom",
+  "authors": "Friedrich A. Hayek",
+  "year": 1944,
+  "url": "https://openlibrary.org/books/OL17626547M/The_road_to_serfdom",
+  "level": 2,
+  "about": [
+   "liberalism",
+   "liberty",
+   "totalitarianism"
+  ],
+  "learn": "The argument that central economic planning endangers political freedom.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "capital",
+   "piketty"
+  ]
+ },
+ {
+  "key": "piketty",
+  "kind": "book",
+  "title": "Capital in the Twenty-First Century",
+  "authors": "Thomas Piketty",
+  "year": 2013,
+  "url": "https://openlibrary.org/works/OL16814568W/Le_capital_au_XXIe_si%C3%A8cle",
+  "level": 2,
+  "about": [
+   "justice",
+   "equality",
+   "industrialization"
+  ],
+  "learn": "Long-run data on wealth and income, and a contested account of what drives inequality.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "serfdom",
+   "nations"
+  ]
+ },
+ {
+  "key": "nations",
+  "kind": "book",
+  "title": "Why Nations Fail",
+  "authors": "Daron Acemoglu and James A. Robinson",
+  "year": 2012,
+  "url": "https://openlibrary.org/works/OL16568759W/Why_Nations_Fail",
+  "level": 1,
+  "about": [
+   "legitimacy",
+   "democracy",
+   "ibn-khaldun"
+  ],
+  "learn": "The case that institutions, more than geography or culture, explain prosperity.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "muqaddimah",
+   "success"
+  ]
+ },
+ {
+  "key": "origins",
+  "kind": "book",
+  "title": "The Origins of Totalitarianism",
+  "authors": "Hannah Arendt",
+  "year": 1951,
+  "url": "https://openlibrary.org/books/OL18401591M/The_origins_of_totalitarianism",
+  "level": 3,
+  "about": [
+   "arendt",
+   "totalitarianism",
+   "legitimacy"
+  ],
+  "learn": "How isolation, ideology and terror combined into a new form of rule.",
+  "before": "Interwar European history.",
+  "versus": [
+   "serfdom"
+  ]
+ },
+ {
+  "key": "polphil_course",
+  "kind": "course",
+  "title": "Introduction to Political Philosophy (PLSC 114)",
+  "authors": "Steven B. Smith, Open Yale Courses",
+  "year": 2006,
+  "url": "https://oyc.yale.edu/political-science/plsc-114",
+  "level": 1,
+  "about": [
+   "plato",
+   "aristotle",
+   "hobbes",
+   "locke",
+   "rousseau",
+   "legitimacy"
+  ],
+  "learn": "Recorded lectures through the great texts, from Plato onward.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "origins"
+  ]
+ },
+ {
+  "key": "justice_course",
+  "kind": "course",
+  "title": "Justice",
+  "authors": "Michael J. Sandel, Harvard University",
+  "year": null,
+  "url": "https://pll.harvard.edu/instructor/michael-j-sandel",
+  "level": 1,
+  "about": [
+   "justice",
+   "consequentialism",
+   "deontology",
+   "rawls",
+   "libertarianism"
+  ],
+  "learn": "Moral dilemmas argued in class, with each main theory tested in turn.",
+  "before": "Nothing in particular.",
+  "versus": []
+ },
+ {
+  "key": "varieties",
+  "kind": "book",
+  "title": "The Varieties of Religious Experience",
+  "authors": "William James",
+  "year": 1902,
+  "url": "https://openlibrary.org/works/OL13092212W/The_Varieties_of_religious_experience_a_study_of_human_nature",
+  "level": 2,
+  "about": [
+   "james",
+   "religious-experience"
+  ],
+  "learn": "First-person accounts of religious life, read by a psychologist.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "incoherence"
+  ]
+ },
+ {
+  "key": "incoherence",
+  "kind": "book",
+  "title": "The Incoherence of the Philosophers",
+  "authors": "al-Ghazali",
+  "year": 1095,
+  "url": "https://openlibrary.org/books/OL22316946M/The_incoherence_of_the_philosophers",
+  "level": 3,
+  "about": [
+   "ghazali",
+   "science-religion",
+   "ibn-sina"
+  ],
+  "learn": "A close critique of claims philosophers thought they had proved.",
+  "before": "The reference article on al-Ghazali helps.",
+  "versus": [
+   "varieties",
+   "problems"
+  ]
+ },
+ {
+  "key": "scirel_sep",
+  "kind": "essay",
+  "title": "Religion and Science",
+  "authors": "Helen De Cruz",
+  "year": 2017,
+  "url": "https://plato.stanford.edu/entries/religion-science/",
+  "level": 1,
+  "about": [
+   "science-religion"
+  ],
+  "learn": "Models of how the two relate, with examples beyond Christianity.",
+  "before": "Nothing in particular.",
+  "versus": []
+ },
+ {
+  "key": "muqaddimah",
+  "kind": "book",
+  "title": "The Muqaddimah",
+  "authors": "Ibn Khaldun",
+  "year": 1377,
+  "url": "https://openlibrary.org/books/OL3305342M/The_Muqaddimah",
+  "level": 2,
+  "about": [
+   "ibn-khaldun"
+  ],
+  "learn": "A fourteenth-century attempt to explain history by social causes.",
+  "before": "Abridged editions exist and are a good start.",
+  "versus": [
+   "nations"
+  ]
+ },
+ {
+  "key": "cooperation",
+  "kind": "book",
+  "title": "The Evolution of Cooperation",
+  "authors": "Robert Axelrod",
+  "year": 1984,
+  "url": "https://openlibrary.org/works/OL2620286W/The_evolution_of_cooperation",
+  "level": 1,
+  "about": [
+   "altruism",
+   "moral-evolution"
+  ],
+  "learn": "How cooperation can arise among self-interested players who meet again.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "success",
+   "leviathan"
+  ]
+ },
+ {
+  "key": "blank_slate",
+  "kind": "book",
+  "title": "The Blank Slate",
+  "authors": "Steven Pinker",
+  "year": 2002,
+  "url": "https://openlibrary.org/works/OL477826W/The_Blank_Slate",
+  "level": 1,
+  "about": [
+   "moral-evolution"
+  ],
+  "learn": "The case against explaining people by culture alone.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "success"
+  ]
+ },
+ {
+  "key": "success",
+  "kind": "book",
+  "title": "The Secret of Our Success",
+  "authors": "Joseph Henrich",
+  "year": 2015,
+  "url": "https://openlibrary.org/books/OL27204023M/The_secret_of_our_success",
+  "level": 1,
+  "about": [
+   "altruism",
+   "moral-evolution"
+  ],
+  "learn": "The case that shared, accumulated culture has shaped our biology.",
+  "before": "Nothing in particular.",
+  "versus": [
+   "blank_slate"
+  ]
+ },
+ {
+  "key": "iot",
+  "kind": "podcast",
+  "title": "In Our Time: Philosophy",
+  "authors": "BBC Radio 4",
+  "year": null,
+  "url": "https://podcasts.apple.com/us/podcast/in-our-time-philosophy/id463701671",
+  "level": 1,
+  "about": [
+   "kant",
+   "stoicism",
+   "hume"
+  ],
+  "learn": "Academics discuss one thinker or idea per episode.",
+  "before": "Nothing in particular.",
+  "versus": []
+ },
+ {
+  "key": "gomorrah",
+  "kind": "book",
+  "title": "Gomorrah",
+  "authors": "Roberto Saviano",
+  "year": 2006,
+  "url": "https://openlibrary.org/works/OL9272875W/Gomorrah",
+  "level": 1,
+  "about": [
+   "legitimacy"
+  ],
+  "learn": "A reporter's account of the Camorra's businesses around Naples.",
+  "before": "It is literary reportage, so names and scenes are the author's telling.",
+  "versus": [
+   "nations"
+  ]
+ }
+]

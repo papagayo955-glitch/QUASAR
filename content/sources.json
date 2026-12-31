@@ -1,0 +1,1746 @@
+{
+ "waltz": {
+  "title": "Theory of International Politics",
+  "authors": "Kenneth N. Waltz",
+  "year": 1979,
+  "type": "book",
+  "url": "https://doi.org/10.2307/40201892",
+  "link": "a published review of the book"
+ },
+ "mearsheimer": {
+  "title": "The Tragedy of Great Power Politics",
+  "authors": "John J. Mearsheimer",
+  "year": 2001,
+  "type": "book",
+  "url": "https://doi.org/10.2307/20050342",
+  "link": "a published review of the book"
+ },
+ "keohane": {
+  "title": "After Hegemony",
+  "authors": "Robert O. Keohane",
+  "year": 1984,
+  "type": "book",
+  "url": "https://doi.org/10.2307/j.ctt7sq9s"
+ },
+ "schelling": {
+  "title": "Arms and Influence",
+  "authors": "Thomas C. Schelling",
+  "year": 1966,
+  "type": "book",
+  "url": "https://doi.org/10.12987/9780300186703"
+ },
+ "pape_sanctions": {
+  "title": "Why Economic Sanctions Do Not Work",
+  "authors": "Robert A. Pape",
+  "year": 1997,
+  "type": "paper",
+  "url": "https://doi.org/10.1162/isec.22.2.90"
+ },
+ "hufbauer": {
+  "title": "Economic Sanctions Reconsidered",
+  "authors": "Gary Clyde Hufbauer",
+  "year": 1985,
+  "type": "book",
+  "url": "https://doi.org/10.2307/40202364",
+  "link": "a published review of the book"
+ },
+ "judt": {
+  "title": "Postwar: A History of Europe Since 1945",
+  "authors": "Tony Judt",
+  "year": 2005,
+  "type": "book",
+  "url": "https://doi.org/10.2307/20031803",
+  "link": "a published review of the book"
+ },
+ "fearon": {
+  "title": "Rationalist explanations for war",
+  "authors": "James D. Fearon",
+  "year": 1995,
+  "type": "paper",
+  "url": "https://doi.org/10.1017/s0020818300033324"
+ },
+ "clausewitz": {
+  "title": "On War",
+  "authors": "Carl von Clausewitz",
+  "year": 1832,
+  "type": "book",
+  "url": "https://doi.org/10.1515/9781400837403-006",
+  "link": "an excerpt or later version"
+ },
+ "fearon_laitin": {
+  "title": "Ethnicity, Insurgency, and Civil War",
+  "authors": "James D. Fearon and David D. Laitin",
+  "year": 2003,
+  "type": "paper",
+  "url": "https://doi.org/10.1017/s0003055403000534"
+ },
+ "fortna": {
+  "title": "Does Peacekeeping Work?",
+  "authors": "Virginia Page Fortna",
+  "year": 2008,
+  "type": "book",
+  "url": "https://doi.org/10.1515/9781400837731"
+ },
+ "hultman": {
+  "title": "United Nations Peacekeeping and Civilian Protection in Civil War",
+  "authors": "Lisa Hultman, Jacob Kathman and Megan Shannon",
+  "year": 2013,
+  "type": "paper",
+  "url": "https://doi.org/10.1111/ajps.12036"
+ },
+ "power": {
+  "title": "A Problem from Hell: America and the Age of Genocide",
+  "authors": "Samantha Power",
+  "year": 2002,
+  "type": "book",
+  "url": "https://doi.org/10.1017/s089267940000280x",
+  "link": "a published review of the book"
+ },
+ "coyle": {
+  "title": "GDP: A Brief but Affectionate History",
+  "authors": "Diane Coyle",
+  "year": 2014,
+  "type": "book",
+  "url": "https://doi.org/10.1515/9781400873630"
+ },
+ "milanovic": {
+  "title": "Global Inequality",
+  "authors": "Branko Milanovic",
+  "year": 2016,
+  "type": "book",
+  "url": "https://doi.org/10.4159/9780674969797"
+ },
+ "ricardo": {
+  "title": "On the Principles of Political Economy and Taxation",
+  "authors": "David Ricardo",
+  "year": 1817,
+  "type": "book",
+  "url": "https://doi.org/10.1017/cbo9781107589421"
+ },
+ "autor": {
+  "title": "The China Syndrome: Local Labor Market Effects of Import Competition in the United States",
+  "authors": "David H. Autor, David Dorn and Gordon H. Hanson",
+  "year": 2013,
+  "type": "paper",
+  "url": "https://doi.org/10.1257/aer.103.6.2121"
+ },
+ "ajr": {
+  "title": "The Colonial Origins of Comparative Development: An Empirical Investigation",
+  "authors": "Daron Acemoglu, Simon Johnson and James A. Robinson",
+  "year": 2001,
+  "type": "paper",
+  "url": "https://doi.org/10.1257/aer.91.5.1369"
+ },
+ "keynes": {
+  "title": "The General Theory of Employment, Interest and Money",
+  "authors": "John Maynard Keynes",
+  "year": 1936,
+  "type": "book",
+  "url": "https://doi.org/10.1007/978-3-319-70344-2"
+ },
+ "friedman": {
+  "title": "A Monetary History of the United States, 1867-1960",
+  "authors": "Milton Friedman and Anna Jacobson Schwartz",
+  "year": 1963,
+  "type": "book",
+  "url": "https://doi.org/10.1515/9781400829330"
+ },
+ "kindleberger": {
+  "title": "Manias, Panics, and Crashes",
+  "authors": "Charles P. Kindleberger",
+  "year": 1978,
+  "type": "book",
+  "url": "https://doi.org/10.1007/978-1-349-25126-1"
+ },
+ "reinhart": {
+  "title": "This Time Is Different: Eight Centuries of Financial Folly",
+  "authors": "Carmen M. Reinhart and Kenneth S. Rogoff",
+  "year": 2009,
+  "type": "book",
+  "url": "https://doi.org/10.1515/9781400831722"
+ },
+ "bernanke": {
+  "title": "Nonmonetary Effects of the Financial Crisis in the Propagation of the Great Depression",
+  "authors": "Ben S. Bernanke",
+  "year": 1983,
+  "type": "paper",
+  "url": "https://doi.org/10.3386/w1054"
+ },
+ "fama": {
+  "title": "Efficient Capital Markets: A Review of Theory and Empirical Work",
+  "authors": "Eugene F. Fama",
+  "year": 1970,
+  "type": "paper",
+  "url": "https://doi.org/10.2307/2325486"
+ },
+ "shiller": {
+  "title": "Do Stock Prices Move Too Much to be Justified by Subsequent Changes in Dividends?",
+  "authors": "Robert J. Shiller",
+  "year": 1981,
+  "type": "paper",
+  "url": "https://doi.org/10.3386/w0456"
+ },
+ "darwin": {
+  "title": "On the Origin of Species",
+  "authors": "Charles Darwin",
+  "year": 1859,
+  "type": "book",
+  "url": "https://doi.org/10.5962/bhl.title.28875"
+ },
+ "coyne": {
+  "title": "Why Evolution Is True",
+  "authors": "Jerry A. Coyne",
+  "year": 2009,
+  "type": "book",
+  "url": "https://doi.org/10.1525/bio.2009.59.10.14",
+  "link": "a published review of the book"
+ },
+ "einstein_book": {
+  "title": "Relativity: The Special and the General Theory",
+  "authors": "Albert Einstein",
+  "year": 1917,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9780203198711"
+ },
+ "dyson": {
+  "title": "A Determination of the Deflection of Light by the Sun's Gravitational Field, from Observations Made at the Total Eclipse of May 29, 1919",
+  "authors": "F. W. Dyson, A. S. Eddington and C. Davidson",
+  "year": 1920,
+  "type": "paper",
+  "url": "https://doi.org/10.1098/rsta.1920.0009"
+ },
+ "ligo": {
+  "title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
+  "authors": "B. P. Abbott et al.",
+  "year": 2016,
+  "type": "paper",
+  "url": "https://doi.org/10.1103/physrevlett.116.061102"
+ },
+ "bell": {
+  "title": "On the Einstein Podolsky Rosen paradox",
+  "authors": "J. S. Bell",
+  "year": 1964,
+  "type": "paper",
+  "url": "https://doi.org/10.1103/physicsphysiquefizika.1.195"
+ },
+ "hensen": {
+  "title": "Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres",
+  "authors": "B. Hensen et al.",
+  "year": 2015,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/nature15759"
+ },
+ "feynman": {
+  "title": "QED: The Strange Theory of Light and Matter",
+  "authors": "Richard P. Feynman",
+  "year": 1985,
+  "type": "book",
+  "url": "https://doi.org/10.1515/9781400847464"
+ },
+ "ioannidis": {
+  "title": "Why Most Published Research Findings Are False",
+  "authors": "John P. A. Ioannidis",
+  "year": 2005,
+  "type": "paper",
+  "url": "https://doi.org/10.1371/journal.pmed.0020124"
+ },
+ "osc": {
+  "title": "Estimating the reproducibility of psychological science",
+  "authors": "Open Science Collaboration",
+  "year": 2015,
+  "type": "paper",
+  "url": "https://doi.org/10.1126/science.aac4716"
+ },
+ "watson_crick": {
+  "title": "Molecular Structure of Nucleic Acids: A Structure for Deoxyribose Nucleic Acid",
+  "authors": "J. D. Watson and F. H. C. Crick",
+  "year": 1953,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/171737a0"
+ },
+ "genome": {
+  "title": "Initial sequencing and analysis of the human genome",
+  "authors": "International Human Genome Sequencing Consortium",
+  "year": 2001,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/35057062"
+ },
+ "plate": {
+  "title": "Magnetic Anomalies Over Oceanic Ridges",
+  "authors": "F. J. Vine and D. H. Matthews",
+  "year": 1963,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/199947a0"
+ },
+ "shannon": {
+  "title": "A Mathematical Theory of Communication",
+  "authors": "C. E. Shannon",
+  "year": 1948,
+  "type": "paper",
+  "url": "https://doi.org/10.1002/j.1538-7305.1948.tb01338.x"
+ },
+ "lecun": {
+  "title": "Deep learning",
+  "authors": "Yann LeCun, Yoshua Bengio and Geoffrey Hinton",
+  "year": 2015,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/nature14539"
+ },
+ "vaswani": {
+  "title": "Attention Is All You Need",
+  "authors": "Ashish Vaswani et al.",
+  "year": 2017,
+  "type": "paper",
+  "url": "https://arxiv.org/abs/1706.03762"
+ },
+ "russell_norvig": {
+  "title": "Artificial Intelligence: A Modern Approach",
+  "authors": "Stuart Russell and Peter Norvig",
+  "year": 1995,
+  "type": "book",
+  "url": "https://doi.org/10.1017/s0269888900007724",
+  "link": "a published review of the book"
+ },
+ "russell_hc": {
+  "title": "Human-Compatible Artificial Intelligence",
+  "authors": "Stuart Russell",
+  "year": 2021,
+  "type": "paper",
+  "url": "https://doi.org/10.1093/oso/9780198862536.003.0001"
+ },
+ "bender": {
+  "title": "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?",
+  "authors": "Emily M. Bender, Timnit Gebru, Angelina McMillan-Major and Shmargaret Shmitchell",
+  "year": 2021,
+  "type": "paper",
+  "url": "https://doi.org/10.1145/3442188.3445922"
+ },
+ "chipwar": {
+  "title": "Chip War",
+  "authors": "Chris Miller",
+  "year": 2022,
+  "type": "book",
+  "url": "https://doi.org/10.1525/ch.2023.100.4.139",
+  "link": "a published review of the book"
+ },
+ "moore": {
+  "title": "Cramming More Components Onto Integrated Circuits",
+  "authors": "G. E. Moore",
+  "year": 1965,
+  "type": "paper",
+  "url": "https://doi.org/10.1109/jproc.1998.658762"
+ },
+ "abbate": {
+  "title": "Inventing the Internet",
+  "authors": "Janet Abbate",
+  "year": 1999,
+  "type": "book",
+  "url": "https://doi.org/10.2307/2652133",
+  "link": "a published review of the book"
+ },
+ "fenner": {
+  "title": "Smallpox and its Eradication",
+  "authors": "F. Fenner",
+  "year": 1988,
+  "type": "book",
+  "url": "https://doi.org/10.1163/182539189x01076",
+  "link": "a published review of the book"
+ },
+ "fleming": {
+  "title": "On the Antibacterial Action of Cultures of a Penicillium, with Special Reference to their Use in the Isolation of B. influenzae",
+  "authors": "Alexander Fleming",
+  "year": 1929,
+  "type": "paper",
+  "url": "https://doi.org/10.1093/clinids/2.1.129"
+ },
+ "amr": {
+  "title": "Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis",
+  "authors": "Christopher J. L. Murray et al.",
+  "year": 2022,
+  "type": "paper",
+  "url": "https://doi.org/10.1016/s0140-6736(21)02724-0"
+ },
+ "jinek": {
+  "title": "A Programmable Dual-RNA-Guided DNA Endonuclease in Adaptive Bacterial Immunity",
+  "authors": "Martin Jinek et al.",
+  "year": 2012,
+  "type": "paper",
+  "url": "https://doi.org/10.1126/science.1225829"
+ },
+ "casgevy": {
+  "title": "Exagamglogene Autotemcel for Severe Sickle Cell Disease",
+  "authors": "Haydar Frangoul et al.",
+  "year": 2024,
+  "type": "paper",
+  "url": "https://doi.org/10.1056/nejmoa2309676"
+ },
+ "strepto": {
+  "title": "Streptomycin Treatment of Pulmonary Tuberculosis",
+  "authors": "Medical Research Council",
+  "year": 1948,
+  "type": "paper",
+  "url": "https://doi.org/10.1136/bmj.2.4582.769"
+ },
+ "sackett": {
+  "title": "Evidence based medicine: what it is and what it isn't",
+  "authors": "David L. Sackett et al.",
+  "year": 1996,
+  "type": "paper",
+  "url": "https://doi.org/10.1136/bmj.312.7023.71"
+ },
+ "mcneill": {
+  "title": "Plagues and Peoples",
+  "authors": "William H. McNeill",
+  "year": 1976,
+  "type": "book",
+  "url": "https://doi.org/10.2307/2595819",
+  "link": "a published review of the book"
+ },
+ "taubenberger": {
+  "title": "1918 Influenza: the Mother of All Pandemics",
+  "authors": "Jeffery K. Taubenberger and David M. Morens",
+  "year": 2006,
+  "type": "paper",
+  "url": "https://doi.org/10.3201/eid1209.05-0979"
+ },
+ "gambetta": {
+  "title": "The Sicilian Mafia: The Business of Private Protection",
+  "authors": "Diego Gambetta",
+  "year": 1993,
+  "type": "book",
+  "url": "https://doi.org/10.2307/3318037",
+  "link": "a published review of the book"
+ },
+ "dickie": {
+  "title": "Cosa Nostra: A History of the Sicilian Mafia",
+  "authors": "John Dickie",
+  "year": 2004,
+  "type": "book",
+  "url": "https://doi.org/10.1177/02656914080380010410",
+  "link": "a published review of the book"
+ },
+ "paoli": {
+  "title": "Mafia Brotherhoods: Organized Crime, Italian Style",
+  "authors": "Letizia Paoli",
+  "year": 2003,
+  "type": "book",
+  "url": "https://doi.org/10.1093/acprof:oso/9780195157246.001.0001"
+ },
+ "varese": {
+  "title": "Mafias on the Move",
+  "authors": "Federico Varese",
+  "year": 2011,
+  "type": "book",
+  "url": "https://doi.org/10.23943/princeton/9780691128559.001.0001"
+ },
+ "reuter": {
+  "title": "Disorganized Crime",
+  "authors": "Peter Reuter",
+  "year": 1983,
+  "type": "book",
+  "url": "https://doi.org/10.2307/1288721",
+  "link": "a published review of the book"
+ },
+ "hill_yakuza": {
+  "title": "The Japanese Mafia: Yakuza, Law, and the State",
+  "authors": "Peter B. E. Hill",
+  "year": 2003,
+  "type": "book",
+  "url": "https://doi.org/10.1093/0199257523.001.0001"
+ },
+ "levi_reuter": {
+  "title": "Money Laundering",
+  "authors": "Michael Levi and Peter Reuter",
+  "year": 2006,
+  "type": "paper",
+  "url": "https://doi.org/10.1086/501508"
+ },
+ "rose_ackerman": {
+  "title": "Corruption and Government",
+  "authors": "Susan Rose-Ackerman",
+  "year": 1999,
+  "type": "book",
+  "url": "https://doi.org/10.1017/cbo9781139175098"
+ },
+ "klitgaard": {
+  "title": "Controlling Corruption",
+  "authors": "Robert Klitgaard",
+  "year": 1988,
+  "type": "book",
+  "url": "https://doi.org/10.1525/9780520911185"
+ },
+ "mauro": {
+  "title": "Corruption and Growth",
+  "authors": "Paolo Mauro",
+  "year": 1995,
+  "type": "paper",
+  "url": "https://doi.org/10.2307/2946696"
+ },
+ "hellman": {
+  "title": "Seize the state, seize the day: state capture and influence in transition economies",
+  "authors": "Joel S. Hellman, Geraint Jones and Daniel Kaufmann",
+  "year": 2003,
+  "type": "paper",
+  "url": "https://doi.org/10.1016/j.jce.2003.09.006"
+ },
+ "zucman": {
+  "title": "The Hidden Wealth of Nations",
+  "authors": "Gabriel Zucman",
+  "year": 2015,
+  "type": "book",
+  "url": "https://doi.org/10.7208/chicago/9780226245560.001.0001"
+ },
+ "mccauley": {
+  "title": "Mechanisms of Political Radicalization: Pathways Toward Terrorism",
+  "authors": "Clark McCauley and Sophia Moskalenko",
+  "year": 2008,
+  "type": "paper",
+  "url": "https://doi.org/10.1080/09546550802073367"
+ },
+ "borum": {
+  "title": "Radicalization into Violent Extremism I: A Review of Social Science Theories",
+  "authors": "Randy Borum",
+  "year": 2011,
+  "type": "paper",
+  "url": "https://doi.org/10.5038/1944-0472.4.4.1"
+ },
+ "hoffman": {
+  "title": "Inside Terrorism",
+  "authors": "Bruce Hoffman",
+  "year": 1998,
+  "type": "book",
+  "url": "https://doi.org/10.7312/hoff17476"
+ },
+ "crenshaw": {
+  "title": "The Causes of Terrorism",
+  "authors": "Martha Crenshaw",
+  "year": 1981,
+  "type": "paper",
+  "url": "https://doi.org/10.2307/421717"
+ },
+ "paxton": {
+  "title": "The Anatomy of Fascism",
+  "authors": "Robert O. Paxton",
+  "year": 2004,
+  "type": "book",
+  "url": "https://doi.org/10.2307/20033935",
+  "link": "a published review of the book"
+ },
+ "horgan": {
+  "title": "Walking Away from Terrorism",
+  "authors": "John Horgan",
+  "year": 2009,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9780203874738"
+ },
+ "notestein": {
+  "title": "Demographic transition theory",
+  "authors": "Dudley Kirk",
+  "year": 1996,
+  "type": "paper",
+  "url": "https://doi.org/10.1080/0032472031000149536"
+ },
+ "durkheim": {
+  "title": "Suicide: A Study in Sociology",
+  "authors": "Émile Durkheim",
+  "year": 1897,
+  "type": "book",
+  "url": "https://doi.org/10.1037/10406-003",
+  "link": "an excerpt or later version"
+ },
+ "putnam": {
+  "title": "Bowling Alone",
+  "authors": "Robert D. Putnam",
+  "year": 2000,
+  "type": "book",
+  "url": "https://doi.org/10.1145/358916.361990",
+  "link": "an excerpt or later version"
+ },
+ "bourdieu": {
+  "title": "Distinction",
+  "authors": "Pierre Bourdieu",
+  "year": 1979,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9780203720790"
+ },
+ "bettencourt": {
+  "title": "Growth, innovation, scaling, and the pace of life in cities",
+  "authors": "Luís M. A. Bettencourt et al.",
+  "year": 2007,
+  "type": "paper",
+  "url": "https://doi.org/10.1073/pnas.0610172104"
+ },
+ "dehaas": {
+  "title": "The Age of Migration",
+  "authors": "Hein de Haas, Stephen Castles and Mark J. Miller",
+  "year": 1993,
+  "type": "book",
+  "url": "https://doi.org/10.1007/978-0-230-36639-8"
+ },
+ "scott_grain": {
+  "title": "Against the Grain",
+  "authors": "James C. Scott",
+  "year": 2017,
+  "type": "book",
+  "url": "https://doi.org/10.12987/9780300231687"
+ },
+ "diamond": {
+  "title": "Guns, Germs, and Steel",
+  "authors": "Jared Diamond",
+  "year": 1997,
+  "type": "book",
+  "url": "https://doi.org/10.2307/2137390",
+  "link": "a published review of the book"
+ },
+ "cline": {
+  "title": "1177 B.C.: The Year Civilization Collapsed",
+  "authors": "Eric H. Cline",
+  "year": 2014,
+  "type": "book",
+  "url": "https://doi.org/10.1515/9781400849987"
+ },
+ "heather": {
+  "title": "The Fall of the Roman Empire",
+  "authors": "Peter Heather",
+  "year": 2005,
+  "type": "book",
+  "url": "https://doi.org/10.1111/j.1540-6563.2007.00189_56.x",
+  "link": "a published review of the book"
+ },
+ "wardperkins": {
+  "title": "The Fall of Rome and the End of Civilization",
+  "authors": "Bryan Ward-Perkins",
+  "year": 2005,
+  "type": "book",
+  "url": "https://doi.org/10.3138/cjh.42.1.83",
+  "link": "a published review of the book"
+ },
+ "gutas": {
+  "title": "Greek Thought, Arabic Culture",
+  "authors": "Dimitri Gutas",
+  "year": 1998,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9780203017432"
+ },
+ "frankopan": {
+  "title": "The Silk Roads",
+  "authors": "Peter Frankopan",
+  "year": 2015,
+  "type": "book",
+  "url": "https://doi.org/10.1525/sla.2017.1.2.204",
+  "link": "a published review of the book"
+ },
+ "spyrou": {
+  "title": "The source of the Black Death in fourteenth-century central Eurasia",
+  "authors": "Maria A. Spyrou et al.",
+  "year": 2022,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/s41586-022-04800-3"
+ },
+ "eltis": {
+  "title": "Atlas of the Transatlantic Slave Trade",
+  "authors": "David Eltis and David Richardson",
+  "year": 2010,
+  "type": "book",
+  "url": "https://doi.org/10.2307/jj.37810251"
+ },
+ "tocqueville": {
+  "title": "The Old Regime and the Revolution",
+  "authors": "Alexis de Tocqueville",
+  "year": 1856,
+  "type": "book",
+  "url": "https://doi.org/10.7208/chicago/9780226843360.001.0001"
+ },
+ "clark": {
+  "title": "The Sleepwalkers",
+  "authors": "Christopher Clark",
+  "year": 2012,
+  "type": "book",
+  "url": "https://doi.org/10.1093/ahr/120.3.951",
+  "link": "a published review of the book"
+ },
+ "hilberg": {
+  "title": "The Destruction of the European Jews",
+  "authors": "Raul Hilberg",
+  "year": 1961,
+  "type": "book",
+  "url": "https://doi.org/10.1086/291394",
+  "link": "a published review of the book"
+ },
+ "snyder": {
+  "title": "Bloodlands",
+  "authors": "Timothy Snyder",
+  "year": 2010,
+  "type": "book",
+  "url": "https://doi.org/10.17104/9783406793967"
+ },
+ "westad": {
+  "title": "The Cold War: A World History",
+  "authors": "Odd Arne Westad",
+  "year": 2017,
+  "type": "book",
+  "url": "https://doi.org/10.3917/mond1.202.0192",
+  "link": "a published review of the book"
+ },
+ "gaddis": {
+  "title": "The Cold War: A New History",
+  "authors": "John Lewis Gaddis",
+  "year": 2005,
+  "type": "book",
+  "url": "https://doi.org/10.2307/20031922",
+  "link": "a published review of the book"
+ },
+ "fanon": {
+  "title": "The Wretched of the Earth",
+  "authors": "Frantz Fanon",
+  "year": 1961,
+  "type": "book",
+  "url": "https://doi.org/10.1007/978-1-137-05194-3_4",
+  "link": "an excerpt or later version"
+ },
+ "libby": {
+  "title": "Age Determinations by Radiocarbon Content: Checks with Samples of Known Age",
+  "authors": "J. R. Arnold and W. F. Libby",
+  "year": 1949,
+  "type": "paper",
+  "url": "https://doi.org/10.1126/science.110.2869.678"
+ },
+ "arrhenius": {
+  "title": "On the influence of carbonic acid in the air upon the temperature of the ground",
+  "authors": "Svante Arrhenius",
+  "year": 1896,
+  "type": "paper",
+  "url": "https://doi.org/10.1080/14786449608620846"
+ },
+ "keeling": {
+  "title": "The Concentration and Isotopic Abundances of Carbon Dioxide in the Atmosphere",
+  "authors": "Charles D. Keeling",
+  "year": 1960,
+  "type": "paper",
+  "url": "https://doi.org/10.1111/j.2153-3490.1960.tb01300.x"
+ },
+ "tipping": {
+  "title": "Exceeding 1.5°C global warming could trigger multiple climate tipping points",
+  "authors": "David I. Armstrong McKay et al.",
+  "year": 2022,
+  "type": "paper",
+  "url": "https://doi.org/10.1126/science.abn7950"
+ },
+ "molina": {
+  "title": "Stratospheric sink for chlorofluoromethanes: chlorine atom-catalysed destruction of ozone",
+  "authors": "Mario J. Molina and F. S. Rowland",
+  "year": 1974,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/249810a0"
+ },
+ "ceballos": {
+  "title": "Accelerated modern human–induced species losses: Entering the sixth mass extinction",
+  "authors": "Gerardo Ceballos et al.",
+  "year": 2015,
+  "type": "paper",
+  "url": "https://doi.org/10.1126/sciadv.1400253"
+ },
+ "yergin": {
+  "title": "The Prize: The Epic Quest for Oil, Money and Power",
+  "authors": "Daniel Yergin",
+  "year": 1990,
+  "type": "book",
+  "url": "https://doi.org/10.2307/20044732",
+  "link": "a published review of the book"
+ },
+ "smil": {
+  "title": "Energy and Civilization: A History",
+  "authors": "Vaclav Smil",
+  "year": 2017,
+  "type": "book",
+  "url": "https://doi.org/10.7551/mitpress/9780262035774.001.0001"
+ },
+ "way": {
+  "title": "Empirically grounded technology forecasts and the energy transition",
+  "authors": "Rupert Way et al.",
+  "year": 2022,
+  "type": "paper",
+  "url": "https://doi.org/10.1016/j.joule.2022.08.009"
+ },
+ "markandya": {
+  "title": "Electricity generation and health",
+  "authors": "Anil Markandya and Paul Wilkinson",
+  "year": 2007,
+  "type": "paper",
+  "url": "https://doi.org/10.1016/s0140-6736(07)61253-7"
+ },
+ "diffie": {
+  "title": "New directions in cryptography",
+  "authors": "Whitfield Diffie and Martin E. Hellman",
+  "year": 1976,
+  "type": "paper",
+  "url": "https://doi.org/10.1109/tit.1976.1055638"
+ },
+ "rsa": {
+  "title": "A method for obtaining digital signatures and public-key cryptosystems",
+  "authors": "R. L. Rivest, A. Shamir and L. Adleman",
+  "year": 1978,
+  "type": "paper",
+  "url": "https://doi.org/10.1145/359340.359342"
+ },
+ "zetter": {
+  "title": "Countdown to Zero Day",
+  "authors": "Kim Zetter",
+  "year": 2014,
+  "type": "book",
+  "url": "https://doi.org/10.1080/10686967.2018.1436358",
+  "link": "a published review of the book"
+ },
+ "langner": {
+  "title": "Stuxnet: Dissecting a Cyberwarfare Weapon",
+  "authors": "Ralph Langner",
+  "year": 2011,
+  "type": "paper",
+  "url": "https://doi.org/10.1109/msp.2011.67"
+ },
+ "vosoughi": {
+  "title": "The spread of true and false news online",
+  "authors": "Soroush Vosoughi, Deb Roy and Sinan Aral",
+  "year": 2018,
+  "type": "paper",
+  "url": "https://doi.org/10.1126/science.aap9559"
+ },
+ "zuboff": {
+  "title": "The Age of Surveillance Capitalism",
+  "authors": "Shoshana Zuboff",
+  "year": 2019,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9781003320609-27"
+ },
+ "montesquieu": {
+  "title": "The Spirit of the Laws",
+  "authors": "Montesquieu",
+  "year": 1748,
+  "type": "book",
+  "url": "https://plato.stanford.edu/entries/montesquieu/",
+  "link": "an encyclopedia entry on the author"
+ },
+ "bingham": {
+  "title": "The Rule of Law (Cambridge Law Journal)",
+  "authors": "Tom Bingham",
+  "year": 2007,
+  "type": "paper",
+  "url": "https://doi.org/10.1017/s0008197307000037"
+ },
+ "moyn": {
+  "title": "The Last Utopia: Human Rights in History",
+  "authors": "Samuel Moyn",
+  "year": 2010,
+  "type": "book",
+  "url": "https://doi.org/10.2307/j.ctvjk2vkf"
+ },
+ "sands": {
+  "title": "East West Street",
+  "authors": "Philippe Sands",
+  "year": 2016,
+  "type": "book",
+  "url": "https://doi.org/10.1353/hrq.2018.0057",
+  "link": "a published review of the book"
+ },
+ "bordwell": {
+  "title": "The Classical Hollywood Cinema",
+  "authors": "David Bordwell, Janet Staiger and Kristin Thompson",
+  "year": 1985,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9780203358818"
+ },
+ "watt": {
+  "title": "The Rise of the Novel",
+  "authors": "Ian Watt",
+  "year": 1957,
+  "type": "book",
+  "url": "https://doi.org/10.1525/9780520353398"
+ },
+ "gombrich": {
+  "title": "The Story of Art",
+  "authors": "E. H. Gombrich",
+  "year": 1950,
+  "type": "book",
+  "url": "https://doi.org/10.2307/1572276",
+  "link": "a published review of the book"
+ },
+ "vasari": {
+  "title": "The Lives of the Artists",
+  "authors": "Giorgio Vasari",
+  "year": 1550,
+  "type": "book",
+  "url": "https://doi.org/10.2307/3051239",
+  "link": "a published review of the book"
+ },
+ "gay": {
+  "title": "Modernism: The Lure of Heresy",
+  "authors": "Peter Gay",
+  "year": 2007,
+  "type": "book",
+  "url": "https://doi.org/10.1163/156852909x422782",
+  "link": "a published review of the book"
+ },
+ "benjamin": {
+  "title": "The Work of Art in the Age of Mechanical Reproduction",
+  "authors": "Walter Benjamin",
+  "year": 1936,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9780429498909-39",
+  "link": "an excerpt or later version"
+ },
+ "hubble": {
+  "title": "A relation between distance and radial velocity among extra-galactic nebulae",
+  "authors": "Edwin Hubble",
+  "year": 1929,
+  "type": "paper",
+  "url": "https://doi.org/10.1073/pnas.15.3.168"
+ },
+ "penzias": {
+  "title": "A Measurement of Excess Antenna Temperature at 4080 Mc/s",
+  "authors": "A. A. Penzias and R. W. Wilson",
+  "year": 1965,
+  "type": "paper",
+  "url": "https://doi.org/10.1086/148307"
+ },
+ "planck": {
+  "title": "Planck 2018 results. VI. Cosmological parameters",
+  "authors": "Planck Collaboration",
+  "year": 2020,
+  "type": "paper",
+  "url": "https://doi.org/10.1051/0004-6361/201833910"
+ },
+ "eht": {
+  "title": "First M87 Event Horizon Telescope Results. I. The Shadow of the Supermassive Black Hole",
+  "authors": "Event Horizon Telescope Collaboration",
+  "year": 2019,
+  "type": "paper",
+  "url": "https://doi.org/10.3847/2041-8213/ab0ec7"
+ },
+ "penrose": {
+  "title": "Gravitational Collapse and Space-Time Singularities",
+  "authors": "Roger Penrose",
+  "year": 1965,
+  "type": "paper",
+  "url": "https://doi.org/10.1103/physrevlett.14.57"
+ },
+ "mayor": {
+  "title": "A Jupiter-mass companion to a solar-type star",
+  "authors": "Michel Mayor and Didier Queloz",
+  "year": 1995,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/378355a0"
+ },
+ "rubin": {
+  "title": "Rotation of the Andromeda Nebula from a Spectroscopic Survey of Emission Regions",
+  "authors": "Vera C. Rubin and W. Kent Ford",
+  "year": 1970,
+  "type": "paper",
+  "url": "https://doi.org/10.1086/150317"
+ },
+ "riess": {
+  "title": "Observational Evidence from Supernovae for an Accelerating Universe and a Cosmological Constant",
+  "authors": "Adam G. Riess et al.",
+  "year": 1998,
+  "type": "paper",
+  "url": "https://doi.org/10.1086/300499"
+ },
+ "roediger": {
+  "title": "Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention",
+  "authors": "Henry L. Roediger and Jeffrey D. Karpicke",
+  "year": 2006,
+  "type": "paper",
+  "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x"
+ },
+ "dunlosky": {
+  "title": "Improving Students' Learning With Effective Learning Techniques",
+  "authors": "John Dunlosky et al.",
+  "year": 2013,
+  "type": "paper",
+  "url": "https://doi.org/10.1177/1529100612453266"
+ },
+ "ruegg": {
+  "title": "A History of the University in Europe",
+  "authors": "Walter Rüegg",
+  "year": 1992,
+  "type": "book",
+  "url": "https://doi.org/10.1017/cbo9780511496868"
+ },
+ "freire": {
+  "title": "Pedagogy of the Oppressed",
+  "authors": "Paulo Freire",
+  "year": 1968,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9780203840894-19",
+  "link": "an excerpt or later version"
+ },
+ "heckman": {
+  "title": "Skill Formation and the Economics of Investing in Disadvantaged Children",
+  "authors": "James J. Heckman",
+  "year": 2006,
+  "type": "paper",
+  "url": "https://doi.org/10.1126/science.1128898"
+ },
+ "godel": {
+  "title": "Gödel's Proof",
+  "authors": "Ernest Nagel and James R. Newman",
+  "year": 1958,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9780203406618"
+ },
+ "un_charter": {
+  "title": "Charter of the United Nations",
+  "authors": "United Nations",
+  "year": 1945,
+  "type": "official",
+  "url": "https://www.un.org/en/about-us/un-charter/full-text"
+ },
+ "npt": {
+  "title": "Conference of the parties to the Non-Proliferation Treaty",
+  "authors": "United Nations",
+  "year": 2026,
+  "type": "official",
+  "url": "https://www.un.org/en/conferences/npt2026"
+ },
+ "sipri": {
+  "title": "SIPRI Yearbook 2026: nuclear forces",
+  "authors": "Stockholm International Peace Research Institute",
+  "year": 2026,
+  "type": "official",
+  "url": "https://www.sipri.org/media/press-release/2026/increasing-focus-nuclear-weapons-amid-heightened-escalation-risks-new-sipri-yearbook-out-now"
+ },
+ "nato_members": {
+  "title": "Sweden officially joins NATO",
+  "authors": "NATO",
+  "year": 2024,
+  "type": "official",
+  "url": "https://nato.int/en/news-and-events/articles/news/2024/03/07/sweden-officially-joins-nato"
+ },
+ "eu_history": {
+  "title": "History of the European Union",
+  "authors": "European Union",
+  "year": null,
+  "type": "official",
+  "url": "https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en"
+ },
+ "icrc_gc": {
+  "title": "The Geneva Conventions and their Commentaries",
+  "authors": "International Committee of the Red Cross",
+  "year": null,
+  "type": "official",
+  "url": "https://www.icrc.org/en/war-and-law/treaties-customary-law/geneva-conventions"
+ },
+ "genocide_conv": {
+  "title": "Convention on the Prevention and Punishment of the Crime of Genocide",
+  "authors": "United Nations",
+  "year": 1948,
+  "type": "official",
+  "url": "https://www.un.org/en/genocide-prevention/1948-convention"
+ },
+ "ecb_strategy": {
+  "title": "Monetary policy strategy",
+  "authors": "European Central Bank",
+  "year": 2025,
+  "type": "official",
+  "url": "https://www.ecb.europa.eu/mopo/strategy/html/index.en.html"
+ },
+ "boe_money": {
+  "title": "Money creation in the modern economy",
+  "authors": "Michael McLeay, Amar Radia and Ryland Thomas, Bank of England",
+  "year": 2014,
+  "type": "official",
+  "url": "https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy"
+ },
+ "who_smallpox": {
+  "title": "Smallpox",
+  "authors": "World Health Organization",
+  "year": null,
+  "type": "official",
+  "url": "https://www.who.int/health-topics/smallpox"
+ },
+ "who_excess": {
+  "title": "Global excess deaths associated with the COVID-19 pandemic",
+  "authors": "World Health Organization",
+  "year": 2022,
+  "type": "official",
+  "url": "https://www.who.int/news-room/questions-and-answers/item/global-excess-deaths-associated-with-the-COVID-19-pandemic"
+ },
+ "who_agreement": {
+  "title": "World Health Assembly adopts historic Pandemic Agreement",
+  "authors": "World Health Organization",
+  "year": 2025,
+  "type": "official",
+  "url": "https://www.who.int/news/item/20-05-2025-world-health-assembly-adopts-historic-pandemic-agreement-to-make-the-world-more-equitable-and-safer-from-future-pandemics"
+ },
+ "maxi_time": {
+  "title": "Italy: Hitting Back. Sentences for 338 mafiosi",
+  "authors": "Time",
+  "year": 1987,
+  "type": "journalism",
+  "url": "https://content.time.com/time/subscriber/article/0,33009,966333,00.html"
+ },
+ "ndr_occrp": {
+  "title": "What is the 'Ndrangheta?",
+  "authors": "Organized Crime and Corruption Reporting Project",
+  "year": null,
+  "type": "journalism",
+  "url": "https://occrp.org/en/project/the-ndrangheta/what-is-the-ndrangheta"
+ },
+ "ndr_trial": {
+  "title": "Historic maxi trial convicts 200+ linked to 'Ndrangheta mafia",
+  "authors": "Organized Crime and Corruption Reporting Project",
+  "year": 2023,
+  "type": "journalism",
+  "url": "https://occrp.org/en/news/italy-historic-maxi-trial-convicts-200-linked-to-ndrangheta-mafia"
+ },
+ "camorra": {
+  "title": "Camorristi, Politicians, and Businessmen",
+  "authors": "Felia Allum",
+  "year": 2006,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9781351196512"
+ },
+ "dellaporta": {
+  "title": "Corrupt Exchanges",
+  "authors": "Donatella della Porta and Alberto Vannucci",
+  "year": 1999,
+  "type": "book",
+  "url": "https://doi.org/10.4324/9781315080284"
+ },
+ "wdr2026": {
+  "title": "Global drug use reaches record high as increasingly potent synthetic drugs spread",
+  "authors": "UN News, on the World Drug Report",
+  "year": 2026,
+  "type": "official",
+  "url": "https://news.un.org/en/story/2026/06/1167817"
+ },
+ "unodc_ml": {
+  "title": "Money laundering (teaching module)",
+  "authors": "UN Office on Drugs and Crime",
+  "year": null,
+  "type": "official",
+  "url": "https://sherloc.unodc.org/cld/en/education/tertiary/organized-crime/module-4/key-issues/money-laundering.html"
+ },
+ "untoc": {
+  "title": "United Nations Convention against Transnational Organized Crime and its Protocols",
+  "authors": "UN Office on Drugs and Crime",
+  "year": 2000,
+  "type": "official",
+  "url": "https://unodc.org/documents/treaties/UNTOC/Publications/TOC%20Convention/TOCebook-e.pdf"
+ },
+ "panama": {
+  "title": "The Panama Papers: global overview",
+  "authors": "International Consortium of Investigative Journalists",
+  "year": 2016,
+  "type": "journalism",
+  "url": "https://www.icij.org/investigations/panama-papers/20160403-panama-papers-global-overview/"
+ },
+ "wpp2024": {
+  "title": "World Population Prospects 2024: key messages",
+  "authors": "United Nations",
+  "year": 2024,
+  "type": "official",
+  "url": "https://population.un.org/WPP/Publications/Files/WPP2024_Key-Messages.pdf"
+ },
+ "noaa_co2": {
+  "title": "Trends in CO2: annual growth rate at Mauna Loa",
+  "authors": "US National Oceanic and Atmospheric Administration",
+  "year": 2026,
+  "type": "official",
+  "url": "https://gml.noaa.gov/ccgg/trends/gr.html"
+ },
+ "ipcc_syr": {
+  "title": "Climate Change 2023: Synthesis Report, Summary for Policymakers",
+  "authors": "IPCC",
+  "year": 2023,
+  "type": "official",
+  "url": "https://www.ipcc.ch/report/ar6/syr/summary-for-policymakers/"
+ },
+ "paris_status": {
+  "title": "Paris Climate Agreement: current status",
+  "authors": "Harvard Environmental and Energy Law Program",
+  "year": 2026,
+  "type": "reference",
+  "url": "https://eelp.law.harvard.edu/tracker/paris-climate-agreement"
+ },
+ "ipbes": {
+  "title": "Nature's dangerous decline: Global Assessment",
+  "authors": "IPBES",
+  "year": 2019,
+  "type": "official",
+  "url": "https://www.ipbes.net/news/Media-Release-Global-Assessment"
+ },
+ "unep_ozone": {
+  "title": "Ozone layer recovery is on track",
+  "authors": "UN Environment Programme",
+  "year": 2023,
+  "type": "official",
+  "url": "https://www.unep.org/en/news-and-stories/press-release/ozone-layer-recovery-track-helping-avoid-global-warming-05degc"
+ },
+ "opec_aj": {
+  "title": "What are OPEC and OPEC+, and why has the UAE quit?",
+  "authors": "Al Jazeera",
+  "year": 2026,
+  "type": "journalism",
+  "url": "https://www.aljazeera.com/economy/2026/4/28/what-are-opec-and-opec-and-why-has-the-uae-quit"
+ },
+ "wna": {
+  "title": "Nuclear Power in the World Today",
+  "authors": "World Nuclear Association (an industry body)",
+  "year": 2026,
+  "type": "reference",
+  "url": "https://world-nuclear.org/information-library/current-and-future-generation/nuclear-power-in-the-world-today"
+ },
+ "iea_minerals": {
+  "title": "Global Critical Minerals Outlook 2026: executive summary",
+  "authors": "International Energy Agency",
+  "year": 2026,
+  "type": "official",
+  "url": "https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary"
+ },
+ "doj_colonial": {
+  "title": "Department of Justice seizes $2.3 million in cryptocurrency paid to DarkSide",
+  "authors": "US Department of Justice",
+  "year": 2021,
+  "type": "official",
+  "url": "https://www.justice.gov/archives/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside"
+ },
+ "udhr": {
+  "title": "Universal Declaration of Human Rights: introductory note and history",
+  "authors": "UN Audiovisual Library of International Law",
+  "year": null,
+  "type": "official",
+  "url": "https://legal.un.org/avl/ha/udhr/udhr.html"
+ },
+ "icj": {
+  "title": "Charter of the United Nations and Statute of the Court",
+  "authors": "International Court of Justice",
+  "year": 1945,
+  "type": "official",
+  "url": "https://www.icj-cij.org/charter-of-the-united-nations"
+ },
+ "icc_about": {
+  "title": "About the Court",
+  "authors": "International Criminal Court",
+  "year": null,
+  "type": "official",
+  "url": "https://www.icc-cpi.int/about/the-court"
+ },
+ "icc_members": {
+  "title": "More countries are leaving the International Criminal Court",
+  "authors": "KSAT news",
+  "year": 2026,
+  "type": "journalism",
+  "url": "https://www.ksat.com/news/world/2026/09/11/as-trump-squeezes-the-international-criminal-court-more-countries-are-leaving/"
+ },
+ "fpf_ai": {
+  "title": "The AI Act implementation timeline: what changes under the AI Omnibus?",
+  "authors": "Future of Privacy Forum",
+  "year": 2026,
+  "type": "reference",
+  "url": "https://fpf.org/blog/the-ai-act-implementation-timeline-what-changes-under"
+ },
+ "nasa6000": {
+  "title": "NASA's tally of planets outside our solar system reaches 6,000",
+  "authors": "NASA",
+  "year": 2025,
+  "type": "official",
+  "url": "https://www.jpl.nasa.gov/news/nasas-tally-of-planets-outside-our-solar-system-reaches-6000/"
+ },
+ "apollo11": {
+  "title": "Apollo 11 mission overview",
+  "authors": "NASA",
+  "year": null,
+  "type": "official",
+  "url": "https://www.nasa.gov/history/apollo-11-mission-overview/"
+ },
+ "artemis2": {
+  "title": "NASA welcomes record-setting Artemis II moonfarers back to Earth",
+  "authors": "NASA",
+  "year": 2026,
+  "type": "official",
+  "url": "https://www.nasa.gov/news-release/nasa-welcomes-record-setting-artemis-ii-moonfarers-back-to-earth/"
+ },
+ "desi": {
+  "title": "New DESI results strengthen hints that dark energy may evolve",
+  "authors": "Lawrence Berkeley National Laboratory",
+  "year": 2025,
+  "type": "official",
+  "url": "https://newscenter.lbl.gov/2025/03/19/new-desi-results-strengthen-hints-that-dark-energy-may-evolve/"
+ },
+ "literacy_un": {
+  "title": "UNESCO report on the right to education",
+  "authors": "UN News",
+  "year": 2025,
+  "type": "official",
+  "url": "https://news.un.org/en/story/2025/12/1166556"
+ },
+ "cocconi": {
+  "title": "Searching for Interstellar Communications",
+  "authors": "Giuseppe Cocconi and Philip Morrison",
+  "year": 1959,
+  "type": "paper",
+  "url": "https://doi.org/10.1038/184844a0"
+ },
+ "sep_plato": {
+  "title": "Plato, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/plato/"
+ },
+ "sep_aristotle": {
+  "title": "Aristotle, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/aristotle/"
+ },
+ "sep_buddha": {
+  "title": "Buddha, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/buddha/"
+ },
+ "sep_confucius": {
+  "title": "Confucius, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/confucius/"
+ },
+ "sep_ibn-sina": {
+  "title": "Ibn Sina, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/ibn-sina/"
+ },
+ "sep_al-ghazali": {
+  "title": "Al Ghazali, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/al-ghazali/"
+ },
+ "sep_ibn-rushd": {
+  "title": "Ibn Rushd, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/ibn-rushd/"
+ },
+ "muqaddimah_ol": {
+  "title": "The Muqaddimah",
+  "authors": "Ibn Khaldun, translated by Franz Rosenthal",
+  "year": null,
+  "type": "book",
+  "url": "https://openlibrary.org/books/OL3305342M/The_Muqaddimah"
+ },
+ "sep_descartes": {
+  "title": "Descartes, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/descartes/"
+ },
+ "sep_hobbes-moral": {
+  "title": "Hobbes Moral, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/hobbes-moral/"
+ },
+ "sep_spinoza": {
+  "title": "Spinoza, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/spinoza/"
+ },
+ "sep_locke-political": {
+  "title": "Locke Political, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/locke-political/"
+ },
+ "sep_hume": {
+  "title": "Hume, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/hume/"
+ },
+ "sep_rousseau": {
+  "title": "Rousseau, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/rousseau/"
+ },
+ "sep_kant": {
+  "title": "Kant, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/kant/"
+ },
+ "sep_hegel": {
+  "title": "Hegel, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/hegel/"
+ },
+ "sep_schopenhauer": {
+  "title": "Schopenhauer, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/schopenhauer/"
+ },
+ "sep_mill": {
+  "title": "Mill, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/mill/"
+ },
+ "sep_kierkegaard": {
+  "title": "Kierkegaard, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/kierkegaard/"
+ },
+ "sep_marx": {
+  "title": "Marx, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/marx/"
+ },
+ "sep_james": {
+  "title": "James, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/james/"
+ },
+ "sep_nietzsche": {
+  "title": "Nietzsche, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/nietzsche/"
+ },
+ "sep_weber": {
+  "title": "Weber, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/weber/"
+ },
+ "sep_popper": {
+  "title": "Popper, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/popper/"
+ },
+ "sep_sartre": {
+  "title": "Sartre, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/sartre/"
+ },
+ "sep_arendt": {
+  "title": "Arendt, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/arendt/"
+ },
+ "sep_beauvoir": {
+  "title": "Beauvoir, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/beauvoir/"
+ },
+ "sep_camus": {
+  "title": "Camus, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/camus/"
+ },
+ "sep_rawls": {
+  "title": "Rawls, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/rawls/"
+ },
+ "sep_thomas-kuhn": {
+  "title": "Thomas Kuhn, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/thomas-kuhn/"
+ },
+ "sep_foucault": {
+  "title": "Foucault, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/foucault/"
+ },
+ "sep_stoicism": {
+  "title": "Stoicism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/stoicism/"
+ },
+ "sep_existentialism": {
+  "title": "Existentialism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/existentialism/"
+ },
+ "sep_liberalism": {
+  "title": "Liberalism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/liberalism/"
+ },
+ "sep_libertarianism": {
+  "title": "Libertarianism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/libertarianism/"
+ },
+ "sep_socialism": {
+  "title": "Socialism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/socialism/"
+ },
+ "sep_epistemology": {
+  "title": "Epistemology, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/epistemology/"
+ },
+ "sep_skepticism": {
+  "title": "Skepticism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/skepticism/"
+ },
+ "sep_truth": {
+  "title": "Truth, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/truth/"
+ },
+ "sep_scientific-realism": {
+  "title": "Scientific Realism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/scientific-realism/"
+ },
+ "sep_consciousness": {
+  "title": "Consciousness, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/consciousness/"
+ },
+ "sep_dualism": {
+  "title": "Dualism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/dualism/"
+ },
+ "sep_physicalism": {
+  "title": "Physicalism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/physicalism/"
+ },
+ "sep_panpsychism": {
+  "title": "Panpsychism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/panpsychism/"
+ },
+ "sep_determinism-causal": {
+  "title": "Determinism Causal, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/determinism-causal/"
+ },
+ "sep_freewill": {
+  "title": "Freewill, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/freewill/"
+ },
+ "sep_compatibilism": {
+  "title": "Compatibilism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/compatibilism/"
+ },
+ "sep_turing-test": {
+  "title": "Turing Test, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/turing-test/"
+ },
+ "sep_moral-realism": {
+  "title": "Moral Realism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/moral-realism/"
+ },
+ "sep_moral-relativism": {
+  "title": "Moral Relativism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/moral-relativism/"
+ },
+ "sep_consequentialism": {
+  "title": "Consequentialism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/consequentialism/"
+ },
+ "sep_ethics-deontological": {
+  "title": "Ethics Deontological, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/ethics-deontological/"
+ },
+ "sep_ethics-virtue": {
+  "title": "Ethics Virtue, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/ethics-virtue/"
+ },
+ "sep_hume-moral": {
+  "title": "Hume Moral, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/hume-moral/"
+ },
+ "sep_life-meaning": {
+  "title": "Life Meaning, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/life-meaning/"
+ },
+ "sep_death": {
+  "title": "Death, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/death/"
+ },
+ "sep_contractualism": {
+  "title": "Contractualism, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/contractualism/"
+ },
+ "sep_legitimacy": {
+  "title": "Legitimacy, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/legitimacy/"
+ },
+ "sep_liberty-positive-negative": {
+  "title": "Liberty Positive Negative, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/liberty-positive-negative/"
+ },
+ "sep_justice-distributive": {
+  "title": "Justice Distributive, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/justice-distributive/"
+ },
+ "sep_equality": {
+  "title": "Equality, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/equality/"
+ },
+ "sep_capability-approach": {
+  "title": "Capability Approach, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/capability-approach/"
+ },
+ "sep_democracy": {
+  "title": "Democracy, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/democracy/"
+ },
+ "sep_religion-science": {
+  "title": "Religion Science, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/religion-science/"
+ },
+ "sep_altruism-biological": {
+  "title": "Altruism Biological, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/altruism-biological/"
+ },
+ "sep_morality-biology": {
+  "title": "Morality Biology, entry in the Stanford Encyclopedia of Philosophy",
+  "authors": "Stanford Encyclopedia of Philosophy",
+  "year": null,
+  "type": "reference",
+  "url": "https://plato.stanford.edu/entries/morality-biology/"
+ }
+}

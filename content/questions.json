@@ -1,0 +1,825 @@
+[
+ {
+  "field": "epistemology",
+  "level": 1,
+  "question": "Think of something you would say you know, rather than merely believe. What makes the difference?",
+  "positions": [
+   {
+    "claim": "Knowing depends on evidence.",
+    "challenge": "Someone looks at a stopped clock that happens to show the right time. They have evidence and they are right. Do they know the time?",
+    "about": [
+     "knowledge"
+    ]
+   },
+   {
+    "claim": "Knowing requires certainty.",
+    "challenge": "If only what cannot be doubted counts, do you know what you ate yesterday?",
+    "about": [
+     "skepticism",
+     "descartes"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "epistemology",
+  "level": 1,
+  "question": "When two people disagree completely, can one of them simply be right? What would settle it?",
+  "positions": [
+   {
+    "claim": "There are truths that do not depend on us.",
+    "challenge": "Every check you make uses your senses, your language and your concepts. How would you notice if they all misled you in the same way?",
+    "about": [
+     "truth",
+     "scientific-realism"
+    ]
+   },
+   {
+    "claim": "Truth depends on a point of view.",
+    "challenge": "Is 'truth depends on a point of view' itself true only from a point of view? What follows if someone rejects it?",
+    "about": [
+     "truth",
+     "moral-relativism"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "epistemology",
+  "level": 2,
+  "question": "Bees see ultraviolet and we do not. What does that suggest about how much of the world we grasp?",
+  "positions": [
+   {
+    "claim": "Our access to reality is limited.",
+    "challenge": "We found out about ultraviolet by building instruments. Does that show a limit, or a way past it?",
+    "about": [
+     "skepticism",
+     "kant"
+    ]
+   },
+   {
+    "claim": "Reason and instruments extend perception.",
+    "challenge": "An instrument is read by a person who already expects something. Could it miss what nobody thought to look for?",
+    "about": [
+     "scientific-realism",
+     "paradigm"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "epistemology",
+  "level": 2,
+  "question": "Could someone who never left a dark room, but reasoned perfectly, learn anything about the world?",
+  "positions": [
+   {
+    "claim": "Reason alone gives some knowledge.",
+    "challenge": "Mathematics may be certain because it says nothing about what exists. What truth about the world would the person have?",
+    "about": [
+     "kant",
+     "descartes"
+    ]
+   },
+   {
+    "claim": "Knowledge of the world comes from experience.",
+    "challenge": "Experience tells you what happened. What tells you it will happen again?",
+    "about": [
+     "hume",
+     "induction"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "epistemology",
+  "level": 2,
+  "question": "A scientific theory you accept today may be replaced in a century. Does that change how much you trust it?",
+  "positions": [
+   {
+    "claim": "Science earns trust by correcting itself.",
+    "challenge": "When a whole framework is dropped, how do you tell correction from a change of fashion?",
+    "about": [
+     "falsifiability",
+     "paradigm"
+    ]
+   },
+   {
+    "claim": "Scientific claims are provisional.",
+    "challenge": "You probably board planes without hesitation. What is provisional there, and what is not?",
+    "about": [
+     "scientific-realism",
+     "kuhn"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "epistemology",
+  "level": 3,
+  "question": "Name a belief that matters to you. What evidence would make you give it up, and is it evidence you could ever meet?",
+  "positions": [
+   {
+    "claim": "Beliefs should stay open to refutation.",
+    "challenge": "People with a cherished belief usually explain away the first contrary evidence. How would you catch yourself doing it?",
+    "about": [
+     "falsifiability"
+    ]
+   },
+   {
+    "claim": "Some beliefs are not held on evidence.",
+    "challenge": "If nothing could count against it, what does it tell you about the world? Or is that not its role?",
+    "about": [
+     "religious-experience",
+     "knowledge"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "metaphysics",
+  "level": 1,
+  "question": "What do you count as real? A stone, a number, a promise, a pain: are some of these more real than others?",
+  "positions": [
+   {
+    "claim": "What is real is physical.",
+    "challenge": "A pain has no weight or position you can point to, yet nothing is harder to deny. Is it physical?",
+    "about": [
+     "physicalism",
+     "consciousness"
+    ]
+   },
+   {
+    "claim": "Things are real in different ways.",
+    "challenge": "If a promise is real because people treat it as real, is a god or a currency real in the same way?",
+    "about": [
+     "truth"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "metaphysics",
+  "level": 1,
+  "question": "Could everything about you be described by physics, leaving nothing out?",
+  "positions": [
+   {
+    "claim": "Mind is what the brain does.",
+    "challenge": "Someone knows every physical fact about colour vision but has never seen red. On first seeing it, do they learn something?",
+    "about": [
+     "physicalism",
+     "consciousness"
+    ]
+   },
+   {
+    "claim": "Experience goes beyond physical description.",
+    "challenge": "Every change in experience we can study comes with a change in the brain. What work is left for something more?",
+    "about": [
+     "dualism",
+     "panpsychism"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "metaphysics",
+  "level": 2,
+  "question": "Rewind the world to one second before your last decision, everything identical. Could you have chosen otherwise?",
+  "positions": [
+   {
+    "claim": "Our choices are fixed by causes.",
+    "challenge": "If so, is it fair to blame someone who hurt you? What would blame still be for?",
+    "about": [
+     "determinism",
+     "compatibilism"
+    ]
+   },
+   {
+    "claim": "We could have chosen otherwise.",
+    "challenge": "With the same reasons, character and mood, what would explain the different choice? If nothing does, how is it yours?",
+    "about": [
+     "free-will"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "metaphysics",
+  "level": 2,
+  "question": "A machine tells you it is afraid of being switched off. What would you need to know before you took it seriously?",
+  "positions": [
+   {
+    "claim": "What matters is whether anything is felt.",
+    "challenge": "You cannot look inside other people either. Why is their behaviour enough and the machine's not?",
+    "about": [
+     "machine-mind",
+     "consciousness"
+    ]
+   },
+   {
+    "claim": "What matters is how it produces the words.",
+    "challenge": "If a complete explanation of how it works rules out fear, would a complete explanation of your brain rule out yours?",
+    "about": [
+     "physicalism",
+     "machine-mind"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "metaphysics",
+  "level": 3,
+  "question": "The universe follows laws we can write down in a few lines. Does that call for an explanation, or is it where explanations stop?",
+  "positions": [
+   {
+    "claim": "The order of the universe calls for an explanation.",
+    "challenge": "Whatever explains the order will itself have some order. Why may the chain stop there and not one step earlier?",
+    "about": [
+     "science-religion",
+     "spinoza"
+    ]
+   },
+   {
+    "claim": "Explanations stop somewhere.",
+    "challenge": "Scientists were often told to stop asking, and were right not to. How do you tell a last fact from an unanswered question?",
+    "about": [
+     "science-religion",
+     "scientific-realism"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "ethics",
+  "level": 1,
+  "question": "If every society approved of slavery, would it still be wrong? Why?",
+  "positions": [
+   {
+    "claim": "Some things are wrong whatever anyone thinks.",
+    "challenge": "What makes it wrong, if not a law, a god or a shared feeling? And how do we come to know it?",
+    "about": [
+     "moral-realism"
+    ]
+   },
+   {
+    "claim": "Morality is made by societies.",
+    "challenge": "Then the first people who opposed slavery were mistaken by the standards of their time. Is that what you would say of them?",
+    "about": [
+     "moral-relativism"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "ethics",
+  "level": 1,
+  "question": "What usually decides for you whether an act is acceptable: its results, a rule, or what sort of person does it?",
+  "positions": [
+   {
+    "claim": "Acts are judged by their results.",
+    "challenge": "A surgeon could save five patients with the organs of one healthy visitor. The results favour it. What stops you?",
+    "about": [
+     "consequentialism",
+     "mill"
+    ]
+   },
+   {
+    "claim": "Some rules hold whatever the results.",
+    "challenge": "A murderer asks where your friend is hiding. Does the rule against lying hold?",
+    "about": [
+     "deontology",
+     "kant"
+    ]
+   },
+   {
+    "claim": "Character and intention come first.",
+    "challenge": "A kind person with good intentions causes a disaster through carelessness. What does your view say about the act?",
+    "about": [
+     "virtue-ethics",
+     "aristotle"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "ethics",
+  "level": 2,
+  "question": "When should a person's freedom give way to the good of others? Give a case where you are unsure.",
+  "positions": [
+   {
+    "claim": "Freedom stops where harm to others begins.",
+    "challenge": "Almost every act affects someone. Is offending people a harm? Is being a bad example?",
+    "about": [
+     "liberty",
+     "mill"
+    ]
+   },
+   {
+    "claim": "The common good can come first.",
+    "challenge": "Who decides what the common good is, and what protects those who disagree?",
+    "about": [
+     "social-contract",
+     "rousseau"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "ethics",
+  "level": 2,
+  "question": "Is something good because God commands it, or would God command it because it is good? Does your answer need God at all?",
+  "positions": [
+   {
+    "claim": "Morality stands without religion.",
+    "challenge": "What then gives a moral duty its authority over someone who does not care?",
+    "about": [
+     "moral-realism",
+     "kant"
+    ]
+   },
+   {
+    "claim": "Morality has a divine foundation.",
+    "challenge": "If cruelty had been commanded, would it be good? If you say it could never be, what rules it out?",
+    "about": [
+     "plato",
+     "science-religion"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "ethics",
+  "level": 3,
+  "question": "Two children are born the same day, one into wealth, one into poverty. What, if anything, does justice owe the second?",
+  "positions": [
+   {
+    "claim": "Justice requires fair chances.",
+    "challenge": "Talent and drive are also luck of birth. Where does correcting luck stop?",
+    "about": [
+     "justice",
+     "rawls",
+     "equality"
+    ]
+   },
+   {
+    "claim": "Justice protects what people have acquired fairly.",
+    "challenge": "Much wealth traces back to old injustices nobody alive committed. Does fair acquisition survive that history?",
+    "about": [
+     "libertarianism",
+     "justice"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "existential",
+  "level": 1,
+  "question": "Recall a day that felt worth living. What was in it?",
+  "positions": [
+   {
+    "claim": "Meaning comes from relationships.",
+    "challenge": "Someone who gives up family life for a discovery that helps millions: is that life less meaningful?",
+    "about": [
+     "meaning"
+    ]
+   },
+   {
+    "claim": "Meaning comes from what we do or make.",
+    "challenge": "If all your work were erased the day after your death, would the day still have been worth it?",
+    "about": [
+     "meaning",
+     "death"
+    ]
+   },
+   {
+    "claim": "Meaning is found in being present.",
+    "challenge": "A drug could give that calm every day. Would you take it, and what would be missing?",
+    "about": [
+     "meaning",
+     "buddha"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "existential",
+  "level": 1,
+  "question": "A knife is made for cutting. Are you made for anything?",
+  "positions": [
+   {
+    "claim": "Human life has a given purpose.",
+    "challenge": "If the purpose came from elsewhere and you disliked it, would it still be yours to follow?",
+    "about": [
+     "meaning",
+     "aristotle"
+    ]
+   },
+   {
+    "claim": "We give our lives their purpose.",
+    "challenge": "Can you simply decide that counting blades of grass is your purpose? If not, what sets the limit?",
+    "about": [
+     "existentialism",
+     "sartre"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "existential",
+  "level": 2,
+  "question": "Is there suffering you would not remove from your past if you could?",
+  "positions": [
+   {
+    "claim": "Suffering can be worth something.",
+    "challenge": "Many people are simply broken by it. Do we call it useful because we only hear from those who came through?",
+    "about": [
+     "nietzsche",
+     "stoicism"
+    ]
+   },
+   {
+    "claim": "Suffering is to be reduced.",
+    "challenge": "A life with no pain might also hold no grief, and so no deep attachment. Would you accept that?",
+    "about": [
+     "buddha",
+     "schopenhauer"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "existential",
+  "level": 2,
+  "question": "Which part of who you are did you choose? Are you responsible for the rest?",
+  "positions": [
+   {
+    "claim": "We answer for what we make of ourselves.",
+    "challenge": "Two people make the same effort from very different starting points. Is responsibility the same?",
+    "about": [
+     "sartre",
+     "beauvoir"
+    ]
+   },
+   {
+    "claim": "Much of who we are was given to us.",
+    "challenge": "Saying 'I was made this way' is also a choice about what to do next. Does it ever settle the matter?",
+    "about": [
+     "determinism",
+     "existentialism"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "existential",
+  "level": 3,
+  "question": "You are offered a life without end, in good health. What would you want to know before accepting?",
+  "positions": [
+   {
+    "claim": "Mortality gives life its shape.",
+    "challenge": "If death gives life meaning, is dying at thirty no loss? If it is a loss, when does more life stop being good?",
+    "about": [
+     "death",
+     "meaning"
+    ]
+   },
+   {
+    "claim": "More life would be better.",
+    "challenge": "After ten thousand years you might share no memory or trait with who you are now. Would it be you who lives on?",
+    "about": [
+     "death"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "political",
+  "level": 1,
+  "question": "What should a state do that nobody else can do well? What should it never do?",
+  "positions": [
+   {
+    "claim": "The state is there to protect people and their rights.",
+    "challenge": "Is someone who cannot pay for treatment unprotected in the sense you mean?",
+    "about": [
+     "liberalism",
+     "libertarianism",
+     "hobbes"
+    ]
+   },
+   {
+    "claim": "The state should provide for basic needs.",
+    "challenge": "Every service is paid for by people who may not have agreed. What entitles the state to take their share?",
+    "about": [
+     "justice",
+     "capabilities"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "political",
+  "level": 1,
+  "question": "What gives a government the right to be obeyed, beyond the power to punish you?",
+  "positions": [
+   {
+    "claim": "Legitimacy comes from the governed.",
+    "challenge": "You were born under laws you never agreed to. In what sense did you consent?",
+    "about": [
+     "social-contract",
+     "democracy",
+     "locke"
+    ]
+   },
+   {
+    "claim": "Legitimacy comes from governing well.",
+    "challenge": "A foreign power that governed you better than your own: would it have the right to rule?",
+    "about": [
+     "legitimacy",
+     "weber"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "political",
+  "level": 2,
+  "question": "Is a person free if nobody stops them but they have no means to act?",
+  "positions": [
+   {
+    "claim": "Freedom is not being prevented.",
+    "challenge": "Then a desert island is the freest place on earth. Is that the freedom people have fought for?",
+    "about": [
+     "liberty",
+     "libertarianism"
+    ]
+   },
+   {
+    "claim": "Freedom needs real means.",
+    "challenge": "If the state supplies the means, may it also say how they should be used? What keeps that from becoming control?",
+    "about": [
+     "liberty",
+     "capabilities"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "political",
+  "level": 2,
+  "question": "Markets have enriched many people and shared the gains unevenly. Is the unevenness a cost, an engine, or an injustice?",
+  "positions": [
+   {
+    "claim": "Inequality can be a useful incentive.",
+    "challenge": "How much inequality does the incentive need? Would half as much produce half as much effort?",
+    "about": [
+     "liberalism",
+     "justice"
+    ]
+   },
+   {
+    "claim": "Large inequality is unjust.",
+    "challenge": "Suppose equalising made everyone poorer, the poorest included. Would you still want it?",
+    "about": [
+     "marx",
+     "rawls",
+     "socialism"
+    ]
+   },
+   {
+    "claim": "Inequality is a cost to be managed.",
+    "challenge": "Who decides the acceptable level, when those who gain most have most influence on the decision?",
+    "about": [
+     "democracy",
+     "equality"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "political",
+  "level": 3,
+  "question": "A society can be stable, free and just, but often gains one at the expense of another. Which would you give up last, and what would you refuse to do for it?",
+  "positions": [
+   {
+    "claim": "Freedom comes first.",
+    "challenge": "In a collapsing state the strong are free and the weak are not. Does freedom need stability before it?",
+    "about": [
+     "liberty",
+     "hobbes"
+    ]
+   },
+   {
+    "claim": "Stability comes first.",
+    "challenge": "Most rights people now enjoy were won by disturbing the order of the day. Would you have opposed them?",
+    "about": [
+     "hobbes",
+     "legitimacy"
+    ]
+   },
+   {
+    "claim": "Justice comes first.",
+    "challenge": "People sincerely disagree about what is just. What happens to those who lose the argument?",
+    "about": [
+     "justice",
+     "arendt"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "spirituality",
+  "level": 1,
+  "question": "Do the words 'spiritual' and 'religious' name the same thing for you?",
+  "positions": [
+   {
+    "claim": "Spirituality can exist without religion.",
+    "challenge": "Practices kept alone often fade. What would carry them on without a community?",
+    "about": [
+     "religious-experience",
+     "james"
+    ]
+   },
+   {
+    "claim": "Spirituality lives in traditions.",
+    "challenge": "Founders of traditions often broke with the institutions of their time. Were they less spiritual before others joined?",
+    "about": [
+     "religious-experience",
+     "confucius"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "spirituality",
+  "level": 2,
+  "question": "If a sacred text and a well-tested finding seem to conflict, what would you do with each?",
+  "positions": [
+   {
+    "claim": "The text may need another reading.",
+    "challenge": "If the reading always gives way to the finding, what can the text still teach that you did not already accept?",
+    "about": [
+     "science-religion",
+     "ibn-rushd"
+    ]
+   },
+   {
+    "claim": "The finding comes first.",
+    "challenge": "Is every question the text addresses one that a finding could answer?",
+    "about": [
+     "science-religion"
+    ]
+   },
+   {
+    "claim": "The sacred text comes first.",
+    "challenge": "Believers read the same text differently. What tells you your reading, and not the text, is in conflict?",
+    "about": [
+     "ghazali",
+     "science-religion"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "spirituality",
+  "level": 2,
+  "question": "Someone you trust describes an overwhelming experience of the divine. What does it give evidence of, for them and for you?",
+  "positions": [
+   {
+    "claim": "It is evidence for the person who had it.",
+    "challenge": "How can the same event be evidence for one honest person and not for another who believes them?",
+    "about": [
+     "religious-experience",
+     "james"
+    ]
+   },
+   {
+    "claim": "It is evidence about the mind.",
+    "challenge": "Seeing a tree also has a brain explanation. Why does that explanation count against one and not the other?",
+    "about": [
+     "consciousness",
+     "science-religion"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "spirituality",
+  "level": 3,
+  "question": "Traditions describe the ultimate as a person, a principle, an emptiness, or nothing at all. Could several be right?",
+  "positions": [
+   {
+    "claim": "Traditions may describe one reality differently.",
+    "challenge": "Many of their members would say you are mistaken about what they claim. Whose account of a tradition counts?",
+    "about": [
+     "buddha",
+     "spinoza"
+    ]
+   },
+   {
+    "claim": "Contradictory claims cannot all be true.",
+    "challenge": "Had you been born elsewhere, you might hold another of these views as firmly. What does that do to your confidence?",
+    "about": [
+     "truth",
+     "skepticism"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "human-nature",
+  "level": 1,
+  "question": "Strangers often help each other after a disaster, and strangers also loot. Which tells you more about people?",
+  "positions": [
+   {
+    "claim": "People are mainly cooperative.",
+    "challenge": "Groups that cooperate well inside often fight fiercely outside. Is that cooperation or competition?",
+    "about": [
+     "altruism"
+    ]
+   },
+   {
+    "claim": "People are mainly self-interested.",
+    "challenge": "People die for strangers and for ideas. What would self-interest have to mean to cover that?",
+    "about": [
+     "hobbes",
+     "altruism"
+    ]
+   },
+   {
+    "claim": "Circumstances bring out either side.",
+    "challenge": "In the same circumstances people still act differently. What makes the difference?",
+    "about": [
+     "altruism",
+     "moral-evolution"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "human-nature",
+  "level": 2,
+  "question": "Which of your traits would you still have if you had been raised on another continent?",
+  "positions": [
+   {
+    "claim": "Much of us is biological.",
+    "challenge": "Traits run in families, and so do languages and religions. How would you tell the two apart?",
+    "about": [
+     "moral-evolution"
+    ]
+   },
+   {
+    "claim": "Much of us is culture.",
+    "challenge": "Every known society has language, mourning and rules about sharing. Where do the common features come from?",
+    "about": [
+     "ibn-khaldun",
+     "foucault"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "human-nature",
+  "level": 2,
+  "question": "Think of your strongest ambition. If nobody could ever know you had achieved it, would you still want it?",
+  "positions": [
+   {
+    "claim": "Ambition can be about the thing itself.",
+    "challenge": "Where did you learn that this was worth wanting?",
+    "about": [
+     "aristotle",
+     "meaning"
+    ]
+   },
+   {
+    "claim": "Ambition seeks recognition.",
+    "challenge": "Recognition from people you do not respect feels empty. So is it recognition you want, or something it stands for?",
+    "about": [
+     "rousseau",
+     "nietzsche"
+    ]
+   }
+  ]
+ },
+ {
+  "field": "human-nature",
+  "level": 3,
+  "question": "Suppose our sense of right and wrong evolved because it helped our ancestors survive. Would that make it less binding?",
+  "positions": [
+   {
+    "claim": "An evolutionary origin weakens morality.",
+    "challenge": "Our grasp of arithmetic evolved too. Is two plus two less four for that?",
+    "about": [
+     "moral-evolution",
+     "is-ought"
+    ]
+   },
+   {
+    "claim": "Origin and validity are separate.",
+    "challenge": "Arithmetic helped by being true. If moral beliefs helped whether or not they were true, why trust them?",
+    "about": [
+     "moral-evolution",
+     "moral-realism"
+    ]
+   }
+  ]
+ }
+]
