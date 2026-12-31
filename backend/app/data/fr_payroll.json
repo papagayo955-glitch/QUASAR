@@ -1,0 +1,53 @@
+{
+  "id": "fr-2027.0",
+  "label": "France, payroll 2027 (ceiling 2027, contribution rates last verified for 2026)",
+  "checked_on": "2026-12-30",
+  "pass_annual": 48900,
+  "smic_monthly_gross": 1897.35,
+  "smic_hourly_gross": 12.51,
+  "full_time_monthly_hours": 151.67,
+  "csg_base": 0.9825,
+  "csg_base_ceiling_pass": 4,
+  "csg_deductible": 0.068,
+  "csg_non_deductible": 0.024,
+  "crds": 0.005,
+  "old_age_uncapped": 0.004,
+  "old_age_capped": 0.069,
+  "agirc_t1": 0.0315,
+  "agirc_t2": 0.0864,
+  "ceg_t1": 0.0086,
+  "ceg_t2": 0.0108,
+  "cet": 0.0014,
+  "apec": 0.00024,
+  "civil_pension": 0.111,
+  "civil_rafp": 0.05,
+  "civil_rafp_cap": 0.20,
+  "micro": {"sales": 0.123, "services_bic": 0.212, "services_bnc": 0.256, "cipav": 0.232},
+  "micro_allowance": {"sales": 0.71, "services_bic": 0.50, "services_bnc": 0.34, "cipav": 0.34},
+  "tax": {
+    "income_year": 2025,
+    "brackets": [[11600, 0.0], [29579, 0.11], [84577, 0.30], [181917, 0.41], [null, 0.45]],
+    "half_share_cap": 1807,
+    "decote_single": {"max_tax": 1982, "base": 897},
+    "decote_couple": {"max_tax": 3277, "base": 1483},
+    "decote_rate": 0.4525,
+    "allowance_rate": 0.10,
+    "allowance_min": 509,
+    "allowance_max": 14555
+  },
+  "neutral_grid": {
+    "from": "2026-05-01",
+    "rows": [[1635,0],[1698,0.005],[1807,0.013],[1928,0.021],[2060,0.029],[2170,0.035],[2315,0.041],[2738,0.053],[3135,0.075],[3571,0.099],[4019,0.119],[4690,0.138],[5624,0.158],[7037,0.179],[8789,0.20],[12200,0.24],[16523,0.28],[25937,0.33],[55558,0.38],[null,0.43]]
+  },
+  "sources": [
+    {"what": "Social security ceiling 2027 (PASS)", "name": "Service-Public.gouv.fr", "url": "https://www.service-public.gouv.fr/entreprendre/actualites/A15386", "date": "2027-01-01"},
+    {"what": "Employee contribution rates, private sector", "name": "Service-Public.gouv.fr F2302", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F2302", "date": "2026-01-01"},
+    {"what": "Employee contribution rates, civil servants", "name": "Service-Public.gouv.fr F468", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F468", "date": "2026-01-01"},
+    {"what": "Income tax scale on 2025 income", "name": "Service-Public.gouv.fr A18045", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A18045", "date": "2026-02-23"},
+    {"what": "Tax reduction for low liabilities (décote), family share cap", "name": "Service-Public.gouv.fr F34328", "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F34328", "date": "2026-04-15"},
+    {"what": "10% work expense allowance limits", "name": "LégiFiscal, citing BOFiP 17 Feb 2026", "url": "https://www.legifiscal.fr/actualites-fiscales/4427-revenus-2025-deduction-forfaitaire-traitements-salaires.html", "date": "2026-02-17"},
+    {"what": "Default withholding grid from 1 May 2026", "name": "fiche-paie.fr (secondary source)", "url": "https://fiche-paie.fr/blog/grille-taux-neutre-prelevement-source", "date": "2026-05-01"},
+    {"what": "Minimum wage from 1 December 2026", "name": "Service-Public.gouv.fr A17008", "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17008", "date": "2026-12-01"},
+    {"what": "Micro-entrepreneur contribution rates 2026", "name": "Le coin des entrepreneurs (secondary source)", "url": "https://www.lecoindesentrepreneurs.fr/taux-cotisations-sociales-2026-micro-entrepreneur/", "date": "2026-01-01"}
+  ]
+}

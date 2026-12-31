@@ -1,0 +1,240 @@
+{
+ "indicators": [
+  {
+   "key": "hicp_fr",
+   "group": "prices",
+   "en": "Inflation, France (HICP)",
+   "fr": "Inflation, France (IPCH)",
+   "unit": "% y/y",
+   "frequency": "monthly",
+   "provider": "eurostat",
+   "dataset": "prc_hicp_minr",
+   "params": {
+    "geo": "FR",
+    "unit": "RCH_A",
+    "coicop18": "TOTAL"
+   }
+  },
+  {
+   "key": "hicp_ea",
+   "group": "prices",
+   "en": "Inflation, euro area (HICP)",
+   "fr": "Inflation, zone euro (IPCH)",
+   "unit": "% y/y",
+   "frequency": "monthly",
+   "provider": "eurostat",
+   "dataset": "prc_hicp_minr",
+   "params": {
+    "geo": "EA",
+    "unit": "RCH_A",
+    "coicop18": "TOTAL"
+   }
+  },
+  {
+   "key": "hicp_fr_index",
+   "group": "prices",
+   "en": "Consumer price index, France (2025=100)",
+   "fr": "Indice des prix à la consommation, France (2025=100)",
+   "unit": "index",
+   "frequency": "monthly",
+   "provider": "eurostat",
+   "dataset": "prc_hicp_minr",
+   "params": {
+    "geo": "FR",
+    "unit": "I25",
+    "coicop18": "TOTAL"
+   }
+  },
+  {
+   "key": "hicp_fr_food",
+   "group": "prices",
+   "en": "Food inflation, France",
+   "fr": "Inflation alimentaire, France",
+   "unit": "% y/y",
+   "frequency": "monthly",
+   "provider": "eurostat",
+   "dataset": "prc_hicp_minr",
+   "params": {
+    "geo": "FR",
+    "unit": "RCH_A",
+    "coicop18": "CP01"
+   }
+  },
+  {
+   "key": "hicp_fr_energy",
+   "group": "energy",
+   "en": "Energy inflation, France",
+   "fr": "Inflation énergétique, France",
+   "unit": "% y/y",
+   "frequency": "monthly",
+   "provider": "eurostat",
+   "dataset": "prc_hicp_minr",
+   "params": {
+    "geo": "FR",
+    "unit": "RCH_A",
+    "coicop18": "NRG"
+   }
+  },
+  {
+   "key": "hicp_fr_rent",
+   "group": "housing",
+   "en": "Rent inflation, France",
+   "fr": "Hausse des loyers, France",
+   "unit": "% y/y",
+   "frequency": "monthly",
+   "provider": "eurostat",
+   "dataset": "prc_hicp_minr",
+   "params": {
+    "geo": "FR",
+    "unit": "RCH_A",
+    "coicop18": "CP041"
+   }
+  },
+  {
+   "key": "hpi_fr",
+   "group": "housing",
+   "en": "House prices, France",
+   "fr": "Prix des logements, France",
+   "unit": "% y/y",
+   "frequency": "quarterly",
+   "provider": "eurostat",
+   "dataset": "prc_hpi_q",
+   "params": {
+    "geo": "FR",
+    "purchase": "TOTAL",
+    "unit": "RCH_A"
+   }
+  },
+  {
+   "key": "unemployment_fr",
+   "group": "employment",
+   "en": "Unemployment, France",
+   "fr": "Chômage, France",
+   "unit": "%",
+   "frequency": "monthly",
+   "provider": "eurostat",
+   "dataset": "une_rt_m",
+   "params": {
+    "geo": "FR",
+    "age": "TOTAL",
+    "sex": "T",
+    "s_adj": "SA",
+    "unit": "PC_ACT"
+   }
+  },
+  {
+   "key": "gdp_fr",
+   "group": "growth",
+   "en": "GDP growth, France",
+   "fr": "Croissance du PIB, France",
+   "unit": "% q/q",
+   "frequency": "quarterly",
+   "provider": "eurostat",
+   "dataset": "namq_10_gdp",
+   "params": {
+    "geo": "FR",
+    "na_item": "B1GQ",
+    "s_adj": "SCA",
+    "unit": "CLV_PCH_PRE"
+   }
+  },
+  {
+   "key": "gdp_ea",
+   "group": "growth",
+   "en": "GDP growth, euro area",
+   "fr": "Croissance du PIB, zone euro",
+   "unit": "% q/q",
+   "frequency": "quarterly",
+   "provider": "eurostat",
+   "dataset": "namq_10_gdp",
+   "params": {
+    "geo": "EA21",
+    "na_item": "B1GQ",
+    "s_adj": "SCA",
+    "unit": "CLV_PCH_PRE"
+   }
+  },
+  {
+   "key": "ecb_deposit",
+   "group": "rates",
+   "en": "ECB deposit facility rate",
+   "fr": "Taux de la facilité de dépôt, BCE",
+   "unit": "%",
+   "frequency": "event",
+   "provider": "ecb",
+   "series": "FM/D.U2.EUR.4F.KR.DFR.LEV"
+  },
+  {
+   "key": "ecb_refi",
+   "group": "rates",
+   "en": "ECB main refinancing rate",
+   "fr": "Taux de refinancement principal, BCE",
+   "unit": "%",
+   "frequency": "event",
+   "provider": "ecb",
+   "series": "FM/D.U2.EUR.4F.KR.MRR_FR.LEV"
+  },
+  {
+   "key": "fx_usd",
+   "group": "currency",
+   "en": "EUR/USD exchange rate",
+   "fr": "Taux de change EUR/USD",
+   "unit": "USD per EUR",
+   "frequency": "daily",
+   "provider": "ecb",
+   "series": "EXR/D.USD.EUR.SP00.A"
+  },
+  {
+   "key": "fx_gbp",
+   "group": "currency",
+   "en": "EUR/GBP exchange rate",
+   "fr": "Taux de change EUR/GBP",
+   "unit": "GBP per EUR",
+   "frequency": "daily",
+   "provider": "ecb",
+   "series": "EXR/D.GBP.EUR.SP00.A"
+  },
+  {
+   "key": "fx_chf",
+   "group": "currency",
+   "en": "EUR/CHF exchange rate",
+   "fr": "Taux de change EUR/CHF",
+   "unit": "CHF per EUR",
+   "frequency": "daily",
+   "provider": "ecb",
+   "series": "EXR/D.CHF.EUR.SP00.A"
+  },
+  {
+   "key": "gdp_world",
+   "group": "growth",
+   "en": "World GDP growth",
+   "fr": "Croissance du PIB mondial",
+   "unit": "% y/y",
+   "frequency": "annual",
+   "provider": "worldbank",
+   "series": "WLD/NY.GDP.MKTP.KD.ZG"
+  }
+ ],
+ "price_levels": [
+  "FR",
+  "DE",
+  "ES",
+  "IT",
+  "PT",
+  "BE",
+  "NL",
+  "LU",
+  "IE",
+  "AT",
+  "EL",
+  "PL",
+  "CZ",
+  "SE",
+  "DK",
+  "FI",
+  "CH",
+  "NO",
+  "RO",
+  "HU"
+ ]
+}
