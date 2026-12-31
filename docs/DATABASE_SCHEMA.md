@@ -127,6 +127,20 @@ Everything about the person's money. Every row belongs to one user and is delete
 | place | varchar(80) | required |
 | observed_on | date | required |
 
+### finance.report_schedules
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| kind | varchar(20) | required |
+| frequency | varchar(10) | required |
+| options | json | required |
+| active | boolean | required |
+| last_start | date |  |
+| error | varchar(200) | required |
+| created_at | datetime | required |
+
 ### finance.scenarios
 
 | Column | Type | Notes |
@@ -160,6 +174,17 @@ Everything about the person's money. Every row belongs to one user and is delete
 | status | varchar(12) | required |
 | created_at | datetime | required |
 | row_count | integer | required |
+
+### finance.saved_reports
+
+| Column | Type | Notes |
+| --- | --- | --- |
+| id | integer | primary key |
+| user_id | integer | required, references core.users.id, on delete cascade |
+| schedule_id | integer | references finance.report_schedules.id, on delete set null |
+| content | json | required |
+| opened | boolean | required |
+| created_at | datetime | required |
 
 ### finance.subscriptions
 

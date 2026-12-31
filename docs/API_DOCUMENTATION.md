@@ -105,6 +105,23 @@ Calculated amounts are objects: `{value, kind, how, unit}`. `kind` is `recorded`
 | POST | `/api/reports/preview` | Report Preview |  | ReportIn |
 | POST | `/api/reports/{fmt}` | Report File |  | ReportIn |
 
+## report-schedules
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/report-schedules` | Schedules |  |  |
+| POST | `/api/report-schedules` | The report for the last complete period is prepared at once, so its content can be checked straight away. |  | ScheduleIn |
+| PATCH | `/api/report-schedules/{id_}` | Pause | active |  |
+| DELETE | `/api/report-schedules/{id_}` | Reports already prepared stay. |  |  |
+
+## saved-reports
+
+| Method | Path | Purpose | Query | Body |
+| --- | --- | --- | --- | --- |
+| GET | `/api/saved-reports/{id_}` | Saved Report |  |  |
+| DELETE | `/api/saved-reports/{id_}` | Remove Saved |  |  |
+| GET | `/api/saved-reports/{id_}/{fmt}` | Saved File |  |  |
+
 ## analyst
 
 | Method | Path | Purpose | Query | Body |
@@ -432,6 +449,8 @@ Calculated amounts are objects: `{value, kind, how, unit}`. `kind` is `recorded`
 **Say**: `text`, `mode`?
 
 **ScenarioIn**: `kind`, `name`, `data`
+
+**ScheduleIn**: `kind`, `frequency`, `options`?
 
 **SelfCheck**: `understood`
 

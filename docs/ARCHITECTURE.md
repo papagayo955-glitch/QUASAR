@@ -19,7 +19,7 @@ The browser only talks to the website's own origin. The API, worker and database
 
 | Choice | Reason |
 | --- | --- |
-| APScheduler in a worker process instead of Celery and Redis | Two light periodic jobs on one machine. A PostgreSQL advisory lock stops two workers from running the same job. Move to a queue when jobs become per-user or long. |
+| APScheduler in a worker process instead of Celery and Redis | Four light periodic jobs on one machine. A PostgreSQL advisory lock stops two workers from running the same job. Move to a queue when jobs become per-user or long. |
 | Pandas and NumPy only where they help | NumPy runs the forecast resampling. Plain Python over a few thousand rows is fast enough and easier to audit for the rest. |
 | Rules, not a model, for news relevance and impact | The result can be explained factor by factor and works without any paid service. |
 | Medians for forecasts, averages for current figures | One unusual month should not bend a multi-year projection. |
@@ -43,11 +43,14 @@ PostgreSQL schemas keep the halves apart: `finance`, `knowledge` (shared events 
 | Inflation, unemployment, GDP, house prices, price levels | Eurostat API | monthly to annual |
 | Policy rates, exchange rates | ECB data API | on decision, daily |
 | World GDP | World Bank API | annual |
+| Leading indicator, consumer confidence | OECD API | monthly |
+| Growth and inflation outlook | IMF World Economic Outlook | twice a year; the current year and later are projections. World growth differs from the World Bank figure because the IMF weights countries by purchasing power |
+| Medical trials and reviews | PubMed, reference data only | fetched hourly |
 | News | 31 public RSS or Atom feeds in `data/sources.json` | fetched hourly |
 | Rents | ANIL, local rent observatories | annual |
 | Payroll, tax, minimum wage | Service-Public and the sources listed in `fr_payroll.json` | when rules change |
 
-Not integrated: Banque de France (its API needs a registered key), OECD and IMF (no series here that Eurostat, the ECB or the World Bank do not already cover). Feeds can be added from the interface.
+Not integrated: Banque de France (its API needs a registered key). Feeds can be added from the interface.
 
 If a source fails, the last stored value stays with its date and the failure is shown. Nothing is filled in.
 
